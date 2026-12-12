@@ -6593,3 +6593,63 @@ Canonical physics is NOT APPLICABLE to these documentation and presentation chan
 Use Horizon in new project records and development folders.
 The naming decision explains historical CAMEL references and the identifiers needed for compatibility.
 The update preserves the Kinefold archive in 19dbd9b and leaves the five-bump study in its open review.
+
+## Entry: 2026-12-12 — Andy Zhang — Horizon Jetson access and IMU bench
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** Jetson onboarding and standalone member IMU toolkit.
+- **Associated Issue/Task:** Publish a handoff for Yulai with personal SSH access, Tailscale, the tested 200 Hz BNO086 preview and 50 Hz reference. No production robot code or deployment change.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Onboarding, operator checklist, source, verification scripts and compact measured evidence.
+- `ENTRY_TEMPLATE.md`
+- `docs/README.md`
+- `docs/design/hardware/README.md`
+- `docs/design/hardware/assets/imu-results.png`
+- `docs/design/hardware/imu-implementation.md`
+- `docs/design/hardware/jetson-access.md`
+- `docs/design/hardware/jetson-admin.md`
+- `docs/setup.md`
+- `users/andy-zhang/README.md`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/.gitattributes`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/.gitignore`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/AGENTS.md`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/README.md`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/baseline50/g564.ld`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/baseline50/main.c`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/baseline50/reports.h`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/context/README.md`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/drift.py`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/firmware/g564.ld`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/firmware/main.c`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/firmware/reports.h`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/firmware/test_reports.c`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/index.html`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/inspect-jetson.sh`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/plot_results.py`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/requirements-plot.txt`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/serial_reader.py`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/start.cmd`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/test_drift.py`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/test_transport.py`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/test_viewer.py`
+- `users/andy-zhang/experimental-apps/horizon-imu-bench/viewer.py`
+- **API/Interface Changes:** No shared contract changes. The bench emits ASCII Q14 xyzw frames over USART2 and serves a read-only loopback viewer on port 8765. The 50 Hz and 200 Hz profiles use different baud rates.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** preliminary
+- **Research/Policy Validation:** Verified 109 local Markdown links, checked the PowerShell and Bash examples for syntax and ran the read-only inventory on Horizon. Seven Python tests passed on Windows and the Jetson. The native C regression and 30-frame SSH pseudo-terminal test passed. Rebuilt both Arm images and compared each byte with the saved 200 Hz and 50 Hz binaries. An export of the staged files ran the demo, launched live twice and reused the listener at 200.2 Hz. Regenerated the graph byte for byte. No new user, off-site login, monitor-free reboot, firmware write, control deadline or GPU test during publication.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+Canonical physics is NOT APPLICABLE to these documents and the isolated member toolkit.
+
+## 4. Compute Saving Handoff State
+
+Start at docs/design/hardware/README.md and arrange an individual account before using the live bench.
+One operator can use the serial port at a time, and the existing 200 Hz image needs no reflash for onboarding.
+Keep recovery files private and measure cold-start drift and reference turns before considering controller use.

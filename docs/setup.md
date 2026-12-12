@@ -4,6 +4,8 @@ The repository is [Yulaiduan/WATERLOO-MTE-ME-CAPSTONE](https://github.com/Yulaid
 and is public. Ask the owner for collaborator access before pushing. Never place
 access tokens, partner materials or machine-specific configuration in Git.
 
+For the Jetson, see the [Horizon hardware handoff](design/hardware/README.md) and [per-user access guide](design/hardware/jetson-access.md). The local checkout below is enough to run the IMU demo.
+
 ## New checkout
 
 Clone into a new directory, not over an existing workspace:

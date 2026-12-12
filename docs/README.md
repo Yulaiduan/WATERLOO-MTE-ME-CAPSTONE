@@ -5,6 +5,7 @@ This folder is the home for the Horizon project's technical and onboarding docum
 | Document | Purpose | Current status |
 | --- | --- | --- |
 | [Project naming](decisions/0001-horizon-name.md) | Transition from CAMEL to Horizon, folder names and compatibility | Development name in use since 2026-12-12 |
+| [Horizon hardware handoff](design/hardware/README.md) | Jetson accounts, Tailscale, OpenSSH, STM32 firmware, IMU plots and viewer | 200 Hz preview verified on one bench, team onboarding pending |
 | [Architecture](architecture.md) | System concept, subsystem boundaries, and interfaces to define | Preliminary, based on the registration form |
 | [Setup](setup.md) | Reproducible workspace and validation environment | Python CPU validator available; canonical model pending |
 | [Repository architecture](../README.md#repository-architecture) | Component boundaries, shared interfaces and GPU workflow | Entry protocol implemented; engineering components still scaffolds |

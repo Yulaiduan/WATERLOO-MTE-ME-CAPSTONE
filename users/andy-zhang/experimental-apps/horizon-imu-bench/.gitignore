@@ -1,0 +1,13 @@
+__pycache__/
+build/
+build-check/
+*.elf
+*.o
+*.bin
+*.hex
+*.jsonl
+*.deb
+*.pack
+.env
+*.key
+*.pem

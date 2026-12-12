@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Horizon · IMU bench</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1118;color:#edf4fb;font:16px system-ui;margin:0}
+main{max-width:1050px;margin:auto;padding:4vh 4vw}header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(22px,4vw,36px);margin:5px 0 20px}small,label,#badge{font:600 12px monospace;letter-spacing:.12em;color:#9bafc1}
+#badge{border:1px solid currentColor;padding:8px 12px;border-radius:24px}section{background:#111d29;border:1px solid #243344;border-radius:18px;position:relative;overflow:hidden}
+canvas{width:100%;height:clamp(280px,45vh,490px)}#note{position:absolute;left:20px;top:18px;color:#a2bacd;font:14px monospace}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+article{background:#14202c;padding:18px;border-radius:12px;border-top:3px solid var(--c)}strong{display:block;font:500 clamp(20px,4vw,40px) monospace;margin-top:8px}
+button{background:#6ee2cc;color:#082b28;border:0;font:bold 14px system-ui;border-radius:9px;padding:11px 16px;cursor:pointer}button:disabled{opacity:.4}
+footer,p{font:14px/1.6 monospace;color:#a2bacd}footer{flex-wrap:wrap}p{margin:10px 0}#msg{color:#d8e5ed}
+body{background:radial-gradient(ellipse at top,#162632,transparent 63%),#090f16;color:#eaf4fa}
+main{max-width:1120px;padding:clamp(18px,4vh,46px) 4vw}
+header small{display:flex;align-items:center;gap:12px;color:#bcd0dc}
+header small:before{content:"";width:24px;height:17px;border-block:2px solid #64d6c7;background:linear-gradient(145deg,transparent 43%,#64d6c7 45%,#64d6c7 53%,transparent 55%)}
+h1{font-weight:550;letter-spacing:-.035em;margin:15px 0 20px}
+section{background:radial-gradient(ellipse at center,#192f3c,#0f1b27 80%)}
+#note{font-size:12px;letter-spacing:.04em}
+#source{position:absolute;bottom:16px;left:20px;color:#93acbf;font:12px monospace}
+#count{position:absolute;bottom:16px;right:20px;color:#93acbf;font:12px monospace}
+article{border:1px solid #233545;background:#101d29;padding:16px 20px}label{color:var(--c)}
+strong{font-variant-numeric:tabular-nums}#msg{padding:10px 14px;border-left:2px solid #6b92ac;background:#13212d;border-radius:0 6px 6px 0}
+#metrics{white-space:pre-wrap}button:hover:enabled{background:#99f5e3}button:disabled{cursor:default}
+@media(max-width:600px){#stats{gap:6px}article{padding:12px 8px}label,small,#badge{font-size:10px;letter-spacing:.035em}#metrics,p{font-size:12px}#note{font-size:10px;left:12px}#source{left:12px}#count{right:12px}header small{gap:5px}header small:before{width:16px}}
+</style><main><header><small>HORIZON &nbsp; / &nbsp; HARDWARE BENCH</small><span id="badge">CONNECTING</span></header>
+<h1>BNO086 orientation</h1><section><canvas></canvas><span id="note">Sensor frame · X red / Y green / Z blue</span><span id="source"></span><span id="count"></span></section>
+<div id="stats"><article style="--c:#ff846e"><label>ROLL · X</label><strong>—</strong></article><article style="--c:#70dfb3"><label>PITCH · Y</label><strong>—</strong></article><article style="--c:#83baff"><label>YAW · Z</label><strong>—</strong></article></div>
+<footer><span id="metrics"></span><button disabled>Zero orientation</button></footer>
+<p id="msg"></p><p>Game rotation vector · Relative yaw can drift. Zero applies to this tab only.</p></main>
+<script>
+const $=s=>document.querySelector(s), canvas=$('canvas'), ctx=canvas.getContext('2d'), btn=$('button')
+let ref=[0,0,0,1], latest=null
+btn.onclick=()=>{if(latest)ref=latest.map((v,i)=>i===3?v:-v)}
+function multiply([a,b,c,d],[x,y,z,w]){
+ return [d*x+a*w+b*z-c*y,d*y-a*z+b*w+c*x,d*z+a*y-b*x+c*w,d*w-a*x-b*y-c*z]
+}
+function draw(q){
+ const w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(w,h)*.29
+ canvas.width=w*2;canvas.height=h*2;ctx.scale(2,2);ctx.translate(w/2,h*.54)
+ const project=([x,y,z])=>[scale*(.83*x+.55*y),scale*(.28*x-.42*y-.86*z),.47*x-.71*y+.5*z]
+ function path(points,color,width=1,fill=false){
+  ctx.beginPath();points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=width
+  if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}ctx.stroke()
+ }
+ for(let i=-12;i<=12;i++)for(let axis of [0,1])path([-12,12].map(j=>project(axis?[i/2,j/2,-1]:[j/2,i/2,-1])),'#203040')
+ if(!q){ctx.fillStyle='#bdcddd';ctx.font='16px system-ui';ctx.textAlign='center';ctx.fillStyle='#233f50';ctx.beginPath();ctx.arc(0,-39,23,0,Math.PI*2);ctx.fill()
+  ctx.strokeStyle='#89afc3';ctx.lineWidth=2;ctx.strokeRect(-7,-48,14,18)
+  for(const i of [-4,0,4])for(const j of [-1,1])path([[7*j,-39+i],[12*j,-39+i]],'#89afc3',1.5)
+  ctx.fillStyle='#d1e3ef';ctx.fillText('Waiting for orientation data',0,10);return}
+ const P=(x,y,z)=>project(multiply(multiply(q,[x,y,z,0]),[-q[0],-q[1],-q[2],q[3]]))
+ const v=[-.07,.07].flatMap(z=>[P(-1,-.72,z),P(1,-.72,z),P(1,.72,z),P(-1,.72,z)])
+ const faces=[[0,1,2,3],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]]
+ const depth=f=>f.reduce((s,i)=>s+v[i][2],0)
+ faces.sort((a,b)=>depth(a)-depth(b)).forEach(f=>path(f.map(i=>v[i]),'#92c6cf',1.5,f[0]===4?'#235968':'#203e51'))
+ if(depth([4,5,6,7])>0){
+  path([P(-.27,-.27,.08),P(.27,-.27,.08),P(.27,.27,.08),P(-.27,.27,.08)],'#7794a1',1,'#0c151f')
+  for(let i=-3;i<=3;i++){let [x,y]=P(i*.23,-.58,.08);ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fillStyle='#edc889';ctx.fill()}
+ }
+ ;['#ff846e','#70dfb3','#83baff'].forEach((c,i)=>{
+  let p=P(...[0,1,2].map(j=>i===j?1.32:0));path([[0,0],p],c,3)
+  ctx.fillStyle=c;ctx.font='bold 16px monospace';ctx.fillText('XYZ'[i],p[0]+5,p[1]-4)
+ })
+}
+function render(s){
+ const valid=s.q && s.age!==null && s.age<.5
+ latest=valid?s.q:null;btn.disabled=!valid
+ $('#badge').textContent=(s.demo?'DEMO · ':'')+(valid?(s.demo?'SIMULATED':'LIVE'):s.q?'STALE':'OFFLINE')
+ $('#badge').style.color=s.demo?'#ffc677':valid?'#70dfb3':'#ff9278'
+ $('#metrics').textContent=(s.demo?s.hz+' Hz':(s.remote_hz||0)+' Hz at serial  /  '+s.hz+' Hz here')+'   /   '+(s.age===null?'—':Math.round(s.age*1000)+' ms since arrival')+'   /   Accuracy '+(['unreliable','low','medium','high'][s.quality]||'—')
+ $('#msg').textContent=s.status+(s.demo||!s.samples?'':`  ·  ${s.jumps} sequence jumps  ·  ${s.errors} reader errors`)
+ $('#source').textContent=s.demo?'GENERATED DATA':s.source==='Local serial'?'LOCAL SERIAL':(s.source||'—').toUpperCase()+'  /  SSH'
+ $('#count').textContent=(s.samples||0).toLocaleString()+' frames'
+ const q=latest&&multiply(ref,latest);draw(q)
+ const [x,y,z,w]=q||[0,0,0,1],angles=[Math.atan2(2*(w*x+y*z),1-2*(x*x+y*y)),Math.asin(Math.max(-1,Math.min(1,2*(w*y-z*x)))),Math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))]
+ document.querySelectorAll('strong').forEach((el,i)=>el.textContent=q?(angles[i]*180/Math.PI).toFixed(1)+'°':'—')
+}
+async function tick(){
+ try{render(await (await fetch('/data',{signal:AbortSignal.timeout(800)})).json())}
+ catch{render({age:null,hz:0,status:'Viewer server unavailable'})}
+ requestAnimationFrame(tick)
+}tick()
+</script></html>
