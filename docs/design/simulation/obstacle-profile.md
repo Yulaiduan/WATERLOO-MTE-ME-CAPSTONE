@@ -207,7 +207,7 @@ margin together. Neither 0.20 s nor 0.40 s is an accepted team requirement.
 ## Practical hardware route — October 19 follow-up
 
 Established hardware addresses this class of problem through rebound damping
-and torque-controlled compliance. This does not mean a completed CAMEL solution
+and torque-controlled compliance. This does not mean a completed Horizon solution
 has been built or demonstrated. The quintic above is a reference trajectory;
 an encoder/feedback loop and a capable actuator are needed to track it.
 
@@ -215,11 +215,11 @@ The closest everyday analogy is a mountain-bike suspension extending after a
 bump or into a dip. [RockShox's tuning guide](https://www.sram.com/en/rockshox/learn/suspension-fine-tuning)
 explains that rebound damping controls extension speed. Too little permits
 rapid return/bounce; too much prevents timely recovery and can reduce ground
-contact. Apply this tradeoff to CAMEL rather than assuming that slower extension
+contact. Apply this tradeoff to Horizon rather than assuming that slower extension
 is always better. Bicycle spring laws and geometry do not directly size our
 constant-force leg or establish an interchangeable part.
 
-For CAMEL, the recommended prototype sequence is:
+For Horizon, the recommended prototype sequence is:
 
 1. Retain Jon's spring mechanism and measure the actual leg's force, moving
    inertia, friction and available stroke. Add a joint encoder and measure
@@ -243,7 +243,7 @@ For CAMEL, the recommended prototype sequence is:
 Low-ratio brushless motor transmissions with torque/impedance control have been
 demonstrated in physical legged robots; see the
 [Open Dynamic Robot Initiative paper](https://arxiv.org/abs/1910.00093).
-This supports the implementation route, not specific CAMEL motor sizing or
+This supports the implementation route, not specific Horizon motor sizing or
 the achievable performance of a proposed high-ratio gearbox. A
 [four-quadrant controller](https://www.maxongroup.com/en-us/knowledge-and-support/blog/id-1-q-vs-4-q-controllers-21876)
 can command braking torque in either direction. Provide an energy sink compatible
@@ -294,7 +294,7 @@ it as a tracking/clearance example. The physical design objective should compare
 contact recovery and impact mitigation together, allowing finite tire/suspension
 compliance after touchdown rather than assuming exact zero-speed arrival at an
 unmeasured floor. No preferred damping, speed cap or landing deadline has yet
-been validated for CAMEL.
+been validated for Horizon.
 
 ## Clarifying the motor-sizing discussion — October 19
 

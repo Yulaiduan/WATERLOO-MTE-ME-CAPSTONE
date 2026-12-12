@@ -1,6 +1,8 @@
-# CAMEL
+# Horizon
 
-**Controlled Active-Suspension Mobility for Extreme Landscapes** is the ME 481/482 capstone project of Group 40 (Fall 2026 registration). The team is developing an all-terrain mobile platform intended to combine efficient wheeled travel with active adaptation to uneven ground. A specific use case and measurable performance targets are still to be selected with the external partner.
+**Horizon** is the ME 481/482 capstone project of Group 40 at the University of Waterloo. The team is developing a wheeled quadruped with active suspension for uneven terrain. The use case and performance targets remain open.
+
+The Fall 2026 registration used **CAMEL** (Controlled Active-Suspension Mobility for Extreme Landscapes). See the [project naming record](docs/decisions/0001-horizon-name.md) for how older records and saved configurations relate to Horizon.
 
 The team's [GitHub repository](https://github.com/Yulaiduan/WATERLOO-MTE-ME-CAPSTONE) is the shared home for documentation and engineering code. It is currently **public**; include only material approved for public sharing.
 

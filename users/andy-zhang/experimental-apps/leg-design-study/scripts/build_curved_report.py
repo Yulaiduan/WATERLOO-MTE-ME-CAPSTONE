@@ -206,7 +206,7 @@ class CurvedReport(Report):
 
 def build_pdf(d,sections):
     target=APP/'docs/curved-path-report.pdf';r=CurvedReport(target,d)
-    r.c.setTitle('CAMEL | Curved paths for lateral wheel movement')
+    r.c.setTitle('Horizon | Curved paths for lateral wheel movement')
     for i,s in enumerate(sections):
         r.section(f'{i+1:02} / CURVED PATH STUDY',s['title'],s['subtitle']);y=665
         for b in s['blocks']:
@@ -238,8 +238,8 @@ def build_html(d,sections):
     toc=''.join(f'<a href="#{s["id"]}">{i+1:02} {s["title"]}</a>' for i,s in enumerate(sections))
     payload=json.dumps(d,separators=(',',':'),ensure_ascii=False).replace('<','\\u003c')
     out='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-    out+='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>CAMEL · Curved paths and lateral movement</title><style>'+css+'</style></head><body>'
-    out+='<header class="top"><div class="brand">CAMEL <small>Curved path report / October 2026</small></div><div class="top-actions"><a id="pdf-link" href="docs/curved-path-report.pdf">PDF report ↗</a><button class="print-button" id="print-report">Print report</button></div></header>'
+    out+='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Horizon · Curved paths and lateral movement</title><style>'+css+'</style></head><body>'
+    out+='<header class="top"><div class="brand">Horizon <small>Curved path report / October 2026</small></div><div class="top-actions"><a id="pdf-link" href="docs/curved-path-report.pdf">PDF report ↗</a><button class="print-button" id="print-report">Print report</button></div></header>'
     out+='<div class="hero"><div><p class="eyebrow">RATIO CHANGES · ORIGINAL PHASE ZERO</p><h1>Curved paths.<br>Room to move sideways.</h1><p>Compare 25, 50, 75 and 100 mm of lateral travel, with explicit force, control and packaging tradeoffs.</p></div><div class="hero-box"><b>Offline design report</b><span>325 mm total /285 mm useful</span><span>2,953,002 windows searched</span></div></div>'
     out+='<main class="reader"><nav class="toc">'+toc+'<small>Static figures and evidence.<br>No server or network needed.</small></nav><article class="report">'+''.join(bodies)
     out+='<div class="links"><a href="docs/curved-path-study.md">Detailed design record</a><a href="docs/curved-path-results.json">Numerical evidence</a><a href="docs/revisions.md">Revision map</a><a href="force-travel.html">Earlier force report</a><a href="inversion-paths.html">Earlier inversion report</a></div></article></main>'

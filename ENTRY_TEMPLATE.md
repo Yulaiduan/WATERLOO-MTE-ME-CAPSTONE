@@ -6531,3 +6531,65 @@ The next hardware test measures actuator response and sample age during a restra
 Kinefold is archived and its published snapshot is linked from the legacy archive.
 Use Jon's current VSL and the relevant internal tables for hardware testing and implementation.
 Ask Andy for the table revision when needed and record measured results separately from predictions.
+
+
+## Entry: 2026-12-12 — Andy Zhang — Horizon development name
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** Project documentation and visible member app labels.
+- **Associated Issue/Task:** Record the transition from CAMEL to Horizon across active capstone documentation and offline reports.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Naming decision, documentation, diagram, displayed app labels and report generators.
+- `CONTRIBUTING.md`
+- `ENTRY_TEMPLATE.md`
+- `README.md`
+- `context/start-here.md`
+- `context/users/yulai-duan/2026-11-19-standing-control.md`
+- `docs/README.md`
+- `docs/architecture.md`
+- `docs/benchmarks/2026-10-02-requirement-parameter-screen/README.md`
+- `docs/benchmarks/2026-10-02-requirement-parameter-screen/parameter-relationships.md`
+- `docs/decisions/0001-horizon-name.md`
+- `docs/design/controls/assets/standing-control-loop.svg`
+- `docs/design/simulation/obstacle-profile.md`
+- `docs/design/simulation/terrain-training-spec.md`
+- `users/andy-zhang/experimental-apps/leg-design-study/curved-paths.html`
+- `users/andy-zhang/experimental-apps/leg-design-study/design-sweep-brief.html`
+- `users/andy-zhang/experimental-apps/leg-design-study/force-travel.html`
+- `users/andy-zhang/experimental-apps/leg-design-study/index.html`
+- `users/andy-zhang/experimental-apps/leg-design-study/inversion-paths.html`
+- `users/andy-zhang/experimental-apps/leg-design-study/rms-link-comparison.html`
+- `users/andy-zhang/experimental-apps/leg-design-study/scripts/build_curved_report.py`
+- `users/andy-zhang/experimental-apps/leg-design-study/scripts/build_design_report.py`
+- `users/andy-zhang/experimental-apps/leg-design-study/scripts/build_force_report.py`
+- `users/andy-zhang/experimental-apps/leg-design-study/scripts/build_inversion_report.py`
+- `users/andy-zhang/experimental-apps/leg-design-study/scripts/build_rms_report.py`
+- `users/andy-zhang/experimental-apps/leg-design-study/scripts/build_sweep_brief.py`
+- `users/andy-zhang/experimental-apps/leg-design-study/scripts/build_unequal_report.py`
+- `users/andy-zhang/experimental-apps/leg-design-study/unequal-inversion.html`
+- `users/andy-zhang/experimental-apps/wheel-leg-lab/docs/constant-lift.md`
+- `users/andy-zhang/experimental-apps/wheel-leg-lab/docs/link-sizing.md`
+- `users/andy-zhang/experimental-apps/wheel-leg-lab/scripts/build_animations.py`
+- `users/yulai-duan/experimental-apps/controls-lab/README.md`
+- `users/yulai-duan/experimental-apps/controls-lab/context/README.md`
+- `users/yulai-duan/experimental-apps/controls-lab/index.html`
+- **API/Interface Changes:** The Controls Lab HTML download is now Horizon-Controls-Lab.html. Existing setup keys, source evidence, Git hooks and model identifiers remain compatible.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** preliminary
+- **Research/Policy Validation:** Checked relative Markdown links, parsed the SVG and changed Python sources, and ran the Controls Lab verifier (3,772 checks). Edge displayed Controls Lab and the leg study at 390 and 1440 px without horizontal overflow. The Controls Lab download used the new name. Historical PDFs and numerical plots were not rebuilt.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+Canonical physics is NOT APPLICABLE to these documentation and presentation changes.
+
+## 4. Compute Saving Handoff State
+
+Use Horizon in new project records and development folders.
+The naming decision explains historical CAMEL references and the identifiers needed for compatibility.
+The update preserves the Kinefold archive in 19dbd9b and leaves the five-bump study in its open review.

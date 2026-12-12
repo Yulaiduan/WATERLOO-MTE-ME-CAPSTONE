@@ -130,7 +130,7 @@ which optimizes spring parameters using torque and angle histories. Our historie
 here are derived static loads. A mission-based fit should use measured or
 simulated time histories. [Bjelonic et al.](https://arxiv.org/html/2301.03509v1)
 measured a 33% improvement in their torque-square metric and 11% longer operation
-on their ANYmal configuration; these different percentages illustrate why CAMEL
+on their ANYmal configuration; these different percentages illustrate why Horizon
 must measure total electrical energy separately. Neither paper establishes our
 specific preload or COM values.
 

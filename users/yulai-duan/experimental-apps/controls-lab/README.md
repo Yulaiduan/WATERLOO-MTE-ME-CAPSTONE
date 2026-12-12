@@ -1,4 +1,4 @@
-# CAMEL Controls Lab
+# Horizon Controls Lab
 
 Yulai Duan with Codex · October 26, 2026 · Analytical teaching tool; hardware gains are not validated.
 

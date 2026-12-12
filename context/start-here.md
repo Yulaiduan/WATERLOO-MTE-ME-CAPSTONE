@@ -1,12 +1,12 @@
-# CAMEL context packet
+# Horizon context packet
 
-Maintainer: CAMEL team. Updated: 2026-10-08.
-Status: orientation snapshot; follow the linked records for current detail.
-When uploading this file to ChatGPT, record the Git commit of the copy alongside it.
+Maintainer: Horizon team. Updated: 2026-12-12.
+Include the Git revision or snapshot date when sharing this packet.
 
-CAMEL means Controlled Active-Suspension Mobility for Extreme Landscapes, the
-ME 481/482 Group 40 all-terrain platform proposal. The four spring-assisted
-wheeled legs and active adaptation are a preliminary concept. Use case,
+Horizon is the University of Waterloo ME 481/482 Group 40 all-terrain platform.
+Use **Horizon** for development and documentation. Earlier sources use
+[CAMEL](../docs/decisions/0001-horizon-name.md) for the same project.
+The four spring-assisted wheeled legs and active adaptation are a preliminary concept. Use case,
 accepted performance requirements, hardware selection and approval still need
 confirmation; chat suggestions do not settle them.
 

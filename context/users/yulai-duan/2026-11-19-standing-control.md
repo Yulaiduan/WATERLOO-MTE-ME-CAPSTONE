@@ -1,4 +1,4 @@
-# CAMEL standing control
+# Horizon standing control
 
 The proposed design puts the standing controller on the STM32. The Pixhawk measures body attitude and the suspension drives return joint feedback directly to that controller. The Jetson can request speed and height over SPI. If Linux freezes or reboots during standing, the STM32 can still observe and correct tilt, provided the Pixhawk, STM32 and drives stay powered and their feedback is healthy. This behaviour still needs a restrained hardware test.
 

@@ -1,4 +1,4 @@
-# Contributing to CAMEL
+# Contributing to Horizon
 
 Use the [repository architecture](README.md#repository-architecture) to choose a home for related work. The repository is public; include only material approved for public sharing.
 

@@ -23,3 +23,9 @@ User requested total chassis mass, division by four for leg calculations, and ch
 Old schema-1/model-1 corner setups migrate by multiplying mass by four and retaining zero linkage masses, including direct mode. Plots recompute inertia at each pose. Numeric and slider controls synchronize, imported/typed larger values expand ranges, invalid inputs retain prior valid results, and save/reset includes all masses.
 
 Numerical verification: 3,772 assertions pass, including 651 source poses and 131 independent uniform-rod kinetic-energy integrations from finite differences of frozen source endpoints (maximum generalized inertia error 1.59e-10 kg m²). This establishes the declared approximation's arithmetic, not a measured vehicle response. Browser and publication evidence is in browser-checks.json and the contribution entry.
+
+## 2026-12-12 · Horizon name
+
+The title, header and offline HTML filename now use Horizon. Model and setup identifiers are unchanged. The [naming record](../../../../../docs/decisions/0001-horizon-name.md) explains compatibility.
+
+The Controls Lab verifier passed 3,772 checks. Edge displayed the Horizon header at widths of 390 and 1440 pixels and exported Horizon-Controls-Lab.html.

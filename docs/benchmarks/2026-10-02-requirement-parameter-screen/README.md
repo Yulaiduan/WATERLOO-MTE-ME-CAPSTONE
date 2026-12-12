@@ -1,4 +1,4 @@
-# CAMEL geometry and spring ranges for the requirement tests
+# Horizon geometry and spring ranges for the requirement tests
 
 [Documentation home](../../README.md) · [Simulation component](../../../simulation/README.md)
 
@@ -22,13 +22,13 @@ The mechanism is four coupled one-DOF legs plus two shared side-drive commands. 
 
 | Source | Evidence and its use here |
 | --- | --- |
-| [Alamdari and Krovi, 2016](https://doi.org/10.1016/j.mechmachtheory.2016.02.010) | Articulated leg-wheel design combines link geometry with spring stiffness/preload optimization. The accessible publisher abstract supports this design method; full numerical results were not accessible and were not used as CAMEL dimensions. |
-| [Bjelonic et al., 2023](https://arxiv.org/html/2301.03509v1) | Experiments on ANYmal with an optimized parallel spring report a 33% improvement in the torque-square metric, 30% lower maximum joint torque, and 11% longer operation time on flat terrain. Their spring/cam is different from CAMEL. This supports measuring battery energy separately from torque reduction. |
-| [Belov et al., 2024](https://arxiv.org/html/2411.18295v1) | Derives optimal linear spring parameters from angle and torque histories by minimizing squared residual actuator torque. Its reported large gains concern a simplified simulated leg; this study uses the fitting idea without transferring those gains to CAMEL. |
-| [Keep Rollin, 2019](https://arxiv.org/abs/1809.03557) | A wheeled ANYmal experiment reports 83% lower cost of transport relative to its legged comparison and a speed of 4 m/s. This supports wheeled cruise but gives no direct 15 km prediction for CAMEL. |
+| [Alamdari and Krovi, 2016](https://doi.org/10.1016/j.mechmachtheory.2016.02.010) | Articulated leg-wheel design combines link geometry with spring stiffness/preload optimization. The accessible publisher abstract supports this design method; full numerical results were not accessible and were not used as Horizon dimensions. |
+| [Bjelonic et al., 2023](https://arxiv.org/html/2301.03509v1) | Experiments on ANYmal with an optimized parallel spring report a 33% improvement in the torque-square metric, 30% lower maximum joint torque, and 11% longer operation time on flat terrain. Their spring/cam is different from Horizon. This supports measuring battery energy separately from torque reduction. |
+| [Belov et al., 2024](https://arxiv.org/html/2411.18295v1) | Derives optimal linear spring parameters from angle and torque histories by minimizing squared residual actuator torque. Its reported large gains concern a simplified simulated leg; this study uses the fitting idea without transferring those gains to Horizon. |
+| [Keep Rollin, 2019](https://arxiv.org/abs/1809.03557) | A wheeled ANYmal experiment reports 83% lower cost of transport relative to its legged comparison and a speed of 4 m/s. This supports wheeled cruise but gives no direct 15 km prediction for Horizon. |
 | [Schwalbe rolling resistance guidance](https://www.schwalbe.com/en/technology-faq/rolling-resistance/) | Tire diameter, pressure, tread and construction affect losses. Smaller diameters increase deformation at the same pressure; road and rough-surface pressure tradeoffs differ. Diameter alone cannot identify an energy optimum. |
-| [Schwalbe 50-203 Big Apple specification](https://www.schwalbe.com/en/Big-Apple-11100681.02) | The indexed manufacturer page lists 310 g for the tire and a 55 kg maximum tire load. It is a tire-only value, not a complete wheel mass or a CAMEL impact/side-load rating. Product revisions differ; verify the purchased SKU. |
-| [Boston Dynamics patent US11130235B2](https://patents.google.com/patent/US11130235B2/en) | Describes a 2:1 hip/knee belt relationship producing straight-line endpoint motion. It supports the mechanism concept, not CAMEL's detailed pulley topology or performance. |
+| [Schwalbe 50-203 Big Apple specification](https://www.schwalbe.com/en/Big-Apple-11100681.02) | The indexed manufacturer page lists 310 g for the tire and a 55 kg maximum tire load. It is a tire-only value, not a complete wheel mass or a Horizon impact/side-load rating. Product revisions differ; verify the purchased SKU. |
+| [Boston Dynamics patent US11130235B2](https://patents.google.com/patent/US11130235B2/en) | Describes a 2:1 hip/knee belt relationship producing straight-line endpoint motion. It supports the mechanism concept, not Horizon's detailed pulley topology or performance. |
 
 ## Proposed simulation inputs
 
@@ -249,7 +249,7 @@ Use a constrained comparison rather than a single weighted score that can trade 
 | Cost <CAD 15,000 | Costed bill of materials with shipping, fabrication, electronics and contingency; link length alone cannot verify it. |
 | Teleoperation ≥100 m | Separate radio/control test with latency, loss and stopping behavior; mechanical optimization cannot establish range. |
 
-First vary equal link length, actual wheel packages, COM placement, drum radius and preload/rate together. Suggested broad link points are 160, 200, 240, 280, 350, 400 mm. Use at least empty and 0.3 payload cases, plus the 35 kg mass boundary. Maintain one realistic controller family and equivalent tuning effort across designs. Reject mechanical/contact failures before fitting an energy-response model. Then fit a cross-validated quadratic response surface or other surrogate to successful simulation data and verify its proposed optimum in fresh runs. Do not regress commercial robot headline specifications to infer CAMEL's optimum: the battery, gearing, control, mass and terrain conditions differ.
+First vary equal link length, actual wheel packages, COM placement, drum radius and preload/rate together. Suggested broad link points are 160, 200, 240, 280, 350, 400 mm. Use at least empty and 0.3 payload cases, plus the 35 kg mass boundary. Maintain one realistic controller family and equivalent tuning effort across designs. Reject mechanical/contact failures before fitting an energy-response model. Then fit a cross-validated quadratic response surface or other surrogate to successful simulation data and verify its proposed optimum in fresh runs. Do not regress commercial robot headline specifications to infer Horizon's optimum: the battery, gearing, control, mass and terrain conditions differ.
 
 ## Reproduction and checks
 

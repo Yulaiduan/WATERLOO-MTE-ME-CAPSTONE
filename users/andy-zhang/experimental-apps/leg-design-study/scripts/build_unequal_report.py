@@ -191,7 +191,7 @@ class UnequalReport(Report):
 
 def build_pdf(d,ss):
     target=APP/'docs/unequal-inversion-report.pdf';r=UnequalReport(target,d)
-    r.c.setTitle('CAMEL | Unequal-link invertible curved paths')
+    r.c.setTitle('Horizon | Unequal-link invertible curved paths')
     for i,s in enumerate(ss):
         r.section(f'{i+1:02} / UNEQUAL LINK STUDY',s['title'],s['subtitle']);y=665
         for b in s['blocks']:
@@ -233,8 +233,8 @@ def build_html(d,ss):
     toc=''.join(f'<a href="#{s["id"]}">{i+1:02} {s["title"]}</a>' for i,s in enumerate(ss))
     payload=json.dumps(d,separators=(',',':'),ensure_ascii=False).replace('<','\\u003c')
     out='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-    out+='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src file: data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>CAMEL · Unequal links through inversion</title><style>'+css+'</style></head><body>'
-    out+='<header class="top"><div class="brand">CAMEL <small>Unequal-link report / October 2026</small></div><div class="top-actions"><a id="pdf-link" href="docs/unequal-inversion-report.pdf">PDF report ↗</a><button class="print-button" id="print-report">Print report</button></div></header>'
+    out+='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src file: data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Horizon · Unequal links through inversion</title><style>'+css+'</style></head><body>'
+    out+='<header class="top"><div class="brand">Horizon <small>Unequal-link report / October 2026</small></div><div class="top-actions"><a id="pdf-link" href="docs/unequal-inversion-report.pdf">PDF report ↗</a><button class="print-button" id="print-report">Print report</button></div></header>'
     out+='<div class="hero"><div><p class="eyebrow">ALPHA ZERO · CURVED PATHS · FULL IDEAL INVERSION</p><h1>Upper link longer.<br>Within 1.25x.</h1><p>Four upper-long examples within the required length limit, with full inversion animations and explicit packaging limits.</p></div><div class="hero-box"><b>Offline design report</b><span>325 mm total /285 mm useful</span><span>6,601,338 windows searched</span></div></div>'
     out+='<main class="reader"><nav class="toc">'+toc+'<small>Static offline evidence.<br>No server or network needed.</small></nav><article class="report">'+''.join(bodies)
     out+='<div class="links"><a href="docs/unequal-inversion-study.md">Detailed design record</a><a href="docs/unequal-inversion-results.json">Numerical evidence</a><a href="docs/unequal-animations/manifest.json">GIF manifest</a><a href="docs/revisions.md">Revision map</a><a href="curved-paths.html">Earlier curved paths</a></div></article></main>'

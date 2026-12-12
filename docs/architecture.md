@@ -4,7 +4,7 @@ Status: **concept from the Fall 2026 project registration form**, subject to req
 
 ## System intent
 
-CAMEL is an all-terrain wheeled quadruped intended to preserve efficient wheeled motion while adapting its chassis to uneven ground. The specific application is still open. The registration form mentions several possible applications as examples, not as commitments.
+Horizon is an all-terrain wheeled quadruped intended to preserve efficient wheeled motion while adapting its chassis to uneven ground. The specific application is still open. The registration form mentions several possible applications as examples, not as commitments.
 
 ## Proposed subsystem boundaries
 

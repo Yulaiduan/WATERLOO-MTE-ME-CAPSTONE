@@ -172,7 +172,7 @@ Those results retain their original scope. Latest solver, browser, native-window
 MATLAB and launcher evidence is in [validation](validation.md); current curated
 passive defaults and integration changes are in [mechanism audit](mechanism-audit.md).
 These are ideal numerical checks, not acceptance of the sketch's hardware or a
-canonical CAMEL robot.
+canonical Horizon robot.
 
 ## Vertical end force and live interaction
 

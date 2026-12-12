@@ -41,8 +41,8 @@ def fmt(value, digits=2):
 class Report:
     def __init__(self, target, data):
         self.c = canvas.Canvas(str(target), pagesize=(W, H), pageCompression=1, invariant=1)
-        self.c.setTitle('CAMEL | Generalized wheel-leg design study')
-        self.c.setAuthor('Andy Zhang with Codex | CAMEL member experiment')
+        self.c.setTitle('Horizon | Generalized wheel-leg design study')
+        self.c.setAuthor('Andy Zhang with Codex | Horizon member experiment')
         self.data = data
         self.page = 0
 
@@ -61,7 +61,7 @@ class Report:
         self.page += 1
         self.c.setFillColor(NAVY)
         self.c.rect(0, H-12, W, 12, fill=1, stroke=0)
-        self.text(48, 797, 'CAMEL  /  CONTROLLED ACTIVE-SUSPENSION MOBILITY FOR EXTREME LANDSCAPES', 7.3, TEAL, bold=True)
+        self.text(48, 797, 'Horizon  /  WATERLOO ME 481/482  /  GROUP 40', 7.3, TEAL, bold=True)
         self.text(48, 772, label.upper(), 8, GRAY, bold=True)
         self.text(48, 753, title, 23, NAVY, bold=True)
         if subtitle:

@@ -47,7 +47,7 @@ def main():
  cards+='<a href="/linkage/"><h2>Detailed linkage bench</h2><p>Two-coordinate drive, spring, impedance, finite actuator response and local analysis.</p></a>'
  cards+='<a href="/physics/"><h2>Pymunk spring bench</h2><p>Actual engine, 50 mm extension spring, joint loads, pulse inputs and native debug view.</p></a>'
  cards+='<a href="/recorded/"><h2>Recorded remote preview</h2><p>Offline playback with moving disturbance profile and force values in N / kgf.</p></a>'
- gallery='<p class="scope">Andy Zhang · experimental studies from both chats · kinematics and fixture dynamics, not a validated CAMEL robot.</p><div class="gallery">'+cards+'</div>'
+ gallery='<p class="scope">Andy Zhang · experimental studies from both chats · kinematics and fixture dynamics, not a validated Horizon robot.</p><div class="gallery">'+cards+'</div>'
  (ROOT/'web/animations/index.html').write_text(page('Wheel Leg Lab studies',gallery),encoding='utf-8')
  print('Built seven motion studies, recorded preview and toolkit gallery.')
 

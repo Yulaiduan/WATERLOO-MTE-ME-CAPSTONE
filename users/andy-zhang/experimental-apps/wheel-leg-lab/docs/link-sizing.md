@@ -39,7 +39,7 @@ from downward vertical; existing q fields in CSV/config metrics remain compatibl
 Defaults other than the starting radius/lift are editable demo assumptions:
 20 mm start/end reserves, 200 mm chassis depth, 20 mm air gap, 100 N net vertical
 load per leg, L=100–600 mm in 5 mm increments, start placements every 1°.
-These are not confirmed CAMEL dimensions, spring parameters or motor ratings.
+These are not confirmed Horizon dimensions, spring parameters or motor ratings.
 
 ## Conversions and enumeration
 

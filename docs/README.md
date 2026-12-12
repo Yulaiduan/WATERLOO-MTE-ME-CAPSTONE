@@ -1,9 +1,10 @@
 # Documentation map
 
-This folder is the home for the CAMEL project's technical and onboarding documentation. The [project README](../README.md) is the short public-facing overview. Keep details here, and distinguish agreed decisions from proposed concepts and unanswered questions.
+This folder is the home for the Horizon project's technical and onboarding documentation. The [project README](../README.md) is the short public-facing overview. Keep details here, and distinguish agreed decisions from proposed concepts and unanswered questions.
 
 | Document | Purpose | Current status |
 | --- | --- | --- |
+| [Project naming](decisions/0001-horizon-name.md) | Transition from CAMEL to Horizon, folder names and compatibility | Development name in use since 2026-12-12 |
 | [Architecture](architecture.md) | System concept, subsystem boundaries, and interfaces to define | Preliminary, based on the registration form |
 | [Setup](setup.md) | Reproducible workspace and validation environment | Python CPU validator available; canonical model pending |
 | [Repository architecture](../README.md#repository-architecture) | Component boundaries, shared interfaces and GPU workflow | Entry protocol implemented; engineering components still scaffolds |
