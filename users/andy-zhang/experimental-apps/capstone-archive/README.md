@@ -1,8 +1,26 @@
 # Legacy Capstone archive
 
-Owner: Andy Zhang. Updated: 2026-10-10. Status: historical preservation, not an active simulation.
+Owner: Andy Zhang. Updated 2026-12-12. Historical archive.
 
 Portable continuation: [context.md](context.md) and [laptop handoff](../laptop-handoff.md).
+
+## Kinefold
+
+Andy retired Kinefold on 2026-12-12. The [published snapshot](https://github.com/Yulaiduan/WATERLOO-MTE-ME-CAPSTONE/tree/11eb6e17cf800cd81d426cac838a33d3e5f0fe9b/users/andy-zhang/experimental-apps/kinefold)
+contains all 201 tracked files, including the solver, launchers, portable
+configurations, studies and app instructions. For hardware work, use
+[Andy's current modelling sources](../../../../context/users/andy-zhang/README.md#hardware-testing-and-implementation).
+
+To recover the published files from a full clone, run this at the repository
+root with an unused output filename. Extract the ZIP into a separate folder.
+
+```sh
+git archive --format=zip --output=../published-kinefold.zip 11eb6e17cf800cd81d426cac838a33d3e5f0fe9b -- users/andy-zhang/experimental-apps/kinefold
+```
+
+The local archive also preserves the working UI edits, profile library, exports
+and run files. Those private files are outside Git. The older archive restorers
+below apply only to their respective snapshots.
 
 ## Return-to-PC preservation, 2026-10-19
 

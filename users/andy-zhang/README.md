@@ -1,4 +1,7 @@
-# Andy Zhang — experimental workspace
+# Andy Zhang — hardware testing and implementation
+
+See the [current modelling sources and hardware handoff](../../context/users/andy-zhang/README.md#hardware-testing-and-implementation)
+before selecting test inputs.
 
 Apps and toolkits: [experimental-apps](experimental-apps/README.md).
 General conversation context: [member context](../../context/users/andy-zhang/README.md).

@@ -6291,3 +6291,243 @@ Whole-checkout validation was attempted with check_entry.py --base origin/main -
 The engineering summary links the direct Pixhawk and drive feedback paths to the STM32.
 The figure identifies the Jetson SPI link and the separate suspension and wheel buses.
 The next hardware test measures actuator response and sample age during a restrained Jetson reboot.
+
+
+## Entry: 2026-12-12 — Andy Zhang — Archive Kinefold for hardware testing
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** Andy's experimental apps and member context.
+- **Associated Issue/Task:** Andy requested Kinefold retirement and identified Jon's VSL and internal tables as current modelling sources for hardware testing and implementation.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Updated member and archive indexes and this log. Retired the entire Kinefold app, including its app-local instructions, as a single historical snapshot at `11eb6e1`. No shared rules changed.
+- `ENTRY_TEMPLATE.md`
+- `context/users/andy-zhang/README.md`
+- `users/andy-zhang/README.md`
+- `users/andy-zhang/experimental-apps/README.md`
+- `users/andy-zhang/experimental-apps/capstone-archive/README.md`
+
+<details>
+<summary>201 paths retired from the active checkout</summary>
+
+- `users/andy-zhang/experimental-apps/kinefold/.gitignore`
+- `users/andy-zhang/experimental-apps/kinefold/8325-drop15-study.md`
+- `users/andy-zhang/experimental-apps/kinefold/AGENTS.md`
+- `users/andy-zhang/experimental-apps/kinefold/README.md`
+- `users/andy-zhang/experimental-apps/kinefold/Setup Kinefold.cmd`
+- `users/andy-zhang/experimental-apps/kinefold/Start Kinefold.cmd`
+- `users/andy-zhang/experimental-apps/kinefold/Stop Kinefold.cmd`
+- `users/andy-zhang/experimental-apps/kinefold/actuation_limits.py`
+- `users/andy-zhang/experimental-apps/kinefold/actuator-calculator-ui.js`
+- `users/andy-zhang/experimental-apps/kinefold/actuator-calculator.css`
+- `users/andy-zhang/experimental-apps/kinefold/actuator-calculator.js`
+- `users/andy-zhang/experimental-apps/kinefold/actuator-calculator.md`
+- `users/andy-zhang/experimental-apps/kinefold/actuator-workspace.js`
+- `users/andy-zhang/experimental-apps/kinefold/actuator_comparison.py`
+- `users/andy-zhang/experimental-apps/kinefold/analytical_contact.py`
+- `users/andy-zhang/experimental-apps/kinefold/app.js`
+- `users/andy-zhang/experimental-apps/kinefold/automatic-comparison.css`
+- `users/andy-zhang/experimental-apps/kinefold/automatic-comparison.js`
+- `users/andy-zhang/experimental-apps/kinefold/automatic-comparison.md`
+- `users/andy-zhang/experimental-apps/kinefold/build-v5-profiles.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/build_findings_report.py`
+- `users/andy-zhang/experimental-apps/kinefold/case-ui.js`
+- `users/andy-zhang/experimental-apps/kinefold/comparison-replay-bridge.js`
+- `users/andy-zhang/experimental-apps/kinefold/comparison-replay.css`
+- `users/andy-zhang/experimental-apps/kinefold/comparison-replay.js`
+- `users/andy-zhang/experimental-apps/kinefold/comparison_replay_service.py`
+- `users/andy-zhang/experimental-apps/kinefold/comparison_replay_worker.py`
+- `users/andy-zhang/experimental-apps/kinefold/comparison_service.py`
+- `users/andy-zhang/experimental-apps/kinefold/contact-render.js`
+- `users/andy-zhang/experimental-apps/kinefold/contact-scenarios.md`
+- `users/andy-zhang/experimental-apps/kinefold/contact-ui.js`
+- `users/andy-zhang/experimental-apps/kinefold/contact_cases.py`
+- `users/andy-zhang/experimental-apps/kinefold/contact_dynamics.py`
+- `users/andy-zhang/experimental-apps/kinefold/contact_study.py`
+- `users/andy-zhang/experimental-apps/kinefold/context.md`
+- `users/andy-zhang/experimental-apps/kinefold/context/README.md`
+- `users/andy-zhang/experimental-apps/kinefold/conventions.js`
+- `users/andy-zhang/experimental-apps/kinefold/coupling-validation.md`
+- `users/andy-zhang/experimental-apps/kinefold/designs.js`
+- `users/andy-zhang/experimental-apps/kinefold/desktop_viewer.py`
+- `users/andy-zhang/experimental-apps/kinefold/dynamic-analysis.js`
+- `users/andy-zhang/experimental-apps/kinefold/dynamic-analysis.md`
+- `users/andy-zhang/experimental-apps/kinefold/dynamic-results.css`
+- `users/andy-zhang/experimental-apps/kinefold/dynamic-results.js`
+- `users/andy-zhang/experimental-apps/kinefold/dynamic_model.py`
+- `users/andy-zhang/experimental-apps/kinefold/dynamics.py`
+- `users/andy-zhang/experimental-apps/kinefold/encode_terrain_animation.py`
+- `users/andy-zhang/experimental-apps/kinefold/energy-analysis.js`
+- `users/andy-zhang/experimental-apps/kinefold/energy-calculator.md`
+- `users/andy-zhang/experimental-apps/kinefold/energy-ui.js`
+- `users/andy-zhang/experimental-apps/kinefold/energy-workspace.css`
+- `users/andy-zhang/experimental-apps/kinefold/equilibrium-data.js`
+- `users/andy-zhang/experimental-apps/kinefold/equilibrium-diagrams.js`
+- `users/andy-zhang/experimental-apps/kinefold/equilibrium-plots.md`
+- `users/andy-zhang/experimental-apps/kinefold/equilibrium.css`
+- `users/andy-zhang/experimental-apps/kinefold/equilibrium.js`
+- `users/andy-zhang/experimental-apps/kinefold/export_terrain_animation.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/exports/README.md`
+- `users/andy-zhang/experimental-apps/kinefold/finite_contact_model.py`
+- `users/andy-zhang/experimental-apps/kinefold/finite_pymunk_contact.py`
+- `users/andy-zhang/experimental-apps/kinefold/gear-response-study.md`
+- `users/andy-zhang/experimental-apps/kinefold/gear_response_study.py`
+- `users/andy-zhang/experimental-apps/kinefold/index.html`
+- `users/andy-zhang/experimental-apps/kinefold/info-disclosure.css`
+- `users/andy-zhang/experimental-apps/kinefold/info-disclosure.js`
+- `users/andy-zhang/experimental-apps/kinefold/model.js`
+- `users/andy-zhang/experimental-apps/kinefold/motor-gearbox-catalog.css`
+- `users/andy-zhang/experimental-apps/kinefold/motor-gearbox-catalog.js`
+- `users/andy-zhang/experimental-apps/kinefold/motor-gearbox-catalog.json`
+- `users/andy-zhang/experimental-apps/kinefold/motor-model.md`
+- `users/andy-zhang/experimental-apps/kinefold/motor-ui.js`
+- `users/andy-zhang/experimental-apps/kinefold/motor_model.py`
+- `users/andy-zhang/experimental-apps/kinefold/motor_rotor_constraint.py`
+- `users/andy-zhang/experimental-apps/kinefold/nonideal-study.md`
+- `users/andy-zhang/experimental-apps/kinefold/nonideal_study.py`
+- `users/andy-zhang/experimental-apps/kinefold/parametric-presets.md`
+- `users/andy-zhang/experimental-apps/kinefold/plotly-runtime.js`
+- `users/andy-zhang/experimental-apps/kinefold/plotly.css`
+- `users/andy-zhang/experimental-apps/kinefold/preset-analysis.js`
+- `users/andy-zhang/experimental-apps/kinefold/preset-flow.js`
+- `users/andy-zhang/experimental-apps/kinefold/preset-store.js`
+- `users/andy-zhang/experimental-apps/kinefold/preset-workbench.css`
+- `users/andy-zhang/experimental-apps/kinefold/preset-workbench.js`
+- `users/andy-zhang/experimental-apps/kinefold/preset_service.py`
+- `users/andy-zhang/experimental-apps/kinefold/preview-geometry.js`
+- `users/andy-zhang/experimental-apps/kinefold/preview.py`
+- `users/andy-zhang/experimental-apps/kinefold/profile_service.py`
+- `users/andy-zhang/experimental-apps/kinefold/profiles/README.md`
+- `users/andy-zhang/experimental-apps/kinefold/project-store.js`
+- `users/andy-zhang/experimental-apps/kinefold/reference-source.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/reference-v4.js`
+- `users/andy-zhang/experimental-apps/kinefold/reference.json`
+- `users/andy-zhang/experimental-apps/kinefold/requirements-report.txt`
+- `users/andy-zhang/experimental-apps/kinefold/requirements.txt`
+- `users/andy-zhang/experimental-apps/kinefold/saved-configurations/2026-10-24-working-draft.json`
+- `users/andy-zhang/experimental-apps/kinefold/saved-configurations/README.md`
+- `users/andy-zhang/experimental-apps/kinefold/saved-configurations/test-1-6-drive-train-coupling.json`
+- `users/andy-zhang/experimental-apps/kinefold/saved-configurations/v5-alpha0-4to1.json`
+- `users/andy-zhang/experimental-apps/kinefold/saved-configurations/v5-alpha20-4to1.json`
+- `users/andy-zhang/experimental-apps/kinefold/saved-configurations/v5-fit-evidence.json`
+- `users/andy-zhang/experimental-apps/kinefold/saved-configurations/vsl-v4-nominal-alpha0.json`
+- `users/andy-zhang/experimental-apps/kinefold/saved-configurations/vsl-v45-flat-support-balanced-alpha0.json`
+- `users/andy-zhang/experimental-apps/kinefold/saved-configurations/vsl-v45-nominal-alpha0.json`
+- `users/andy-zhang/experimental-apps/kinefold/solver-style.css`
+- `users/andy-zhang/experimental-apps/kinefold/solver-workspace-and-support.md`
+- `users/andy-zhang/experimental-apps/kinefold/solvers.js`
+- `users/andy-zhang/experimental-apps/kinefold/spring-mounting.md`
+- `users/andy-zhang/experimental-apps/kinefold/spring-report-evidence.json`
+- `users/andy-zhang/experimental-apps/kinefold/static-validation.md`
+- `users/andy-zhang/experimental-apps/kinefold/studio.css`
+- `users/andy-zhang/experimental-apps/kinefold/style.css`
+- `users/andy-zhang/experimental-apps/kinefold/suspension-fit-worker.js`
+- `users/andy-zhang/experimental-apps/kinefold/suspension-fit.js`
+- `users/andy-zhang/experimental-apps/kinefold/table-landing-study.md`
+- `users/andy-zhang/experimental-apps/kinefold/table_landing_study.py`
+- `users/andy-zhang/experimental-apps/kinefold/target-torque.md`
+- `users/andy-zhang/experimental-apps/kinefold/terrain-catalog.json`
+- `users/andy-zhang/experimental-apps/kinefold/terrain-contact.md`
+- `users/andy-zhang/experimental-apps/kinefold/terrain-profiles.css`
+- `users/andy-zhang/experimental-apps/kinefold/terrain-profiles.js`
+- `users/andy-zhang/experimental-apps/kinefold/terrain-speed-study.md`
+- `users/andy-zhang/experimental-apps/kinefold/terrain-ui.js`
+- `users/andy-zhang/experimental-apps/kinefold/terrain_profiles.py`
+- `users/andy-zhang/experimental-apps/kinefold/terrain_speed_study.py`
+- `users/andy-zhang/experimental-apps/kinefold/torque_targets.py`
+- `users/andy-zhang/experimental-apps/kinefold/v5-suspension-designs.md`
+- `users/andy-zhang/experimental-apps/kinefold/validate_static.py`
+- `users/andy-zhang/experimental-apps/kinefold/variables.js`
+- `users/andy-zhang/experimental-apps/kinefold/vendor/PLOTLY-LICENSE.txt`
+- `users/andy-zhang/experimental-apps/kinefold/vendor/README.md`
+- `users/andy-zhang/experimental-apps/kinefold/vendor/plotly-basic-4.1.2.min.js.gz`
+- `users/andy-zhang/experimental-apps/kinefold/vendor/plotly-manifest.json`
+- `users/andy-zhang/experimental-apps/kinefold/verify-actuator-calculator.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-automatic-comparison.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-comparison-replay.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-contact-drawing.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-contact-mode.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-contact-work.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-drawing.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-dynamic-analysis.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-dynamic-plotly.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-energy-alpha.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-energy-full-travel.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-energy-jump-travel.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-energy-link-masses.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-energy-ui.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-energy-workspace.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-energy.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-equilibrium-diagrams.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-equilibrium-plotly.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-equilibrium.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-fixed-spring.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-info-disclosure.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-motor-gearbox-catalog.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-motor-ui.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-pinned-ui.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-plotly-runtime.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-preset-analysis.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-preset-batch.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-preset-ui.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-presets.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-projects.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-replay-integration.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-spring-playback.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-suspension-fit.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-terrain-animation.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-terrain-profiles.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify-v5-profiles.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify.cjs`
+- `users/andy-zhang/experimental-apps/kinefold/verify_actuator_comparison.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_analytical_contact.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_comparison_replay.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_contact.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_contact_cases.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_contact_comparison.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_contact_work.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_dynamics.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_finite_contact.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_fixed_spring.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_gear_response_study.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_hip_belt.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_motor_bench.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_motor_contact.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_motor_rotor_constraint.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_nonideal_study.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_pinned_contact.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_presets.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_profiles.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_spring_playback.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_static_friction.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_table_landing_study.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_terrain_profiles.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_terrain_speed_study.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_terrain_variation.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_torque_targets.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_v5_scenarios.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_viewer.py`
+- `users/andy-zhang/experimental-apps/kinefold/verify_workflow_example.py`
+- `users/andy-zhang/experimental-apps/kinefold/viewer_service.py`
+- `users/andy-zhang/experimental-apps/kinefold/workflow-example.md`
+- `users/andy-zhang/experimental-apps/kinefold/workflow_example.py`
+
+</details>
+
+- **API/Interface Changes:** The experimental Kinefold launchers and local endpoints are retired. No shared interface, VSL or hardware change.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** Verified all 201 files in the published ZIP against their Git blob IDs and all 11,361 local files by SHA-256 before and after relocation. Preserved the two local UI edits, profiles and exports privately. Checked relative documentation links and anchors. No app execution or hardware tests. Canonical physics is not applicable to this archive.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Kinefold is archived and its published snapshot is linked from the legacy archive.
+Use Jon's current VSL and the relevant internal tables for hardware testing and implementation.
+Ask Andy for the table revision when needed and record measured results separately from predictions.
