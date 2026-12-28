@@ -4,6 +4,16 @@
 
 ## Current P0 work · December 28, 2026
 
+Yulai Duan with Codex · Based on `3366ee9` · Follow-up checks only. Keep the current settings and V4 model.
+
+| Priority | Evidence | Next check |
+|---|---|---|
+| [Steering](context/steering-load.md) | The front tires reached 69.5% of modeled capacity. Changing contact impedance alone cut yaw delivery from 2.05% to 0.53%. | Measure loaded wheel torque, rim speed and lateral force versus slip at front and rear wheel loads. Check a mirrored turn before changing gains. |
+| [IMU](context/restart-boundary.md) and [command delivery](context/delivery-faults.md) | Controller status continued for 2.30 s after sensor loss. A debugger address matches flash startup but the probe reported a read fault. A missed receiver could expire before another drive receives its command. | Capture both reset lines and supplies on one clock. In an isolated emulator check application acceptance with grant delay increases of 400, 413, 414 and 683 µs under the documented 5.2 ms read interval. |
+| [Moving assembly](context/assembly-dynamics.md) | At 27.5° the two archives differ by 3.20× in effective inertia and 2.59× in gravity torque along the assumed path. | Keep Main blocked. Check a current moving export with matching inertias, signed poses and independent load measurements before tuning. |
+
+## Initial P0 checks · December 28, 2026
+
 Yulai Duan with Codex · Based on `0ddd6f6` · Offline experiments and archived motor-off recordings
 
 Steering analysis runs alongside the supported-standing work. This supersedes the earlier P1 label for development. Rolling tests still follow support and stopping checks.

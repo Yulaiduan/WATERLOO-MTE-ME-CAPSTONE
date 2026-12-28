@@ -7026,3 +7026,45 @@ Repeat calibration after a spring or drive change before interpreting displaceme
 Measure loaded wheel response and tire scrub before changing steering gains.
 Check IMU supply and reset timing on recurrence and compare encoder polling at 2000 and 2250 microseconds with actual drive outputs isolated.
 Verify one revision-matched moving corner against independent masses, inertias and at least two signed CAD poses before replacing the current fixture.
+
+## Entry: 2026-12-28 — Yulai Duan — Steering loads, controller continuity, receiver loss and moving inertia
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** HORIZON base experiments in Yulai's offline workspace
+- **Associated Issue/Task:** Separate tire load effects from contact solver settings, check controller continuity during sensor silence, bound independent drive expiry and verify moving corner inertia.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Added four offline diagnostics and their synthetic tests. Updated setup, task priorities and supporting notes.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/assembly_dynamics.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/assembly-dynamics.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/delivery-faults.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/restart-boundary.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/steering-load.md`
+- `users/yulai-duan/experimental-apps/horizon-base/delivery_faults.py`
+- `users/yulai-duan/experimental-apps/horizon-base/restart_boundary.py`
+- `users/yulai-duan/experimental-apps/horizon-base/steering_load.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_assembly_dynamics.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_delivery_faults.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_restart_boundary.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_steering_load.py`
+- **API/Interface Changes:** New standalone scripts read local recordings, diagnostic images or CAD exports and report aggregate evidence. No runtime interfaces, firmware, controller settings, drive gains, physical assets or shared behavior changed.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** 296 unit tests passed and the one optional test skipped in discovery passed separately using 30,800 local samples. Nine simulator tests, design.py --check and 377 local Markdown links passed. The 32 steering trials included two step-dependent support vetoes. Corrected an early probe storage collision and obsolete test field, then repeated the checks. Replayed two IMU clocks through three grant and feedback settings. Verified the interrupted capture against host chunk boundaries and archived images. The untimed debugger frame does not establish reset cause. Checked two archived exports at 11 poses each and fixed roundoff at a constant joint limit. Main still fails wheel ancestry. No hardware, canonical robot physics or GPU validation applies to these isolated experiments.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Measure loaded low-slip forces and wheel torque before fitting steering gains.
+Align IMU and MCU reset signals with controller and probe events, then test independent acceptance and expiry on isolated receivers.
+Require a current moving assembly with independent mass and pose references before changing the fixture.

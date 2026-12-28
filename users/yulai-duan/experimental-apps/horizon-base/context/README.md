@@ -1,8 +1,14 @@
 # HORIZON base experiment context
 
-Yulai Duan · 2026-12-28 · Experimental workspace based on main at `0ddd6f6`
+Yulai Duan · 2026-12-28 · Experimental workspace based on main at `3366ee9`
 
 The goal is to test the base software while the drivetrain, sensing and CAD are being finalized. See [setup and results](../README.md), [parallel work](../tasks.md), the [IMU implementation](../../../../../docs/design/hardware/imu-implementation.md) and [shared contract conventions](../../../../../shared/README.md).
+
+## December 28 · Follow-up results
+
+- [Steering loads](steering-load.md) splits drive and lateral yaw moments, and checks if each tire is near saturation. Turning changes with contact impedance even below the friction limit.
+- [End of recording](restart-boundary.md) separates sensor silence from the later loss of controller status. [Receiver loss](delivery-faults.md) identifies when a surviving drive might refresh after another drive's timeout.
+- [Moving assembly dynamics](assembly-dynamics.md) checks gravity work and inertia independently against MuJoCo for each signed motion segment. The archived exports are diagnostic cases.
 
 ## December 28 · Parallel P0 checks
 
