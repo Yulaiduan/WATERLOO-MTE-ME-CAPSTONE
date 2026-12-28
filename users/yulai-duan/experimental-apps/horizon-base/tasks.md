@@ -2,7 +2,20 @@
 
 **First milestone** — replay an operator driving straight, turning both ways and stopping in MuJoCo. Compare requested and measured speeds, yaw and tilt on one timeline. Interrupt each input separately and verify that no valid request survives the veto. Keep physical output disconnected.
 
-## P0 results · 2026-12-27
+## Second P0 results · 2026-12-27
+
+Yulai Duan · Based on `f1760fb` · [Questions for Andy](context/hardware-inputs.md)
+
+| Track | What the software now does | Open decision |
+| --- | --- | --- |
+| [D2 · Wheel speed](context/wheel-control.md) | Compared the baseline, a ramp and two integral control variants. All 24 straight tests passed. None of 52 turns met all the provisional criteria. | Keep the original law while confirming actual wheel geometry and drive modes. |
+| [F2 · Firmware](context/supervisor.md) | Vetoes late results, missed releases and stale command sessions. Checks freshness again at publication. | Agree on clock source, loss-of-link behaviour and independent monitoring. |
+| [B2 · Messages](context/mock-link.md) and [bus timing](context/bus-timing.md) | Tested split/corrupt messages, [delayed commands](context/guarded-link.md), eight drives, two simultaneous sweeps, incomplete replies and retry timing. | Verify real payloads, rates and maximum response delay. |
+| [E2 · IMU timing](context/imu-timing.md) and [contact](context/load-probe.md) | Distinguished extra IMU reports from packet loss. The static load estimate missed three transient unloads. | Compare scheduling at IMU read completion with periodic operation. Obtain independent load evidence. |
+
+Run `python -B system_replay.py` for 19 offline scenarios or `python -B test_system_replay.py` for the combined checks. See the [run instructions](README.md) and [limitations](context/README.md). No physical output is connected.
+
+## First P0 results · 2026-12-27
 
 Yulai Duan · Offline experiments based on `494d812`. All four workstreams have runnable tests. Hardware verification is open for all four.
 

@@ -6766,3 +6766,68 @@ Keep support detection experimental until the sensor path and real drive behavio
 Run the integrated replay and inspect the mirrored turns and the fault traces.
 Check the drive model against measured loaded response and lateral tire forces.
 Keep unknown support inhibited and verify the installed sensors and motor-off scheduler before hardware integration.
+
+
+## Entry: 2026-12-27 — Yulai Duan — HORIZON P0 control, communications and sensing integration
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** Offline drivetrain response, firmware timing, communications and sensor validation
+- **Associated Issue/Task:** HORIZON D2, F2, B2 and E2 in `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Experimental offline code and tests, benchmark notes and hardware inputs.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/bus_timing.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/bus-timing.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/guarded-link.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/hardware-inputs.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/imu-timing.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/load-probe.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/mock-link.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/supervisor.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/wheel-control.md`
+- `users/yulai-duan/experimental-apps/horizon-base/exercise.py`
+- `users/yulai-duan/experimental-apps/horizon-base/guarded_link.py`
+- `users/yulai-duan/experimental-apps/horizon-base/imu_audit.py`
+- `users/yulai-duan/experimental-apps/horizon-base/imu_selector.c`
+- `users/yulai-duan/experimental-apps/horizon-base/imu_selector.h`
+- `users/yulai-duan/experimental-apps/horizon-base/imu_selector.py`
+- `users/yulai-duan/experimental-apps/horizon-base/load_probe.py`
+- `users/yulai-duan/experimental-apps/horizon-base/mock_link.c`
+- `users/yulai-duan/experimental-apps/horizon-base/mock_link.h`
+- `users/yulai-duan/experimental-apps/horizon-base/mock_link.py`
+- `users/yulai-duan/experimental-apps/horizon-base/report_clock.py`
+- `users/yulai-duan/experimental-apps/horizon-base/supervisor.c`
+- `users/yulai-duan/experimental-apps/horizon-base/supervisor.h`
+- `users/yulai-duan/experimental-apps/horizon-base/supervisor.py`
+- `users/yulai-duan/experimental-apps/horizon-base/system_replay.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_bus_timing.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_guarded_link.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_imu_selector.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_load_probe.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_mock_link.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_report_clock.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_supervisor.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_system_replay.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_wheel_control.py`
+- `users/yulai-duan/experimental-apps/horizon-base/wheel_control.py`
+- **API/Interface Changes:** No shared interfaces changed. Added an optional observation callback to the app exercise. The byte protocol, drive poll schedule, sample selector and watchdog are isolated experiments.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** 115 public tests and 9 simulation checks passed. The optional private test skipped in public mode. Separately replayed the local 30,800-sample tilt extract and 120,800 raw IMU reports without valid motor requests. Verified 19 integrated replays, 12 interruption cases, 76 drivetrain trials, eight load cases, message corruption, polling and supervisor boundaries. All 15 previous combined summaries matched. GNU Arm 13.2.1 compiled five C objects and their relocatable link. Checked 135 local documentation links. All trial turns missed at least one criterion. Load estimates missed three transient unloads. Physical signal timing, drive response and contact remain unverified. Canonical physics is inapplicable to this isolated experiment.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Use the second P0 replay to repeat the integrated runs and compare the timing screens.
+Review wheel geometry, feedback fields and loss behaviour with the hardware team.
+Preserve the original steering law and support veto until validated measurements justify a change.

@@ -103,7 +103,7 @@ class LoadProbe(Plant):
 
 
 def exercise(lib,case, *, lag_ms=0, log=None, step=.001, window=False, loop=None,
-             status_adapter=None):
+             status_adapter=None, observe=None):
     """Scripted 25 Hz operator and 200 Hz local loop. Optional log-only loop and status transport for offline tests."""
     turn_sign = -1 if case == 'turn_right' else 1
     profile = 'turn' if case == 'turn_right' else case
@@ -164,6 +164,8 @@ def exercise(lib,case, *, lag_ms=0, log=None, step=.001, window=False, loop=None
         trail.append([i,obs.t,MODES[d.mode],REASONS[d.reason],d.valid,int(d.accepted),
                       *sim.d.qpos[:3],heading,tilt,min(forces),*d.hip,*d.wheel,*obs.wheel,
                       int(supported),loop.state.forward,loop.state.yaw,loop.state.height])
+        if observe is not None:
+            observe(sim, d)
         sim.step(req)
     if log:
         with log.open('w',newline='') as f:

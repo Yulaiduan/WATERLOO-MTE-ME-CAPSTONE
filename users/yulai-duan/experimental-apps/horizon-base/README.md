@@ -6,6 +6,10 @@ Yulai Duan · 2026-12-27 · Experimental · Simulation and offline replay only
 
 This folder includes the V4 test model, the C core, Python LQR and MPC experiments, a portable replay viewer and optional CAD checks. Physical device drivers, an approved wire protocol, live GPS and powered operation are pending. The [shared interfaces](../../../../shared/README.md) and [firmware](../../../../firmware/README.md) remain separate.
 
+## Latest P0 software
+
+[Read the four results](tasks.md) or [review the hardware questions](context/hardware-inputs.md). The [full replay](system_replay.py) connects the offline Jetson messages, IMU selection, two simulated drive buses, guarded C scheduler and MuJoCo. It includes the original wheel law and an experimental speed correction. The original law remains the default. Steering and contact detection still need validation.
+
 ## Run locally
 
 From the repository root on a system with Python 3.11 and a C11 compiler named `cc`, use a virtual environment. Tested on macOS with Python 3.11.16, MuJoCo 3.14.0 and NumPy 2.4.6.
@@ -20,10 +24,12 @@ python -B -m unittest discover -p 'test*.py'
 python -B sim/verify.py --write
 python -B exercise.py
 python -B p0_replay.py
+python -B system_replay.py
 python -B sim/run.py --case pulse --controller all
 ```
 
-- [Combined P0 replay](p0_replay.py) runs 15 scenarios with simulated feedback, IMU mounting, mock messages and the C scheduler. Open `results/p0/report.json` for the summary or the corresponding CSV files for each 5 ms tick. [Integrated tests](test_p0.py) cover 11 interruptions and compare nine complete decision traces with the original loop.
+- [Full P0 replay](system_replay.py) writes 19 summaries and tick traces under `results/system/`. The [end-to-end checks](test_system_replay.py) inject six original and six additional fault cases. See [assumptions and limitations](context/README.md).
+- [First P0 replay](p0_replay.py) runs 15 scenarios with simulated feedback, IMU mounting, mock messages and the C scheduler. Open `results/p0/report.json` for the summary or the corresponding CSV files for each 5 ms tick. [Integrated tests](test_p0.py) cover 11 interruptions and compare nine complete decision traces with the original loop.
 - Run `python -B drive_probe.py` for [wheel and tire diagnostics](context/drivetrain.md) and `python -B support_probe.py` for the [lift and contact tests](context/state-estimation.md). The [firmware](context/firmware.md) and [mock drive](context/motor-comms.md) notes describe the clock, feedback units and fault responses.
 - `exercise.py` compiles the C loop in a temporary directory. It writes 19 scenario summaries to `results/report.json` and per-tick CSV files to `results/`. Inspect faults and actual motion even when the script exits normally.
 - `sim/run.py` runs the standalone Python controllers. Open the generated `sim/runs/<timestamp>/HORIZON_Replay.html` in a WebGL browser. No server is required. The viewer embeds [Three.js 0.188.0](sim/web/THREE-LICENSE.txt).
@@ -34,7 +40,7 @@ python -B sim/run.py --case pulse --controller all
 
 | Test | Observed in this experiment |
 | --- | --- |
-| Public checks | 56 offline tests and 9 simulator checks passed. One optional recording test skips without private data. |
+| Public checks | 115 offline tests and 9 simulator checks passed. One optional recording test skips without private data. |
 | Logged IMU replay | 30,800 local samples. All four lift directions gave opposing corrections. IMU alone yielded zero valid full requests. |
 | Leveling | Peak tilt of 3.23° during the pulse with the bounded C LQR. A +4 mm height command raised the simulated chassis by 3.90 mm. |
 | Straight drive | 1.302 m forward and 0.519 m backward on separate command profiles. |

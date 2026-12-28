@@ -1,6 +1,6 @@
 # HORIZON base experiment context
 
-Yulai Duan · 2026-12-27 · Experimental workspace based on main at `494d812`
+Yulai Duan · 2026-12-27 · Experimental workspace based on main at `f1760fb`
 
 The goal is to test the base software while the drivetrain, sensing and CAD are being finalized. See [setup and results](../README.md), [parallel work](../tasks.md), the [IMU implementation](../../../../../docs/design/hardware/imu-implementation.md) and [shared contract conventions](../../../../../shared/README.md).
 
@@ -21,7 +21,21 @@ The optional local recording consists of `data/fixture.npz` plus `data/provenanc
 
 GNU Arm 13.2.1 compiled a 1,592-byte text section for the core. Linking, board timing, motor communication, fault response on the drive and physical performance are unverified. No controller or firmware was deployed. For the last host run, see [the baseline table](../README.md). See the [P0 results and open tasks](../tasks.md).
 
-## Integrated P0 replay
+## Second P0 integration
+
+Run `python -B system_replay.py` and `python -B test_system_replay.py`. The [system replay](../system_replay.py) includes the following steps.
+
+1. Host intents cross the [experimental link](mock-link.md). The [age guard](guarded-link.md) uses extra simulation metadata to reject messages delayed by a full timer wrap.
+2. Each tick uses a [two-bus poll](bus-timing.md) with synthetic 100 µs turnaround per drive and a 2 ms collection window. Channel values come from the same MuJoCo observation. Only the timestamps model the sweep. This does not measure skew in actual joint states.
+3. Encode the current tilt as a yaw-free Q14 attitude and rates as Q10, aligned to the body. [Report selection](imu-timing.md) checks both counters before the C controller sees a sample. The integrated simulation uses one synchronous report per tick. The separate recording replay tests asynchronous timing.
+4. The [supervisor](supervisor.md) checks validity at dispatch and after an illustrative 800 µs computation. Timing gates use a synthetic clock. The simulator does not advance within that computation. Only a valid publication reaches the virtual wheels. The original fallback remains specific to the simulator.
+5. [Wheel feedback](wheel-control.md) is an optional downstream experiment. The [load estimator](load-probe.md) runs separately. Only the simulator supplies support. Neither experimental estimate grants permission to move.
+
+The full run includes straight travel, reverse, the pulse, both strip resolutions, both directions of turn at two resolutions with two wheel laws and the six original fault scenarios. Separate tests also cover a lost drive poll, missing IMU report, expiry during computation, missed release, drive fault and unknown support. The last valid goal expires after 100 ms in the default experiment. A physical fallback and independent watchdog are pending [hardware review](hardware-inputs.md).
+
+GNU Arm 13.2.1 compiled the controller, scheduler, supervisor, goal decoder and IMU selector as C11 with the [same Cortex-M33 flags](firmware.md). Their combined relocatable text occupied 3,416 bytes, excluding math and memory routines. No board image, cross-compiled Python components or real-time guarantees are implied.
+
+## First P0 integration
 
 The [15-run replay](../p0_replay.py) adds a simulated 90° IMU mount, named-field messages, mock encoder batches and the log-only C scheduler. The standard exercise keeps its original direct path. The simulation still supplies support and the synthetic clock. A replay is a test of the software path, with no measurement of real-time performance.
 
