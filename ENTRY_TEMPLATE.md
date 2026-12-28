@@ -7068,3 +7068,45 @@ Verify one revision-matched moving corner against independent masses, inertias a
 Measure loaded low-slip forces and wheel torque before fitting steering gains.
 Align IMU and MCU reset signals with controller and probe events, then test independent acceptance and expiry on isolated receivers.
 Require a current moving assembly with independent mass and pose references before changing the fixture.
+
+## Entry: 2026-12-28 — Yulai Duan — Steering measurement intake, IMU capture, receiver checks and moving leg worksheet
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** HORIZON base offline experiments in Yulai's member workspace
+- **Associated Issue/Task:** Separate motor response from tire slip, retain the next sensor loss, test partial and delayed commands, and check a current leg export before accepting measurements.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Four offline tools, regression tests, instructions, task status and contribution log.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/assembly_sheet.py`
+- `users/yulai-duan/experimental-apps/horizon-base/capture_trigger.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/assembly-sheet.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/capture-trigger.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/receiver-emulator.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/steering-bench.md`
+- `users/yulai-duan/experimental-apps/horizon-base/receiver_emulator.py`
+- `users/yulai-duan/experimental-apps/horizon-base/steering_bench.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_assembly_sheet.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_capture_trigger.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_receiver_emulator.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_steering_bench.py`
+- **API/Interface Changes:** New standalone Python commands read a steering CSV, archived serial data, optional IMU timing or a trusted single-corner ZIP. Existing C and firmware interfaces, settings, model and shared assets are unchanged.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** Passed 333 discovery tests and reran the optional skipped replay separately with 30,800 samples. All nine simulator checks, design.py --check and 413 local Markdown links passed. Seven simulated turns separated force and torque changes. Added regression tests after finding an unexcited holdout and a capture spanning a blackout. Replayed five motor-off captures and tested 576 receiver cases per timing input plus eight synthetic application delays. The V125 worksheet correctly rejected the wheel parent before writing any output. Eleven guided samples confirmed zero axle lift. Reviewed the independent mass totals and identified a small unresolved export discrepancy. Direct Git fetch could not resolve the host, so verified the public main tip matched origin/main through GitHub. The bench was unreachable. No live testing, physical calibration, canonical robot or GPU validation applies to this member update.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Measure loaded lateral force, slip and wheel torque with a reserved mirrored turn.
+Capture supply and reset signals independently of host logging and measure application delay on isolated receivers.
+Restore the tibia mate, confirm wheel ancestry and independently verify grouped masses and two signed poses before replacing the fixture.

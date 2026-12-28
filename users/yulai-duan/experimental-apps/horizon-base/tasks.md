@@ -4,6 +4,16 @@
 
 ## Current P0 work · December 28, 2026
 
+Yulai Duan with Codex · Based on `ac7db7b` · Offline only. Retain the existing C controller and V4 fixture.
+
+| Priority | Evidence | Next action |
+|---|---|---|
+| [Steering](context/steering-bench.md) | Both simulated changes reduced the rim speed difference. The contact change caused a 34.6 N force error. The gain change caused a 2.47–2.48 N·m torque error. | Measure wheel-side torque, normal load, lateral force and slip together. Fit two or more distinct left-turn levels and keep a mirrored right turn for validation. |
+| [IMU](context/capture-trigger.md) and [receiver](context/receiver-emulator.md) | The host trigger caught all three intentional resets and the unexplained loss. Seven receivers could activate before a missing acceptance stopped the next grant. | Capture both supplies, resets, data-ready and TX on one clock with 1 s before and 3 s after the event. On an isolated bench, compare frame completion, application acceptance, activation and expiry. |
+| [Moving assembly](context/assembly-sheet.md) | V125 still groups the tibia with the fixed root. Its axle moves 0 mm under the diagnostic sweep. | Resolve the tibia-to-knee mate and verify the wheel descends from the knee in a new export. Reconcile grouped masses and check two independently measured signed poses. |
+
+## Previous P0 checks · December 28, 2026
+
 Yulai Duan with Codex · Based on `3366ee9` · Follow-up checks only. Keep the current settings and V4 model.
 
 | Priority | Evidence | Next check |

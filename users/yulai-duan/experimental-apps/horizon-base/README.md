@@ -8,7 +8,9 @@ This folder includes the V4 test model, the C core, Python LQR and MPC experimen
 
 ## Latest P0 software
 
-Start with the [wheel force comparison](context/steering-load.md), [end of the IMU recording](context/restart-boundary.md), [single-drive command loss](context/delivery-faults.md) and [moving mass and gravity loads](context/assembly-dynamics.md). These are offline checks. The next decisions need measured tire response, an isolated receiver test and a current CAD export.
+Start with the [steering measurement sheet](context/steering-bench.md), [IMU capture trigger](context/capture-trigger.md), [receiver emulator](context/receiver-emulator.md) and [moving corner worksheet](context/assembly-sheet.md). Run these offline. The receiver example uses two virtual buses. The worksheets require independent measurements before a model can be evaluated.
+
+For the calculations behind these checks, see the [wheel force comparison](context/steering-load.md), [end of the IMU recording](context/restart-boundary.md), [single-drive command loss](context/delivery-faults.md) and [moving mass and gravity loads](context/assembly-dynamics.md).
 
 The [steering experiment](context/steering-isolation.md), [restart investigation](context/restart-audit.md), [command timing comparison](context/endpoint-timing.md) and [moving assembly preflight](context/assembly-import.md) run independently. The existing drive settings, C scheduler and V4 fixture remain unchanged.
 
@@ -41,12 +43,16 @@ python -B system_replay.py --plates
 python -B delivery_clock.py
 python -B endpoint_timing.py
 python -B delivery_faults.py
+python -B receiver_emulator.py
 python -B steering_isolation.py
 python -B steering_load.py
+python -B steering_bench.py --example
 python -B restart_audit.py --help
 python -B restart_boundary.py --help
+python -B capture_trigger.py --help
 python -B -m cad.assembly_import --help
 python -B -m cad.assembly_dynamics --help
+python -B -m cad.assembly_sheet --help
 python -B force_replay.py
 python -B standing_trials.py
 python -B compare_controls.py
