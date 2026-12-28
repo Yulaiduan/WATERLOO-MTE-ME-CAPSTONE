@@ -6877,3 +6877,57 @@ Preserve the original steering law and support veto until validated measurements
 Retain bounded C LQR as the reference while collecting actual timing and spring data.
 Test one corner before duplicating it and preserve access to the shaft marks and independent load reference.
 Check publication against actual bus sends and require reviewed physical stop and support behavior before powered integration.
+
+
+## Entry: 2026-12-27 — Yulai Duan — HORIZON control timing and first corner measurements
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** HORIZON base experiment under Yulai's member workspace
+- **Associated Issue/Task:** Compare simultaneous height and leveling control, check simulated command delivery at the final frame, investigate contact and steering, and rehearse measurements before assembly.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Offline experiments, regression tests, measurement layout, templates and assembly evidence.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/actuator_fit.py`
+- `users/yulai-duan/experimental-apps/horizon-base/combined_control.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/actuator-fit.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/bring-up.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/combined-control.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/corner-load.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/corner-rig.svg`
+- `users/yulai-duan/experimental-apps/horizon-base/context/hardware-inputs.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/send-timing.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/steering-budget.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/unload-detection.md`
+- `users/yulai-duan/experimental-apps/horizon-base/corner_load.py`
+- `users/yulai-duan/experimental-apps/horizon-base/release_control.py`
+- `users/yulai-duan/experimental-apps/horizon-base/send_timing.py`
+- `users/yulai-duan/experimental-apps/horizon-base/steering_budget.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_actuator_fit.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_combined_control.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_corner_load.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_send_timing.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_steering_budget.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_unload_detection.py`
+- `users/yulai-duan/experimental-apps/horizon-base/unload_detection.py`
+- `users/yulai-duan/experimental-apps/horizon-base/virtual_corner.py`
+- **API/Interface Changes:** Optional on_publish and poll_offset_us keywords in the host release_control.replay experiment and poll_end in feedback. Existing defaults remain. New scripts read offline inputs or generate local results. No embedded code, shared interfaces, controller gains, physical settings or canonical assets changed.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** 184 public tests passed with one optional recording check skipped, then that private check passed separately. Verified nine V4 simulator checks, the LQR gain and 19 system replays. Ran 30 combined control trials, including six support vetoes, six steering traces, eight contact cases, two sustained unloading simulations, 60 virtual corner holds and two-cycle synthetic shaft identification. Replayed 120,800 recorded IMU reports with mock drives and no real CAN traffic. Confirmed no batches with unknown support and a lock after task stall. Checked 263 local Markdown references. Quick Look and sips could not render the diagram here. A native AppKit render succeeded and was inspected. The staged check passed but a raw checkout check flagged an unrelated Windows launcher converted to CRLF by Git. A later documentation edit normalized line endings in the historical log. Restored its exact prefix and repeated validation in a disposable checkout of staged blobs, leaving the unrelated launcher untouched. Tests cover this workspace only. Canonical physics does not apply. Real timing, contact sensing, actuator calibration and fixture ratings remain open.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Keep the bounded C LQR and verify height and tilt together against independent references.
+Measure both command buses through the last frame before changing the scheduler.
+Preserve one removable corner with independent load, shaft and displacement measurements before selecting hardware parameters.

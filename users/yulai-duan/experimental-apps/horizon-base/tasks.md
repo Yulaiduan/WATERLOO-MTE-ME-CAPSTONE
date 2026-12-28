@@ -2,6 +2,22 @@
 
 **Current milestone** — demonstrate supported standing, reversible height changes, leveling and loss of feedback with scripted requests. Keep physical outputs disconnected. Use the [assembly plan](context/bring-up.md) to preserve access before covers, preload and final installation.
 
+## Controls and fixture results · 2026-12-27
+
+Yulai Duan · Based on `f9b7f4e` · Offline V4 tests, simulated drives and separate IMU replay. No change to controller defaults or physical outputs.
+
+| Workstream | Evidence | Next decision or measurement |
+|---|---|---|
+| P0 · [Height and leveling](context/combined-control.md) | After the front-left pulse during a +4 mm step, both C LQR and MPC recovered in 565 ms. C LQR tilt alone recovered in 275 ms. | Keep C LQR as the reference. Score both tilt and absolute height when replaying measured delays and preload. |
+| P0 · [Command delivery](context/send-timing.md) | With +2 ms feedback polling and immediate dispatch, 120,783 eligible batches fit with 0–400 µs of modeled wait. At 0–800 µs, 20,860 failed. | Measure from IMU read to the last frame on each loaded bus. The real drive timeout and response to a partial batch remain open. |
+| P0 · [Wheel unloading](context/unload-detection.md) | Both the static estimate and acceleration warning missed a sustained simulated loss for 51 control samples. | Reserve independent force measurement on the rig. Unknown support still inhibits output. |
+| P0 · [Removable corner](context/corner-load.md) | A 20% servo gain reduction changed effective loading stiffness by 21% in the static rehearsal. | Preserve vertical references at hip, axle and plate. Record drive mode separately from spring preload. |
+| P1 · [Steering](context/steering-budget.md) | At 0.5 ms integration, a steady turn delivered 6.74% of requested wheel differential and 3.06% of requested yaw rate. | Compare wheel marks with encoders and an independent heading reference before adjusting yaw control. |
+| P1 · [MPC constraints](context/combined-control.md) | Total hip angles were bounded. The derated case still reached modeled torque limits. | Add a torque and speed envelope to the prediction after identifying the drive response. |
+| P1 · [System identification](context/actuator-fit.md) | Paired shaft measurements recover known synthetic Coulomb and viscous terms and expose held-out bias. | Confirm shaft, sign, calibration and losses included. Fit independent repeats before importing any coefficients. |
+
+The [assembly sequence](context/bring-up.md) and [required build inputs](context/hardware-inputs.md) are the handoff for mechanical and electronics work. None of the numerical inputs here specify a physical test limit.
+
 ## Core controls and assembly · 2026-12-27
 
 Yulai Duan · Based on `7f2a00e` · [Build inputs](context/hardware-inputs.md)

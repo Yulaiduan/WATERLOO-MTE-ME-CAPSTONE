@@ -82,9 +82,11 @@ class _ReadSupervisor(Supervisor):
         return super().begin(sample, goal, now_us=now_us)
 
 
-def feedback(drives, index, now, supported, fault):
-    """Last closed 2 ms polling window on a clock independent of either release."""
-    end = now - now % POLL_US
+def feedback(drives, index, now, supported, fault, *, poll_end=None):
+    """Last closed 2 ms window. A planned sweep must close before use."""
+    end = now - now % POLL_US if poll_end is None else poll_end
+    if end > now or (poll_end is not None and not index):
+        return drives.step(Sample(now=now, encoder_id=index, supported=int(supported)), ())
     obs = Sample(now=end, encoder_id=index, encoder_time=end,
                  encoders_ok=1, supported=int(supported))
     obs.q[:] = (RIDE,)*4
@@ -112,8 +114,11 @@ def goal_at(now, previous, rearm_us):
 
 
 def replay(reports, end_us, *, on_read, compute_us=800, supported=True,
-           rearm_us=None, fault=None, fault_us=120000):
+           rearm_us=None, fault=None, fault_us=120000, on_publish=None, poll_offset_us=None):
     """Run one policy. An injected fault affects the first release at/after fault_us."""
+    if poll_offset_us is not None and (not on_read or type(poll_offset_us) is not int
+                                       or not POLL_US <= poll_offset_us <= MAX_GAP_US-POLL_US):
+        raise ValueError('Choose a read-triggered offset with space for commands and polling')
     if (type(compute_us) is not int or not 0 <= compute_us <= PERIOD_US
             or (rearm_us is not None and (type(rearm_us) is not int or rearm_us <= GOAL_US))
             or (fault is not None and fault not in FAULTS)
@@ -173,6 +178,8 @@ def replay(reports, end_us, *, on_read, compute_us=800, supported=True,
             if not d.valid:
                 continue
             counts['valid'] += 1
+            if on_publish is not None:
+                on_publish(at, Sample.from_buffer_copy(frame), control.state.accepted)
             if withdrawal is not None:
                 cleared, session = withdrawal
                 if control.state.session == session:
@@ -200,7 +207,10 @@ def replay(reports, end_us, *, on_read, compute_us=800, supported=True,
             selector.push(reports[j][1])
             j += 1
         cause = fault if previous < fault_us <= now else None
-        frame = selector.take(feedback(drives, index, now, supported, cause))
+        # Optional timing experiment reserves at least 2 ms after each read
+        # for commands, then polls for the next read. No boot-time history.
+        poll_end = None if poll_offset_us is None else previous + poll_offset_us + POLL_US
+        frame = selector.take(feedback(drives, index, now, supported, cause, poll_end=poll_end))
         work = 2001 if cause == 'stale_imu' else compute_us
         # Eligibility is evaluated for every release, even while locked.
         counts['bad_spacing'] += int(index > 0 and not 4000 <= now-previous <= MAX_GAP_US)

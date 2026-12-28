@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="735" viewBox="0 0 1200 735" role="img" aria-labelledby="title desc">
+ <title id="title">One-corner fixture measurement plan</title>
+ <desc id="desc">Side view of a wheel, two links and removable chassis interface. Measure the vertical distances from the hip centre to the axle and to the local contact plate. A separate force reference is below the plate. This is a schematic with no rated dimensions.</desc>
+ <defs>
+  <style>
+   text{font-family:Arial,Helvetica,sans-serif;fill:#183448}
+   .title{font-size:34px;font-weight:bold}
+   .tag{font-size:15px;letter-spacing:2px;font-weight:bold;fill:#167565}
+   .body{font-size:19px}
+   .name{font-weight:bold;font-size:20px}
+   .note{font-size:16px;fill:#415e6d}
+   .datum{stroke:#75919f;stroke-width:1.5;stroke-dasharray:7 6}
+   .dim{fill:none;stroke:#137666;stroke-width:2;marker-start:url(#arrow);marker-end:url(#arrow)}
+   .joint{stroke:#183448;stroke-width:4;fill:white}
+   .link{fill:none;stroke-linejoin:round;stroke-linecap:round}
+  </style>
+  <marker id="arrow" orient="auto-start-reverse" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#137666"/></marker>
+ </defs>
+ <rect width="1200" height="735" fill="#fafcfc"/>
+ <text x="42" y="43" class="tag">HORIZON  /  TEST UNIT C</text>
+ <text x="42" y="88" class="title">Measure suspension travel and tire compression separately</text>
+ <path stroke="#b8ced2" d="M42 110H1158M702 137V653M42 680H1158"/>
+ <text x="42" y="149" class="tag">SIDE VIEW  /  SCHEMATIC</text>
+ <rect x="255" y="175" width="173" height="66" fill="#dce7ee" stroke="#3f6072" stroke-width="2" rx="5"/>
+ <g fill="white" stroke="#3f6072" stroke-width="2">
+  <circle cx="269" cy="189" r="5"/><circle cx="269" cy="227" r="5"/>
+  <circle cx="414" cy="189" r="5"/><circle cx="414" cy="227" r="5"/>
+ </g>
+ <path d="M428 195H452" stroke="#3f6072" stroke-width="2"/>
+ <text x="464" y="187" class="body">Removable</text><text x="464" y="211" class="body">mounting plate</text>
+ <circle cx="340" cy="462" r="112" fill="#e5edf1" stroke="#203d4d" stroke-width="19"/>
+ <circle cx="340" cy="462" r="75" fill="#fafcfc" stroke="#90aab5" stroke-width="3"/>
+ <path d="M340 208L551 335 340 462" class="link" stroke="#183448" stroke-width="33"/>
+ <path d="M340 208L551 335 340 462" class="link" stroke="#3b918e" stroke-width="23"/>
+ <path d="M58 208H340M142 462H340M58 584H514" class="datum" fill="none"/>
+ <path d="M80 211V581 M173 211V459 M173 465V581" class="dim"/>
+ <g class="name" text-anchor="middle">
+  <text x="56" y="401">P</text><text x="148" y="342">A</text><text x="148" y="533">R</text>
+ </g>
+ <g class="joint"><circle cx="340" cy="208" r="18"/><circle cx="551" cy="335" r="18"/><circle cx="340" cy="462" r="18"/></g>
+ <path stroke="#183448" stroke-width="2" d="M329 208H351 M340 197V219 M329 462H351 M340 451V473 M540 335H562 M551 324V346"/>
+ <path d="M340 208L351 193M340 462L351 447" stroke="#ce631c" stroke-width="4"/>
+ <text x="274" y="272" class="name">Hip</text>
+ <text x="586" y="341" class="name">Knee</text>
+ <text x="374" y="472" class="name">Axle</text>
+ <rect x="216" y="584" width="248" height="17" rx="2" fill="#385568"/>
+ <rect x="292" y="601" width="96" height="40" rx="5" fill="#ffebd2" stroke="#bb581a" stroke-width="2"/>
+ <text x="340" y="629" text-anchor="middle" class="name">F</text>
+ <path d="M389 622H470" stroke="#bb581a" stroke-width="2"/>
+ <text x="482" y="599" class="body">Contact plate</text><text x="482" y="629" class="body">Load reference</text>
+ <text x="736" y="149" class="tag">SETTLED READINGS  /  EACH HOLD</text>
+ <text x="736" y="192" class="name">A  ·  Hip centre to axle</text>
+ <text x="736" y="220" class="body">Vertical separation in mm. Use fixed</text><text x="736" y="245" class="body">references on the two shaft centres.</text>
+ <text x="736" y="293" class="name">P  ·  Hip centre to contact plate</text>
+ <text x="736" y="321" class="body">Use the local surface under the tire.</text><text x="736" y="346" class="body">Record both lengths at the same load.</text>
+ <text x="736" y="394" class="name">R  ·  Loaded radius = P − A</text>
+ <text x="736" y="422" class="body">Changes in R reveal how much of the</text><text x="736" y="447" class="body">total travel comes from the tire.</text>
+ <text x="736" y="495" class="name">F  ·  Normal force</text>
+ <text x="736" y="523" class="body">Record independent vertical reaction</text><text x="736" y="548" class="body">in N and retain the calibration record.</text>
+ <rect x="728" y="579" width="431" height="74" rx="6" fill="#e3f2ee"/>
+ <text x="744" y="608" class="name">Keep shaft marks in view</text>
+ <text x="744" y="635" class="body">Reserve access for a second gauge.</text>
+ <text x="42" y="714" class="note">Concept only  /  Not to scale. Structure, load limits, restraints and guards require separate design and review.</text>
+</svg>

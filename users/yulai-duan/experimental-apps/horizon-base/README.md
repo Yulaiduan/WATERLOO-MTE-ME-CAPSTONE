@@ -8,7 +8,11 @@ This folder includes the V4 test model, the C core, Python LQR and MPC experimen
 
 ## Latest P0 software
 
-The [matched comparison](context/control-comparison.md) supports keeping bounded C LQR as the standing reference. [Ride-height tests](context/ride-height.md) separate spring sag from tracking. [Release timing](context/release-control.md) identifies gaps to check before implementing a driver. Use the [corner sheet](context/corner-fit.md) for signed travel and coupling. No physical hand controller is needed.
+**Keep the first corner removable.** The [measurement layout and load sheet](context/corner-load.md) show where to measure tire force, hip height and axle travel. The [slow unloading test](context/unload-detection.md) showed why a rig needs an independent force reference. Use the [angle sheet](context/corner-fit.md) for signed coupling and the [drive bench sheet](context/actuator-fit.md) for shaft drag.
+
+- [Combined control](context/combined-control.md) compares the bounded C LQR and MPC under simultaneous height changes and off-centre disturbances. Both needed 565 ms for the nominal raised step after the pulse. Keep C LQR as the reference.
+- [Command timing](context/send-timing.md) carries recorded IMU arrival times through simulated encoder polling and command transmission. An early feedback poll is a candidate for the bench. No embedded scheduling changes were made.
+- [Steering analysis](context/steering-budget.md) separates the measured wheel speed difference in simulation from the resulting heading rate. Turning remains unresolved.
 
 [Review the remaining build inputs](context/hardware-inputs.md). The [full replay](system_replay.py) connects the offline Jetson messages, IMU selection, two simulated drive buses, guarded C scheduler and MuJoCo. It includes the original wheel law and an experimental speed correction. The original law remains the default. Steering and contact detection still need validation.
 
@@ -30,6 +34,12 @@ python -B system_replay.py
 python -B compare_controls.py
 python -B ride_height.py
 python -B release_control.py
+python -B combined_control.py
+python -B send_timing.py
+python -B unload_detection.py
+python -B steering_budget.py
+python -B virtual_corner.py
+python -B corner_load.py results/rig/simulated_reference.csv
 python -B sim/run.py --case pulse --controller all
 ```
 
@@ -45,7 +55,7 @@ python -B sim/run.py --case pulse --controller all
 
 | Test | Observed in this experiment |
 | --- | --- |
-| Public checks | 145 offline tests and 9 simulator checks passed. One optional recording test skips without private data. |
+| Public checks | 184 public offline tests and 9 simulator checks passed. The optional recording test passed separately with a private fixture. |
 | Logged IMU replay | 30,800 local samples. All four lift directions gave opposing corrections. IMU alone yielded zero valid full requests. |
 | Leveling | Peak tilt of 3.23° during the pulse with the bounded C LQR. A +4 mm height command raised the simulated chassis by 3.90 mm. |
 | Straight drive | 1.302 m forward and 0.519 m backward on separate command profiles. |

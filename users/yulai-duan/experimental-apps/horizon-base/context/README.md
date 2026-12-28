@@ -1,8 +1,15 @@
 # HORIZON base experiment context
 
-Yulai Duan · 2026-12-27 · Experimental workspace based on main at `7f2a00e`
+Yulai Duan · 2026-12-27 · Experimental workspace based on main at `f9b7f4e`
 
 The goal is to test the base software while the drivetrain, sensing and CAD are being finalized. See [setup and results](../README.md), [parallel work](../tasks.md), the [IMU implementation](../../../../../docs/design/hardware/imu-implementation.md) and [shared contract conventions](../../../../../shared/README.md).
+
+## Current pre-hardware work
+
+- Use the [combined height and tilt experiment](combined-control.md) for the new comparison. The independent [steering breakdown](steering-budget.md) covers wheel response and actual yaw. Neither changes the default C controller.
+- The [command schedule](send-timing.md) screens both transmit start and predicted arrival of the last frame. Optional replay arguments select an observation callback and an IMU-relative feedback phase. Default timing and guards are unchanged.
+- A [slow contact-loss example](unload-detection.md) motivates the [first corner layout](corner-load.md). Retain a place for the force reference. Log both vertical lengths, motor mode and preload with every test. Fit [shaft drag](actuator-fit.md) separately on the drive bench.
+- Hold off on replacing the fixture until a representative corner has a verified moving lower link, signed transmission relationships and a single wheel configuration. The archived export test below is a kinematic comparison only.
 
 ## Standing control and assembly
 
