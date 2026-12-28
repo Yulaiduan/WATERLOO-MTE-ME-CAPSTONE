@@ -1,6 +1,6 @@
 # HORIZON base experiment context
 
-Yulai Duan · 2026-12-27 · Experimental workspace based on main at `190a632`
+Yulai Duan · 2026-12-27 · Experimental workspace based on main at `494d812`
 
 The goal is to test the base software while the drivetrain, sensing and CAD are being finalized. See [setup and results](../README.md), [parallel work](../tasks.md), the [IMU implementation](../../../../../docs/design/hardware/imu-implementation.md) and [shared contract conventions](../../../../../shared/README.md).
 
@@ -19,7 +19,15 @@ The [exercise](../exercise.py) uses seed 7 and 1 or 0.5 ms integration. At 1 ms,
 
 The optional local recording consists of `data/fixture.npz` plus `data/provenance.json` with an extract digest and timestamp scale. It tests the tilt term only. Private data, generated logs, CAD archives, compiled objects and trained weights stay outside this repository. The standard test suite includes synthetic lift directions.
 
-GNU Arm 13.2.1 compiled a 1,592-byte text section for the core. Linking, board timing, motor communication, fault response on the drive and physical performance are unverified. No controller or firmware was deployed. For the last host run, see [the baseline table](../README.md). The immediate investigation is D1 in [tasks.md](../tasks.md).
+GNU Arm 13.2.1 compiled a 1,592-byte text section for the core. Linking, board timing, motor communication, fault response on the drive and physical performance are unverified. No controller or firmware was deployed. For the last host run, see [the baseline table](../README.md). See the [P0 results and open tasks](../tasks.md).
+
+## Integrated P0 replay
+
+The [15-run replay](../p0_replay.py) adds a simulated 90° IMU mount, named-field messages, mock encoder batches and the log-only C scheduler. The standard exercise keeps its original direct path. The simulation still supplies support and the synthetic clock. A replay is a test of the software path, with no measurement of real-time performance.
+
+The [integration test](../test_p0.py) compares every decision and internal core state to a direct call before advancing the plant. It covers drive, reverse, pulse, both turns and the strip, with both integration steps for turns and strip. The six original interruptions plus a missing channel, a stale channel, a drive fault, an old IMU reading and unknown support all inhibited requests on the expected tick. The exercise stops issuing goals after a veto. [Scheduler tests](../test_shadow_scheduler.py) separately check late messages and deliberate re-entry.
+
+The [D1 report](drivetrain.md) isolates tire scrub. The [E1 report](state-estimation.md) shows why relative axle heights cannot establish support. In the [B1 replay](motor-comms.md) all shaft conversions use synthetic calibrations. The [F1 scheduler](firmware.md) compiled with the core using GNU Arm 13.2.1. Their combined relocatable object contained 1,756 bytes of text and still required math and memory routines. No board image was produced.
 
 ## Optional CAD check
 

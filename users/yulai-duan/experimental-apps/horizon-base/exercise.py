@@ -102,16 +102,20 @@ class LoadProbe(Plant):
         return bool(min(mean)>1 and not any(w[1] for w in self.window))
 
 
-def exercise(lib,case, *, lag_ms=0, log=None, step=.001, window=False):
-    """Scripted 25 Hz operator and 200 Hz local loop. No physical operator input."""
+def exercise(lib,case, *, lag_ms=0, log=None, step=.001, window=False, loop=None,
+             status_adapter=None):
+    """Scripted 25 Hz operator and 200 Hz local loop. Optional log-only loop and status transport for offline tests."""
+    turn_sign = -1 if case == 'turn_right' else 1
+    profile = 'turn' if case == 'turn_right' else case
     scenarios={'drive':Case(5.),'reverse':Case(3.),'turn':Case(3.),'height':Case(3.),
                'pulse':Case(3.,moment=(85.,55.)), 'link_loss':Case(3.),
                'imu_loss':Case(3.,loss=(220,222)), 'release':Case(3.),
                'encoder_loss':Case(3.),'stop':Case(3.),'strip':Case(5.,.42,'strip'),
                'stick_loss':Case(3.)}
-    c=scenarios[case]
+    c=scenarios[profile]
     sim=(LoadProbe if window else Plant)(c,calibration={'actuator_lag_ms':lag_ms},physics_dt=step)
-    loop=Loop(lib)
+    if loop is None:
+        loop=Loop(lib)
     active=[]
     pilot=Operator(1,1)
     trail=[]
@@ -131,12 +135,14 @@ def exercise(lib,case, *, lag_ms=0, log=None, step=.001, window=False):
         if i>=40 and i%8==0 and not (case=='link_loss' and i>=208) and first_fault is None:
             held=i>40 and not (case=='release' and i>=208)
             moving=held and i<round((c.seconds-.7)/DT)
-            v={'drive':.32,'reverse':-.25,'turn':.24,'pulse':0.,'height':0.,'strip':.42}.get(case,.25)
+            v={'drive':.32,'reverse':-.25,'turn':.24,'pulse':0.,'height':0.,'strip':.42}.get(profile,.25)
             # Separate host clock epoch to make cross-clock subtraction detectable.
             host=10**12+i*5_000_000
             status=Status(1,(i-1)*5000,host-4_000_000)
+            if status_adapter is not None:
+                status=status_adapter(status)
             stick=Stick(i,host,held,v/.55 if moving else 0.,
-                        .50 if case=='turn' and moving else 0.,
+                        .50*turn_sign if profile=='turn' and moving else 0.,
                         1. if case=='height' and moving else 0.)
             goal=pilot.read(host,status,None if case=='stick_loss' and i>=208 else stick)
         d=loop.step(a,goal)

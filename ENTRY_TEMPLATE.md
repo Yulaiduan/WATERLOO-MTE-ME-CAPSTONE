@@ -6716,3 +6716,53 @@ Keep recovery files private and measure cold-start drift and reference turns bef
 Run the host exercise for the repeatable motor-off baseline.
 Investigate the wheel speed shortfall while other contributors work on the seven tasks listed in the app.
 Keep support detection experimental until the sensor path and real drive behaviour are characterized.
+
+
+## Entry: 2026-12-27 — Yulai Duan — HORIZON P0 base software and combined offline replay
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** Experimental drivetrain diagnostics, embedded scheduler, mock drive feedback and state estimation
+- **Associated Issue/Task:** HORIZON D1, F1, B1 and E1 in `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Offline P0 paths, component reports, integration tests and task status
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/drivetrain.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/firmware.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/motor-comms.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/state-estimation.md`
+- `users/yulai-duan/experimental-apps/horizon-base/drive_probe.py`
+- `users/yulai-duan/experimental-apps/horizon-base/exercise.py`
+- `users/yulai-duan/experimental-apps/horizon-base/mock_drives.py`
+- `users/yulai-duan/experimental-apps/horizon-base/p0_replay.py`
+- `users/yulai-duan/experimental-apps/horizon-base/shadow_scheduler.c`
+- `users/yulai-duan/experimental-apps/horizon-base/shadow_scheduler.h`
+- `users/yulai-duan/experimental-apps/horizon-base/shadow_scheduler.py`
+- `users/yulai-duan/experimental-apps/horizon-base/state_estimation.py`
+- `users/yulai-duan/experimental-apps/horizon-base/support_probe.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_drive_probe.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_mock_drives.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_p0.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_shadow_scheduler.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_state_estimation.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_support_probe.py`
+- **API/Interface Changes:** No shared interfaces changed. The app exercise accepts optional loop and status adapters and a mirrored right turn. The new scheduler records local decisions, with no output driver.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** 56 offline tests and 9 simulator checks passed. The optional private test skipped in the public checkout. Separately replayed 30,800 local IMU samples with four opposing lift corrections and zero full requests. The combined stack matched direct C decisions and state across nine traces. Eleven injected faults revoked output on the expected tick. Ran 15 combined simulations, 10 drive diagnostics, four support replays and two pose sweeps. All 19 original scenario summaries matched. GNU Arm 13.2.1 compiled and combined the C objects without a board image. Checked local links. Steering and contact estimation remain open. Canonical physics is inapplicable to this isolated member experiment. No physical commands, board timing or bus validation.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Run the integrated replay and inspect the mirrored turns and the fault traces.
+Check the drive model against measured loaded response and lateral tire forces.
+Keep unknown support inhibited and verify the installed sensors and motor-off scheduler before hardware integration.
