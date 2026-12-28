@@ -2,6 +2,21 @@
 
 **Current milestone** — demonstrate supported standing, reversible height changes, leveling and loss of feedback with scripted requests. Keep physical outputs disconnected. Use the [assembly plan](context/bring-up.md) to preserve access before covers, preload and final installation.
 
+## P0 update · December 27, 2026
+
+Yulai Duan with Codex · Based on `65873b4` · Offline V4 fixture only
+
+**Keep C LQR and the existing contact guard.** The next decisions depend on the real drive's behavior between updates, the unloaded force offset and the loaded starting height. No physical output, firmware, motion limit or model calibration changed.
+
+| Priority | What the latest test established | Evidence still needed |
+|---|---|---|
+| P0 · [Wheel unloading](context/force-channel.md) | A separate simulated plate signal flagged all eight sustained events. It missed all three short gaps. A +15 N offset hid every sustained loss. | Keep an independent tire load reference. Measure tare drift, bandwidth and acquisition age before choosing a threshold. |
+| P0 · [Height and leveling](context/standing-trials.md) | With 2 ms of modeled delay, height and tilt recovered in 550 ms after the raise disturbance and 590 ms after the lower disturbance. Removing 4 N·m of assistance per hip left the chassis 4.56 mm low despite +4.02 mm of travel. | Measure absolute neutral height and loaded actuator response. Keep MPC experimental after a solver failure under overload. |
+| P0 · [Command delivery](context/command-delivery.md) | Six injected timing and transport faults at both steps inhibited new requests. On the recorded IMU clock, simulated delivery accepted all 120,783 eligible batches with a 511 µs wait. A 512 µs wait stopped the session after 24,183. | Timestamp both loaded buses through the final endpoint. Check whether individual drives act before the group completes and how they respond between commands. |
+| P0 · [Removable corner](context/corner-validation.md) | Reusing nominal calibration after changing servo gain or spring support gave peak simulated hip-to-axle errors of 7.65 or 11.36 mm. Separate fits stayed below 0.28 mm on held-out repeats. | Record drive settings, spring setup, actual forces, both length readings and uncertainty per build. Preserve the signed shaft checks on each mirrored corner. |
+
+Run the [offline suite](README.md#run-locally) before changing the references. The [assembly sequence](context/bring-up.md) and [hardware inputs](context/hardware-inputs.md) remain open. No simulated pass clears the physical tests.
+
 ## Controls and fixture results · 2026-12-27
 
 Yulai Duan · Based on `f9b7f4e` · Offline V4 tests, simulated drives and separate IMU replay. No change to controller defaults or physical outputs.

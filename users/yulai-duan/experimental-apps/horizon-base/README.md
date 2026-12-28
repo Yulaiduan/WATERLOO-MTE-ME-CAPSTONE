@@ -8,11 +8,12 @@ This folder includes the V4 test model, the C core, Python LQR and MPC experimen
 
 ## Latest P0 software
 
-**Keep the first corner removable.** The [measurement layout and load sheet](context/corner-load.md) show where to measure tire force, hip height and axle travel. The [slow unloading test](context/unload-detection.md) showed why a rig needs an independent force reference. Use the [angle sheet](context/corner-fit.md) for signed coupling and the [drive bench sheet](context/actuator-fit.md) for shaft drag.
+**Keep the bounded C LQR as the reference and leave motor outputs disconnected.** The [standing trials](context/standing-trials.md) reproduced raising, lowering and return to neutral under an off-centre load. With less spring assistance the commanded travel looked correct while the chassis remained 4.56 mm low. Measure the starting height independently.
 
-- [Combined control](context/combined-control.md) compares the bounded C LQR and MPC under simultaneous height changes and off-centre disturbances. Both needed 565 ms for the nominal raised step after the pulse. Keep C LQR as the reference.
-- [Command timing](context/send-timing.md) carries recorded IMU arrival times through simulated encoder polling and command transmission. An early feedback poll is a candidate for the bench. No embedded scheduling changes were made.
-- [Steering analysis](context/steering-budget.md) separates the measured wheel speed difference in simulation from the resulting heading rate. Turning remains unresolved.
+- [Wheel unloading](context/force-channel.md) compares a simulated force channel with contact labels at all four wheels. It adds a veto during timed height replay. It missed three brief gaps and failed with sensor bias. The original support guard remains.
+- [Command delivery](context/command-delivery.md) tests the last frame, partial batches, stalls, lost reports and reboot. A separate replay uses recorded IMU timing. Actual drive responses to delayed and partial updates remain unknown.
+- [Removable corner](context/corner-validation.md) checks whether a calibration transfers across drive and spring settings. Keep the [force and displacement references](context/corner-load.md), [shaft marks](context/corner-fit.md) and [drive bench](context/actuator-fit.md) accessible.
+- [Steering analysis](context/steering-budget.md) separates wheel response from achieved yaw. Steering remains open after the standing milestone.
 
 [Review the remaining build inputs](context/hardware-inputs.md). The [full replay](system_replay.py) connects the offline Jetson messages, IMU selection, two simulated drive buses, guarded C scheduler and MuJoCo. It includes the original wheel law and an experimental speed correction. The original law remains the default. Steering and contact detection still need validation.
 
@@ -31,6 +32,11 @@ python -B sim/verify.py --write
 python -B exercise.py
 python -B p0_replay.py
 python -B system_replay.py
+python -B system_replay.py --delivery
+python -B system_replay.py --plates
+python -B delivery_clock.py
+python -B force_replay.py
+python -B standing_trials.py
 python -B compare_controls.py
 python -B ride_height.py
 python -B release_control.py
@@ -39,6 +45,7 @@ python -B send_timing.py
 python -B unload_detection.py
 python -B steering_budget.py
 python -B virtual_corner.py
+python -B corner_validation.py --example
 python -B corner_load.py results/rig/simulated_reference.csv
 python -B sim/run.py --case pulse --controller all
 ```
@@ -55,7 +62,7 @@ python -B sim/run.py --case pulse --controller all
 
 | Test | Observed in this experiment |
 | --- | --- |
-| Public checks | 184 public offline tests and 9 simulator checks passed. The optional recording test passed separately with a private fixture. |
+| Public checks | 224 public offline tests and 9 simulator checks passed. The optional recording test passed separately with a private fixture. |
 | Logged IMU replay | 30,800 local samples. All four lift directions gave opposing corrections. IMU alone yielded zero valid full requests. |
 | Leveling | Peak tilt of 3.23° during the pulse with the bounded C LQR. A +4 mm height command raised the simulated chassis by 3.90 mm. |
 | Straight drive | 1.302 m forward and 0.519 m backward on separate command profiles. |

@@ -13,7 +13,7 @@ import numpy as np
 
 from bridge import HERE, REASONS, Loop, command, compile_host, sample
 from compare_controls import (Case, DT, MPC_BOUND, MatchedMPC, NAMES, NEUTRAL, Plant, REF,
-                              SEED, at_bound, decide, design, recovery_ms, tilt)
+                              SEED, at_bound, decide, design, recovery_ms, tilt, timing)
 from controllers import J
 from ride_height import BEGIN, HOLD, RENEW, TARGETS, score, setpoint
 
@@ -107,6 +107,9 @@ class HeightMPC(MatchedMPC):
     def correct(self, x):
         return super().correct(np.append(x, -self.loop.state.height / J))
 
+    def diagnostics(self):
+        return dict(max_projected_step_rad=self.residual)
+
 
 def combined_score(rows):
     """Score completed traces only. Dwell must cover both height and tilt."""
@@ -136,12 +139,16 @@ def combined_score(rows):
 LAWS = {'lqr': None, 'single_clip': SingleClip, 'mpc': HeightMPC}
 
 
-def run(lib, trial, law):
+def run(lib, trial, law, *, plant=None, mpc_factory=HeightMPC):
+    """Allow matched offline trials to supply a plant and MPC without changing LQR."""
     if law not in LAWS:
         raise ValueError('Unknown control law')
-    plant = LoadedPlant(trial)
+    if plant is None:
+        plant = LoadedPlant(trial)
     loop = Loop(lib)
-    solver = LAWS[law](loop) if LAWS[law] else None
+    factory = mpc_factory if law == 'mpc' else LAWS[law]
+    solver = factory(loop) if factory else None
+    times = []
     rows = []
     veto = None
     for i in range(TOTAL):
@@ -154,7 +161,11 @@ def run(lib, trial, law):
         target = setpoint(i, ramp=False)
         if i >= BEGIN and i % RENEW == 0:
             goal = command(frame.now, 1+(i-BEGIN)//RENEW, height=target*.001)
-        result, hip, _ = decide(loop, solver, frame, goal)
+        if law == 'mpc':
+            solver.frame = frame  # only read within correct(), after C validation
+        result, hip, elapsed = decide(loop, solver, frame, goal)
+        if result.valid:
+            times.append(elapsed)
         active = hip is not None
         if result.valid and any(result.wheel):
             raise RuntimeError('Unexpected drive command')
@@ -178,7 +189,7 @@ def run(lib, trial, law):
         if active:
             request[:4] = hip
         plant.step(request)
-    report = dict(veto=veto, active_ticks=sum(r['valid'] for r in rows),
+    report = dict(veto=veto, host=timing(times), active_ticks=sum(r['valid'] for r in rows),
                   hip_bound_ticks=sum(r['hip_bound'] for r in rows),
                   torque_limit_substeps=plant.sat,
                   peak_hip_Nm=float(max(plant.peak[:4])),
@@ -187,8 +198,8 @@ def run(lib, trial, law):
                   peak_tilt_deg=max(r['tilt_deg'] for r in rows[BEGIN+RENEW:]),
                   holds=combined_score(rows) if veto is None else [])
     if law == 'mpc':
-        report.update(constrained_solves=solver.active, max_iterations=solver.iterations,
-                      max_projected_step_rad=solver.residual)
+        report.update(constrained_solves=solver.active, max_iterations=solver.iterations)
+        report.update(solver.diagnostics())
     return report, rows
 
 

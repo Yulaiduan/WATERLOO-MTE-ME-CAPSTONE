@@ -228,7 +228,8 @@ class Plant:
         d.qfrc_applied[self.k] = drive
         d.qfrc_applied[self.w] = drive
 
-    def step(self,command):
+    def step(self,command, *, admit_substep=None):
+        """An optional offline gate can withhold the bounded target at each substep."""
         cmd = np.asarray(command,dtype=float)
         if cmd.shape!=(8,) or not np.isfinite(cmd).all():
             raise ValueError('Expected four hip angles in rad, then four wheel speeds in m/s.')
@@ -245,8 +246,10 @@ class Plant:
         pulse = 100<=self.tick<130
         pitch,roll = self.case.moment
         self.d.xfrc_applied[self.base,3:6] = (roll,pitch,0.) if pulse else 0.
-        for _ in range(self.substeps):
-            self.target += np.clip(desired-self.target,-self.slew,self.slew)
+        for index in range(self.substeps):
+            allowed = admit_substep is None or admit_substep(self, index)
+            reference = desired if allowed else NEUTRAL
+            self.target += np.clip(reference-self.target,-self.slew,self.slew)
             self._forces()
             mj.mj_step(self.m,self.d)
             err = self.d.qpos[self.hq+1]+2*self.d.qpos[self.hq]-math.pi

@@ -103,7 +103,7 @@ class LoadProbe(Plant):
 
 
 def exercise(lib,case, *, lag_ms=0, log=None, step=.001, window=False, loop=None,
-             status_adapter=None, observe=None):
+             status_adapter=None, observe=None, substep=None, allow_inhibited=False):
     """Scripted 25 Hz operator and 200 Hz local loop. Optional log-only loop and status transport for offline tests."""
     turn_sign = -1 if case == 'turn_right' else 1
     profile = 'turn' if case == 'turn_right' else case
@@ -166,7 +166,7 @@ def exercise(lib,case, *, lag_ms=0, log=None, step=.001, window=False, loop=None
                       int(supported),loop.state.forward,loop.state.yaw,loop.state.height])
         if observe is not None:
             observe(sim, d)
-        sim.step(req)
+        sim.step(req, admit_substep=substep)
     if log:
         with log.open('w',newline='') as f:
             out=csv.writer(f)
@@ -176,7 +176,7 @@ def exercise(lib,case, *, lag_ms=0, log=None, step=.001, window=False, loop=None
                            for j in ('FL','FR','RL','RR')]+
                           ['support_ok','active_forward_m_s','active_yaw_rad_s','active_height_m'])
             out.writerows(trail)
-    if not active:
+    if not active and not (allow_inhibited and first_fault):
         raise RuntimeError('No active ticks')
     b=np.array([row[6:12] for row in trail])
     start_fault=first_fault['tick'] if first_fault else None

@@ -1,10 +1,19 @@
 # HORIZON base experiment context
 
-Yulai Duan · 2026-12-27 · Experimental workspace based on main at `f9b7f4e`
+Yulai Duan · 2026-12-27 · Experimental workspace based on main at `65873b4`
 
 The goal is to test the base software while the drivetrain, sensing and CAD are being finalized. See [setup and results](../README.md), [parallel work](../tasks.md), the [IMU implementation](../../../../../docs/design/hardware/imu-implementation.md) and [shared contract conventions](../../../../../shared/README.md).
 
-## Current pre-hardware work
+## Third P0 integration
+
+The [task list](../tasks.md) prioritizes supported standing before rolling. The default 19 runs still use the original support check. The additional experiments use the same C controller and gains.
+
+- [Timed delivery](command-delivery.md) uses the previous poll's joint measurements and only admits a complete batch at a physics substep. Compare the fixed-rate model with the separate recording-based timing replay. Neither can establish actual endpoint behavior.
+- [Force sensing](force-channel.md) first scores identical trajectories, then adds a veto to timed height replay. The V4 contact guard remains independent of that veto. The plate model cannot certify support.
+- [Standing trials](standing-trials.md) compare a fixed transport delay with actuator lag and preload error. Unlike the timed delivery path, the delayed servo receives a continuous sequence of slewed targets. These experiments test different assumptions about the interval between commands.
+- [Calibration checks](corner-validation.md) compare repeat measurements across one change in setup. Preserve the reference corner and keep hardware results separate from generated calibration sheets.
+
+## Earlier pre-hardware work
 
 - Use the [combined height and tilt experiment](combined-control.md) for the new comparison. The independent [steering breakdown](steering-budget.md) covers wheel response and actual yaw. Neither changes the default C controller.
 - The [command schedule](send-timing.md) screens both transmit start and predicted arrival of the last frame. Optional replay arguments select an observation callback and an IMU-relative feedback phase. Default timing and guards are unchanged.

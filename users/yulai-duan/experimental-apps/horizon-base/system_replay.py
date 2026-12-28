@@ -1,7 +1,8 @@
-"""python -B system_replay.py runs the second offline P0 integration.
+"""python -B system_replay.py [--delivery | --plates] runs the offline P0 integration.
 A scripted host and virtual drive polls feed the C supervisor at 200 Hz.
 Outputs SI CSVs and JSON under results/system. Synthetic timing, no device I/O.
 """
+import argparse
 from dataclasses import replace
 import json
 import math
@@ -9,7 +10,9 @@ import numpy as np
 
 from bridge import HERE
 from bus_timing import schedule
+from command_delivery import Delivery, FAULT_TICK, SCENARIOS
 from exercise import exercise
+from force_replay import PlateTrial, sample_ms
 from guarded_link import GuardedLink
 from imu_selector import Report, Selector
 from mock_drives import MockDrives
@@ -33,7 +36,9 @@ def gyro_report(frame, tick):
 
 class OfflineSystem:
     """A clean boot per run. Timestamps model budgets, not a physical bus."""
-    def __init__(self, mode='baseline', disturbance=None):
+    def __init__(self, mode='baseline', disturbance=None, *, delivery=None, plates=None):
+        self.plates = plates
+        self.delivery = None if delivery is None else Delivery(delivery)
         self.link = GuardedLink(boot=1)
         self.drives = MockDrives()
         self.sweep = schedule()
@@ -50,11 +55,17 @@ class OfflineSystem:
     def state(self):
         return self.local.state
 
+    def substep(self, sim, index):
+        if self.plates:
+            sample_ms(sim, index, self.plates.sensor.sample)
+        return self.delivery is None or self.delivery.substep(sim, index)
+
     def step(self, frame, goal):
         tick = self.tick
         self.tick += 1
-        fault = self.disturbance if tick == 220 else None
-        packets = list(self.sweep.frames(self.drives, frame))
+        fault = self.disturbance if tick == FAULT_TICK else None
+        packets = (self.delivery.packets(self.sweep, self.drives, frame) if self.delivery
+                   else list(self.sweep.frames(self.drives, frame)))
         if fault == 'lost_poll':
             packets.pop()
         elif fault == 'drive_fault':
@@ -62,12 +73,18 @@ class OfflineSystem:
         data = self.drives.step(frame, packets)
         if fault == 'unknown_support':
             data.supported = 0
-        if fault != 'missed_report':
+        silent = (self.delivery and self.delivery.scenario == 'silence' and tick >= FAULT_TICK)
+        if self.plates:
+            self.plates.gate(data)
+        if fault != 'missed_report' and not silent:
             self.imu.push(gyro_report(frame, tick))
         observation = aligned(self.imu.take(data), np.eye(3))
         received = self.link.roundtrip_goal(goal, now_us=tick*5000)
         runtime = {'overrun': 5000, 'old_at_finish': 2001}.get(fault, 800)
-        result = self.local.step(observation, received, finished_us=frame.now+runtime)
+        if self.delivery:
+            result = self.delivery.step(self.local, observation, received, runtime)
+        else:
+            result = self.local.step(observation, received, finished_us=frame.now+runtime)
         # The external correction is only for the simulated plant. Keep the
         # supervisor's in-memory publication intact and preserve all vetoes.
         adjusted = self.wheels.update(result.wheel, observation.wheels, valid=result.valid)
@@ -76,16 +93,44 @@ class OfflineSystem:
         return result
 
 
-def run(case, dt=.001, mode='baseline', disturbance=None, log=None):
-    stack = OfflineSystem(mode, disturbance)
+def run(case, dt=.001, mode='baseline', disturbance=None, log=None, *, delivery=None, plates=None):
+    stack = OfflineSystem(mode, disturbance, delivery=delivery, plates=plates)
     summary = exercise(None, case, loop=stack, status_adapter=stack.link.roundtrip_status,
-                       step=dt, log=log)
+                       step=dt, log=log, observe=plates.observe if plates else None,
+                       substep=stack.substep if plates or stack.delivery else None,
+                       allow_inhibited=plates is not None)
+    if plates:
+        summary['support'] = 'instant_and_plates'
+        summary['plates'] = plates.summary()
+    if stack.delivery:
+        summary['delivery'] = stack.delivery.summary()
     return dict(summary, mode=mode, disturbance=disturbance)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--plates', action='store_true', help='timed height trials with load veto')
+    group.add_argument('--delivery', action='store_true', help='run timed delivery trials only')
+    args = parser.parse_args()
     folder = HERE / 'results' / 'system'
     folder.mkdir(parents=True, exist_ok=True)
+    if args.plates:
+        trials = [(i, 'nominal', 200 if i < 2 else 240) for i in range(4)]
+        trials += [(0, p, 0) for p in ('nominal', 'drop', 'stuck', 'repeat', 'stale')]
+        trials.append((0, 'bias', 200))
+        results = [run('height', dt, delivery='nominal', plates=PlateTrial(*t))
+                   for dt in (.001, .0005) for t in trials]
+        report = json.dumps(results, indent=2, allow_nan=False)
+        (folder/'plates.json').write_text(report+'\n')
+        print(report)
+        return
+    if args.delivery:
+        results = [run('drive', dt, delivery=s) for dt in (.001, .0005) for s in SCENARIOS]
+        report = json.dumps(results, indent=2, allow_nan=False)
+        (folder/'delivery.json').write_text(report+'\n')
+        print(report)
+        return
     results = []
     for case in ('drive', 'reverse', 'pulse', 'strip', 'turn', 'turn_right',
                  'link_loss', 'imu_loss', 'encoder_loss', 'release', 'stick_loss', 'stop'):

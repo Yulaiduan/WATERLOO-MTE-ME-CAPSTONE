@@ -6931,3 +6931,55 @@ Check publication against actual bus sends and require reviewed physical stop an
 Keep the bounded C LQR and verify height and tilt together against independent references.
 Measure both command buses through the last frame before changing the scheduler.
 Preserve one removable corner with independent load, shaft and displacement measurements before selecting hardware parameters.
+
+
+## Entry: 2026-12-27 — Yulai Duan — HORIZON standing, load and endpoint fault trials
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** HORIZON base offline controls in Yulai's member workspace
+- **Associated Issue/Task:** Check supported height and leveling through delay, wheel unloading and incomplete drive commands. Validate first-corner setup changes against separate repeat measurements.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Offline trials, tests and bring-up evidence.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/combined_control.py`
+- `users/yulai-duan/experimental-apps/horizon-base/command_delivery.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/bring-up.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/command-delivery.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/corner-validation.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/force-channel.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/standing-trials.md`
+- `users/yulai-duan/experimental-apps/horizon-base/corner_validation.py`
+- `users/yulai-duan/experimental-apps/horizon-base/delivery_clock.py`
+- `users/yulai-duan/experimental-apps/horizon-base/exercise.py`
+- `users/yulai-duan/experimental-apps/horizon-base/force_channel.py`
+- `users/yulai-duan/experimental-apps/horizon-base/force_replay.py`
+- `users/yulai-duan/experimental-apps/horizon-base/gain.h`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/plant.py`
+- `users/yulai-duan/experimental-apps/horizon-base/standing_trials.py`
+- `users/yulai-duan/experimental-apps/horizon-base/system_replay.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_command_delivery.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_corner_validation.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_delivery_clock.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_force_channel.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_standing_trials.py`
+- **API/Interface Changes:** Optional delivery and plates inputs to system replay, a substep gate in the experimental plant, optional substep and allow_inhibited arguments in exercise, and plant and mpc_factory options plus host metrics in combined control. Updated only the plant source digest in gain.h. The C logic, gain values, default replay, shared interfaces and hardware remain unchanged.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** 224 public unittest checks passed and one optional recording check skipped. The latter passed separately on 30,800 private samples. All nine simulator checks passed. The design check initially flagged the new plant source digest. Compared the generated header, confirmed only that comment changed, regenerated and passed design.py --check. Reproduced the 19 original replays, 16 delivery cases, 20 plate trials, 20 force traces, 36 standing trials, 30 combined-control runs and 60 virtual corner holds. Verified a second run of the 120,800-report clock comparison with synthetic polls and commands. Checked 314 local Markdown references and the staged diff. Verified the base through GitHub because command-line Git could not resolve the remote. Use exact staged blobs for raw tree validation because the checkout converts an unrelated Windows launcher to CRLF. Force bias hid every sustained loss, the nominal detector missed short gaps, and the overload MPC failed to converge. No hardware, real bus, GPU or canonical robot physics validation applies to this offline workspace.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Keep bounded C LQR and the original support guard while measuring the force reference and absolute loaded height.
+Record the last frame on both buses and check what each drive does between updates and on partial delivery with outputs isolated.
+Repeat calibration after a spring or drive change before interpreting displacement error.

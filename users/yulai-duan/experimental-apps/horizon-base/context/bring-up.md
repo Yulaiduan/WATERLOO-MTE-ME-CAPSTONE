@@ -49,7 +49,7 @@ Copy one record per build, corner, condition and direction. Save it with the raw
 
 ## What can run now
 
-Run from the [base application](../README.md). Commands write only local results or print summaries.
+Run from the [base application](../README.md). Commands write only local results or print summaries. The latest checks cover [separate load sensing](force-channel.md), [timed delivery](command-delivery.md), [standing under delay](standing-trials.md) and [calibration changes](corner-validation.md).
 
 | Question | Offline check | Remaining physical evidence |
 | --- | --- | --- |
