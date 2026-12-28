@@ -1,0 +1,41 @@
+# HORIZON base control
+
+Yulai Duan · 2026-12-27 · Experimental · Simulation and offline replay only
+
+**Start with the [parallel task list](tasks.md).** A scripted operator sends speed, yaw rate and height at 25 Hz. The same C function runs every 5 ms in host tests and the MuJoCo exercise. It checks sensor freshness and command validity, applies bounded LQR hip corrections and mixes left and right wheel speeds. MuJoCo is its only actuator consumer.
+
+This folder includes the V4 test model, the C core, Python LQR and MPC experiments, a portable replay viewer and optional CAD checks. Physical device drivers, an approved wire protocol, live GPS and powered operation are pending. The [shared interfaces](../../../../shared/README.md) and [firmware](../../../../firmware/README.md) remain separate.
+
+## Run locally
+
+From the repository root on a system with Python 3.11 and a C11 compiler named `cc`, use a virtual environment. Tested on macOS with Python 3.11.16, MuJoCo 3.14.0 and NumPy 2.4.6.
+
+```sh
+cd users/yulai-duan/experimental-apps/horizon-base
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -B design.py --check
+python -B tests.py
+python -B sim/verify.py --write
+python -B exercise.py
+python -B sim/run.py --case pulse --controller all
+```
+
+- `exercise.py` compiles the C loop in a temporary directory. It writes 19 scenario summaries to `results/report.json` and per-tick CSV files to `results/`. Inspect faults and actual motion even when the script exits normally.
+- `sim/run.py` runs the standalone Python controllers. Open the generated `sim/runs/<timestamp>/HORIZON_Replay.html` in a WebGL browser. No server is required. The viewer embeds [Three.js 0.188.0](sim/web/THREE-LICENSE.txt).
+- `sim/verify.py --write` emits diagnostic curves to `sim/checks/`. Use `python -B sim/sensitivity.py` for parameter sweeps. Use `python -m pip install -r requirements-optional.txt` followed by `python -B steering.py` for the turn plot after running the exercise.
+- `sh arm_check.sh` uses GNU Arm Embedded to compile an unlinked Cortex-M33 object. This performs no flash or board I/O.
+
+## Baseline and known failures
+
+| Test | Observed in this experiment |
+| --- | --- |
+| Public checks | 18 controller tests and 9 simulator checks passed. One optional recording test skips without private data. |
+| Logged IMU replay | 30,800 local samples. All four lift directions gave opposing corrections. IMU alone yielded zero valid full requests. |
+| Leveling | Peak tilt of 3.23° during the pulse with the bounded C LQR. A +4 mm height command raised the simulated chassis by 3.90 mm. |
+| Straight drive | 1.302 m forward and 0.519 m backward on separate command profiles. |
+| Steering | **1.52° achieved for a 47.67° integrated request** in the uninterrupted turn at a 0.5 ms physics step. The right-minus-left wheel speed averaged 0.0172 m/s for a 0.2552 m/s request over seconds 1–2. |
+| Faults | Host loss, stick loss, release, stop, IMU loss and encoder loss all revoked output with no further requests in the corresponding trace. Physical stopping behaviour remains unknown. |
+
+The steering shortfall persists even when the support check permits the entire turn. Inspect wheel response before adding yaw feedback. The [engineering notes](context/README.md) cover contact sensitivity, provisional limits, CAD status and the differences between the Python and C controllers. See [local instructions](AGENTS.md) before editing.

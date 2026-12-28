@@ -1,0 +1,16 @@
+/sim/checks/
+/cad/audit/
+/data/
+/results/
+/sim/runs/
+*.mjb
+*.zip
+*.so
+*.o
+*.su
+*.dylib
+*.npz
+*.csv
+__pycache__/
+*.pyc
+.venv/

@@ -6653,3 +6653,66 @@ Canonical physics is NOT APPLICABLE to these documents and the isolated member t
 Start at docs/design/hardware/README.md and arrange an individual account before using the live bench.
 One operator can use the serial port at a time, and the existing 200 Hz image needs no reflash for onboarding.
 Keep recovery files private and measure cold-start drift and reference turns before considering controller use.
+
+
+## Entry: 2026-12-27 — Yulai Duan — HORIZON base operation and parallel integration plan
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** Experimental base controls, offline sensor replay and simulation
+- **Associated Issue/Task:** HORIZON base operation milestone and parallel work in `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Indexed member application with its V4 fixture, offline controller, CAD checks, tests and handoff.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/.gitattributes`
+- `users/yulai-duan/experimental-apps/horizon-base/.gitignore`
+- `users/yulai-duan/experimental-apps/horizon-base/AGENTS.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/arm_check.sh`
+- `users/yulai-duan/experimental-apps/horizon-base/base.c`
+- `users/yulai-duan/experimental-apps/horizon-base/base.h`
+- `users/yulai-duan/experimental-apps/horizon-base/bridge.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/check_cad.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/preview.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/shade.c`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/design.py`
+- `users/yulai-duan/experimental-apps/horizon-base/exercise.py`
+- `users/yulai-duan/experimental-apps/horizon-base/gain.h`
+- `users/yulai-duan/experimental-apps/horizon-base/operator_input.py`
+- `users/yulai-duan/experimental-apps/horizon-base/requirements-optional.txt`
+- `users/yulai-duan/experimental-apps/horizon-base/requirements.txt`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/calibration.json`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/controllers.py`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/model/fixture.json`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/model/fixture.xml`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/plant.py`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/run.py`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/sensitivity.py`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/verify.py`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/web/THREE-LICENSE.txt`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/web/replay.html`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/web/three-entry.js`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/web/three.min.js`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/web/view.js`
+- `users/yulai-duan/experimental-apps/horizon-base/steering.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/tests.py`
+- **API/Interface Changes:** No changes to shared contracts. The app uses local C structs and a Python host adapter. There is no motor transport.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** Verified the generated gain header, 18 controller tests and 9 MuJoCo checks. The private test skips in the public checkout. A separate 30,800-sample local IMU replay matched the earlier four lift results. Reproduced all 19 simulation traces by summary, ran the standalone pulse replay and sensitivity sweep, parsed the embedded scripts and checked Markdown links. The drive misses the turn reference and the support veto depends on the integration step. Canonical physics is inapplicable to this isolated workspace. No board deployment or hardware actuation.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Run the host exercise for the repeatable motor-off baseline.
+Investigate the wheel speed shortfall while other contributors work on the seven tasks listed in the app.
+Keep support detection experimental until the sensor path and real drive behaviour are characterized.

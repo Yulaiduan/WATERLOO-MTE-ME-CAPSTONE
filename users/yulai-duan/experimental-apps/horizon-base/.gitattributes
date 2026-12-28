@@ -1,0 +1,2 @@
+# Preserve generated shader strings in the third-party renderer.
+sim/web/three.min.js -diff linguist-vendored

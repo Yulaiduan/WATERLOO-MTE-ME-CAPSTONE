@@ -1,0 +1,23 @@
+{
+  "status": "Experimental V4 assumptions. Replace individually with dated measurements.",
+  "friction": 0.7,
+  "contact_time_s": 0.012,
+  "hip_damping_Nm_s_rad": 1.5,
+  "spin_damping_Nm_s_rad": 0.04,
+  "hip_friction_loss_Nm": 0.0,
+  "spin_friction_loss_Nm": 0.0,
+  "hip_kp_Nm_rad": 350,
+  "hip_kd_Nm_s_rad": 16,
+  "drive_kv_Nm_s_rad": 12,
+  "hip_torque_scale": 1.0,
+  "drive_torque_scale": 1.0,
+  "actuator_lag_ms": 0.0,
+  "spring_scale": 1.0,
+  "spring_curve_deg_Nm": null,
+  "imu_site_m": [0,-0.040,0.015],
+  "gyro_noise_rad_s": 0.0,
+  "gyro_bias_rad_s": [0,0,0],
+  "tilt_noise_deg": 0.0,
+  "sensor_delay_ticks": 0,
+  "command_delay_ticks": 0
+}

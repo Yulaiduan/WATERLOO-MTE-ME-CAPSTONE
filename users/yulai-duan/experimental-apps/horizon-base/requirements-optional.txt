@@ -1,0 +1,3 @@
+# Optional plot and local CAD image rendering
+matplotlib==3.10.9
+Pillow==12.3.0

@@ -1,0 +1,44 @@
+{
+  "source_sha256": {
+    "simulation/configs/me597_ledge_master_2026_11_30_tibia_v4.json": "566011e584d3e593c218c1f79d7c2cca63c858eccea4dc5ceb2e39ebbf62b734",
+    "simulation/models/me597_ledge.py": "9dfe000d27ff0e5b9602ccf170c7fc6bb0fd823d1eca0472becd2f0a5be166ca",
+    "outputs/2026-11-16-v6-v7-source-review/audit-results.json": "7ef78fe290fc4f28f24eb56570616266289d5e884f661d76f9db6a94175de60a",
+    "simulation/configs/me597_tibia_onshape_2026_11_30.json": "79973df4191cdb23d99997804b97ca997fd7444874d019665307758b56350a20"
+  },
+  "revision": "me597-master-2026-11-30-tibia-v4",
+  "qpos": [
+    -0.79925,
+    0.0,
+    0.44630000000000003,
+    0.7071067811865476,
+    0.0,
+    0.0,
+    0.7071067811865476,
+    2.6179938779914944,
+    -2.0943951023931957,
+    0.0,
+    2.6179938779914944,
+    -2.0943951023931957,
+    0.0,
+    2.6179938779914944,
+    -2.0943951023931957,
+    0.0,
+    2.6179938779914944,
+    -2.0943951023931957,
+    0.0
+  ],
+  "mass_kg": 80.41261200000002,
+  "support_Nm": [
+    80.1379796460584,
+    80.1379796460584,
+    99.51640702993267,
+    99.51640702993267
+  ],
+  "hip_stall_Nm": 74.31037427054473,
+  "wheel_stall_Nm": 37.65728425872199,
+  "hip_free_rad_s": 12.739724263036987,
+  "wheel_free_rad_s": 25.139722545726322,
+  "hip_slew_rad_s": 3.0,
+  "speed_slew_m_s2": 2.0,
+  "max_speed_m_s": 0.55
+}
