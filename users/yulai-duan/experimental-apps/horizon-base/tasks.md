@@ -4,6 +4,16 @@
 
 ## Current P0 work · December 28, 2026
 
+Yulai Duan with Codex · Based on `612f391` · Offline comparisons with the V4 controller and a separate V126 corner model.
+
+| Priority | Evidence | Next action |
+|---|---|---|
+| [Simulation](context/assembly-trials.md) | V126 lifts the axle 45.86 mm from 30° to 25°. Loaded neutral is 3.67 mm low with the retained hip allowance and 6.30 mm high without it. | Check [shaft angles](context/assembly-coupling.md) with hip and drive excited separately. Reconcile the 0.069 g mass discrepancy. Measure installed mass, track and loaded neutral before tuning. |
+| [Steering](context/assembly-steering.md) | Both models deliver 4.50% of the requested rim speed difference and 2.04% of requested yaw with the same wheel-side servo. | Measure signed shaft speeds, loaded wheel torque, normal and lateral force, and slip on a common clock. Check [measurement errors](context/steering-uncertainty.md) and reserve a mirrored turn. |
+| [IMU](context/imu-signature.md) and [receivers](context/receiver-budget.md) | A simulated stall reproduces the timing signature of a reset. A missed drive reduces the modeled grant ceiling from 483 to 163 µs on the limiting trace. | Record supplies, resets, data-ready and TX independently. On isolated receivers measure actual activation and expiry at 150 µs and bracket 163–164 µs with one command withheld. |
+
+## Earlier P0 measurement work · December 28, 2026
+
 Yulai Duan with Codex · Based on `ac7db7b` · Offline only. Retain the existing C controller and V4 fixture.
 
 | Priority | Evidence | Next action |

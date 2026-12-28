@@ -1,10 +1,16 @@
 # HORIZON base experiment context
 
-Yulai Duan · 2026-12-28 · Experimental workspace based on local commit `ac7db7b`
+Yulai Duan · 2026-12-28 · Experimental workspace based on local commit `612f391`
 
 The goal is to test the base software while the drivetrain, sensing and CAD are being finalized. See [setup and results](../README.md), [parallel work](../tasks.md), the [IMU implementation](../../../../../docs/design/hardware/imu-implementation.md) and [shared contract conventions](../../../../../shared/README.md).
 
-## December 28 · Measurement and fault checks
+## December 28 · V126 and follow-up measurements
+
+- [Leg coupling](assembly-coupling.md) confirms the revised wheel parent and compares CAD rotation with an open-belt hypothesis. [Standing and contact](assembly-trials.md) show how the hip mass allowance changes the loaded height.
+- [Rolling trials](assembly-steering.md) separate the rim speed difference from the resulting yaw. [Instrument error](steering-uncertainty.md) tests how much uncertainty the earlier V4 comparison tolerates.
+- [Controller timing](imu-signature.md) shows why a restart cannot be inferred from timeouts alone. [Command delay](receiver-budget.md) compares all eight healthy receivers with a missed update.
+
+## December 28 · Earlier measurement and fault checks
 
 - [Steering bench](steering-bench.md) fits wheel torque and lateral force on left turns, then checks both on separate right turns. Use measured loads, slip, torque and rim speed on a common clock.
 - [IMU capture](capture-trigger.md) tests the trigger against five recordings. [Receiver emulation](receiver-emulator.md) separates frame receipt, acceptance and activation. A later echo can stop the next command after a partial update has already occurred.

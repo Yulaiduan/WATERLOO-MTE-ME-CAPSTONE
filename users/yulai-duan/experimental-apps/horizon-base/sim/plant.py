@@ -98,7 +98,8 @@ class Sensors:
         return np.array([math.atan2(y,z), math.atan2(x,math.hypot(y,z))])
 
 
-def make_model(case, p, step):
+def fixture_tree(case, p, step):
+    """Return an independent XML tree so a diagnostic can replace its inertials."""
     tree = ET.parse(MODEL/'fixture.xml')
     tree.find('option').set('timestep',str(step))
     defaults = tree.find('default/geom')
@@ -123,10 +124,18 @@ def make_model(case, p, step):
     sensor = ET.SubElement(tree.getroot(),'sensor')
     for kind in ('gyro','accelerometer'):
         ET.SubElement(sensor,kind,site='imu',name=kind)
+    return tree
+
+
+def make_model(case, p, step):
+    tree = fixture_tree(case, p, step)
     return mj.MjModel.from_xml_string(ET.tostring(tree.getroot(),encoding='unicode'))
 
 
 class Plant:
+    def _build(self):
+        return make_model(self.case, self.p, self.dt), REF['qpos']
+
     def __init__(self,case='pulse',calibration=None,seed=7,physics_dt=.001):
         self.case = CASES[case] if isinstance(case,str) else case
         self.seed = seed
@@ -137,7 +146,8 @@ class Plant:
         if physics_dt not in (.001,.0005):
             raise ValueError('Use 1 or 0.5 ms integration.')
         self.substeps = round(DT/self.dt)
-        self.m = m = make_model(self.case,p,physics_dt)
+        self.m, self.initial_pose = self._build()
+        m = self.m
         self.d = mj.MjData(m)
         self.base = m.body('chassis').id
         self.tires = [m.geom(n+'_tire').id for n in NAMES]
@@ -159,7 +169,7 @@ class Plant:
             self.seed = seed
         self.rng = np.random.default_rng(self.seed)
         mj.mj_resetData(self.m,self.d)
-        self.d.qpos[:] = REF['qpos']
+        self.d.qpos[:] = self.initial_pose
         self.tick = self.lost = self.gated = self.sat = self.bound_hits = 0
         self.target = NEUTRAL.copy()
         self.applied = np.zeros(8)

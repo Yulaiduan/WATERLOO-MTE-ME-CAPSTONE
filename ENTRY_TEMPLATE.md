@@ -7110,3 +7110,54 @@ Require a current moving assembly with independent mass and pose references befo
 Measure loaded lateral force, slip and wheel torque with a reserved mirrored turn.
 Capture supply and reset signals independently of host logging and measure application delay on isolated receivers.
 Restore the tibia mate, confirm wheel ancestry and independently verify grouped masses and two signed poses before replacing the fixture.
+
+## Entry: 2026-12-28 — Yulai Duan — V126 leg motion, four-corner trials, steering response and receiver timing
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** HORIZON base offline experiments in Yulai's member workspace
+- **Associated Issue/Task:** Verify the new wheel branch, compare the observed CAD gear relations with pulley geometry, recalculate loads, and test how the moving corner affects stance, wheel contact and steering. Continue the IMU and command timing investigation on recorded clocks.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Six experiments with tests and context, an optional plant construction path, generated source fingerprint, navigation, task status and contribution log.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/assembly_coupling.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/assembly_steering.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/assembly_trials.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/assembly-coupling.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/assembly-sheet.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/assembly-steering.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/assembly-trials.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/imu-signature.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/receiver-budget.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/steering-uncertainty.md`
+- `users/yulai-duan/experimental-apps/horizon-base/gain.h`
+- `users/yulai-duan/experimental-apps/horizon-base/imu_signature.py`
+- `users/yulai-duan/experimental-apps/horizon-base/receiver_budget.py`
+- `users/yulai-duan/experimental-apps/horizon-base/sim/plant.py`
+- `users/yulai-duan/experimental-apps/horizon-base/steering_uncertainty.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_assembly_coupling.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_assembly_steering.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_assembly_trials.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_imu_signature.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_receiver_budget.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_steering_uncertainty.py`
+- **API/Interface Changes:** Optional Python diagnostics accept a trusted single-leg archive, explicit coupling settings or private bench recordings. The existing fixture, numerical gains, C controller, shared interfaces, onboard firmware and physical settings are unchanged.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** Discovery passed 379 tests and skipped one private replay which passed separately on 30,800 samples. Nine simulator checks and 472 local Markdown links passed. The initial design.py --check flagged the changed plant fingerprint. Regeneration changed only that comment and the recheck passed. V125 failed wheel ancestry as expected. V126 passed topology and 96 mirrored link comparisons but the export exceeds CAD mass by 0.069 g and the blank measurement sheet was correctly blocked. Checked two couplings, two integration steps, standing, height, unloading, 12 rolling runs and the V4 reference. Replayed 3,214 timeout episodes and 241,539 eligible command batches. Direct fetch could not resolve the host. GitHub confirmed the public main tip matched origin/main. No live bench, hardware calibration, canonical model or GPU validation applies to this workspace change.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Use the V126 moving leg, resolve the separate static mate warning and check signed shaft rotations, installed mass and loaded height.
+Compare synchronized wheel torque, rim speed, lateral force and slip on a held-out mirrored turn.
+Capture reset and supply signals on one clock and measure acceptance, activation and expiry with an isolated receiver fault.

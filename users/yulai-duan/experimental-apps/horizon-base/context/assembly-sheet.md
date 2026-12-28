@@ -2,6 +2,10 @@
 
 December 28, 2026 · HORIZON · Offline inspection
 
+**The [V126 check](assembly-coupling.md) supersedes the V125 mate repair request for the moving leg.** V126 passes the wheel ancestry check. The separate static tab still reports an unresolved mate. Complete this worksheet with independent measurements before accepting the model. Reconcile the 0.069 g excess in the V126 exported mass.
+
+## Earlier V125 diagnosis
+
 **The V125 leg export fails the moving-corner check.** In the December 28 read-only assembly, the first connector of `Fastened 2` could not resolve its origin on the tibia backplate. The second connector references the knee leg pulley. Inspect the backplate reference and verify the intended orientation before creating a corrected revision. The missing connector is a repair lead. Only a new export and pose check can establish whether correcting it restores the chain.
 
 V125 puts the tibia backplate on the root. The wheel joint (`revolute_5`) also starts at the root. It must descend from the knee (`revolute_4`). In the [guided calculation](assembly-dynamics.md) the axle stays fixed over all 11 samples. The URDF contains five revolute or continuous joints and no mimic entries. Confirm signed motions independently for all five joints even after the parent is corrected. The eight CAD groups reproduce the displayed total, but the six exported link masses sum to 0.060 g more. Recheck the two merged groups on the corrected revision.

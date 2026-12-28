@@ -8,7 +8,9 @@ This folder includes the V4 test model, the C core, Python LQR and MPC experimen
 
 ## Latest P0 software
 
-Start with the [steering measurement sheet](context/steering-bench.md), [IMU capture trigger](context/capture-trigger.md), [receiver emulator](context/receiver-emulator.md) and [moving corner worksheet](context/assembly-sheet.md). Run these offline. The receiver example uses two virtual buses. The worksheets require independent measurements before a model can be evaluated.
+The [V126 coupling check](context/assembly-coupling.md) confirms the tibia and axle now move together. A 10° drive step turns the wheel 13.33° in CAD and 3.33° under the open-belt assumption. Verify the shaft directions before using either ratio for hardware. The [four-corner trials](context/assembly-trials.md) and [rolling tests](context/assembly-steering.md) keep both cases separate and leave the V4 defaults unchanged.
+
+Use the [steering error analysis](context/steering-uncertainty.md) with the [measurement sheet](context/steering-bench.md). The [IMU timing comparison](context/imu-signature.md) helps inspect past events. Keep the [capture trigger](context/capture-trigger.md) independent. The [command delay study](context/receiver-budget.md) uses the [receiver emulator](context/receiver-emulator.md) assumptions. Collect independent masses and poses with the [moving corner worksheet](context/assembly-sheet.md).
 
 For the calculations behind these checks, see the [wheel force comparison](context/steering-load.md), [end of the IMU recording](context/restart-boundary.md), [single-drive command loss](context/delivery-faults.md) and [moving mass and gravity loads](context/assembly-dynamics.md).
 
@@ -44,6 +46,9 @@ python -B delivery_clock.py
 python -B endpoint_timing.py
 python -B delivery_faults.py
 python -B receiver_emulator.py
+python -B receiver_budget.py
+python -B imu_signature.py --help
+python -B steering_uncertainty.py
 python -B steering_isolation.py
 python -B steering_load.py
 python -B steering_bench.py --example
@@ -53,6 +58,9 @@ python -B capture_trigger.py --help
 python -B -m cad.assembly_import --help
 python -B -m cad.assembly_dynamics --help
 python -B -m cad.assembly_sheet --help
+python -B -m cad.assembly_coupling --help
+python -B -m cad.assembly_trials --help
+python -B -m cad.assembly_steering --help
 python -B force_replay.py
 python -B standing_trials.py
 python -B compare_controls.py
