@@ -2,6 +2,18 @@
 
 **Current milestone** — demonstrate supported standing, reversible height changes, leveling and loss of feedback with scripted requests. Keep physical outputs disconnected. Use the [assembly plan](context/bring-up.md) to preserve access before covers, preload and final installation.
 
+## Current P0 work · December 28, 2026
+
+Yulai Duan with Codex · Based on `0ddd6f6` · Offline experiments and archived motor-off recordings
+
+Steering analysis runs alongside the supported-standing work. This supersedes the earlier P1 label for development. Rolling tests still follow support and stopping checks.
+
+| Track | Latest result | Next evidence |
+|---|---|---|
+| [Steering](context/steering-isolation.md) | At fixed longitudinal friction, increasing gain by one third raised mean torque 31% and yaw tracking from 2.05% to 2.70%. Lowering lateral resistance had a much larger effect in the diagnostic sweep. Eight of 48 trials lost support. | Measure rim speed, load and torque first, then wheel paths and independent heading. Leave the gains unchanged. |
+| [IMU restart](context/restart-audit.md) and [delivery](context/endpoint-timing.md) | The outage timing is consistent with a restart. No repeat occurred in the 650 s monitor. Polling at +2.25 ms allowed a 683 µs wait in both offline replays. | Check the reset signal and sensor supply on recurrence. Compare +2 and +2.25 ms polls under measured bus load with motor outputs isolated. Verify which drives accept partial updates. |
+| [Moving assembly](context/assembly-import.md) | A guided sweep moved the archived V114 axle 45.86 mm. The Main export put the wheel under the fixed root. | Export a single moving corner, the independent mass breakdown, centroidal tensors and at least two signed CAD poses from one version. Verify loading and wheel calibration separately. |
+
 ## P0 update · December 27, 2026
 
 Yulai Duan with Codex · Based on `65873b4` · Offline V4 fixture only

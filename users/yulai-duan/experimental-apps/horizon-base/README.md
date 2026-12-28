@@ -1,6 +1,6 @@
 # HORIZON base control
 
-Yulai Duan · 2026-12-27 · Experimental · Simulation and offline replay only
+Yulai Duan · 2026-12-28 · Experimental · Simulation and offline replay only
 
 **Start with the [assembly test plan](context/bring-up.md) and [controls priorities](tasks.md).** Keep the first corner removable for calibration. The software uses scripted speed, yaw rate and height goals at 25 Hz. The same C function runs every 5 ms in host tests and the MuJoCo exercise. It checks sensor freshness and command validity, applies bounded LQR hip corrections and mixes left and right wheel speeds. MuJoCo is its only actuator consumer.
 
@@ -8,12 +8,14 @@ This folder includes the V4 test model, the C core, Python LQR and MPC experimen
 
 ## Latest P0 software
 
+The [steering experiment](context/steering-isolation.md), [restart investigation](context/restart-audit.md), [command timing comparison](context/endpoint-timing.md) and [moving assembly preflight](context/assembly-import.md) run independently. The existing drive settings, C scheduler and V4 fixture remain unchanged.
+
 **Keep the bounded C LQR as the reference and leave motor outputs disconnected.** The [standing trials](context/standing-trials.md) reproduced raising, lowering and return to neutral under an off-centre load. With less spring assistance the commanded travel looked correct while the chassis remained 4.56 mm low. Measure the starting height independently.
 
 - [Wheel unloading](context/force-channel.md) compares a simulated force channel with contact labels at all four wheels. It adds a veto during timed height replay. It missed three brief gaps and failed with sensor bias. The original support guard remains.
 - [Command delivery](context/command-delivery.md) tests the last frame, partial batches, stalls, lost reports and reboot. A separate replay uses recorded IMU timing. Actual drive responses to delayed and partial updates remain unknown.
 - [Removable corner](context/corner-validation.md) checks whether a calibration transfers across drive and spring settings. Keep the [force and displacement references](context/corner-load.md), [shaft marks](context/corner-fit.md) and [drive bench](context/actuator-fit.md) accessible.
-- [Steering analysis](context/steering-budget.md) separates wheel response from achieved yaw. Steering remains open after the standing milestone.
+- [Steering analysis](context/steering-budget.md) separates wheel response from achieved yaw. Continue the P0 steering experiments in parallel with standing work. Physical rolling trials follow supported checks.
 
 [Review the remaining build inputs](context/hardware-inputs.md). The [full replay](system_replay.py) connects the offline Jetson messages, IMU selection, two simulated drive buses, guarded C scheduler and MuJoCo. It includes the original wheel law and an experimental speed correction. The original law remains the default. Steering and contact detection still need validation.
 
@@ -35,6 +37,10 @@ python -B system_replay.py
 python -B system_replay.py --delivery
 python -B system_replay.py --plates
 python -B delivery_clock.py
+python -B endpoint_timing.py
+python -B steering_isolation.py
+python -B restart_audit.py --help
+python -B -m cad.assembly_import --help
 python -B force_replay.py
 python -B standing_trials.py
 python -B compare_controls.py
@@ -62,7 +68,7 @@ python -B sim/run.py --case pulse --controller all
 
 | Test | Observed in this experiment |
 | --- | --- |
-| Public checks | 224 public offline tests and 9 simulator checks passed. The optional recording test passed separately with a private fixture. |
+| Public checks | 269 public offline tests and 9 simulator checks passed. The optional recording test passed separately with a private fixture. |
 | Logged IMU replay | 30,800 local samples. All four lift directions gave opposing corrections. IMU alone yielded zero valid full requests. |
 | Leveling | Peak tilt of 3.23° during the pulse with the bounded C LQR. A +4 mm height command raised the simulated chassis by 3.90 mm. |
 | Straight drive | 1.302 m forward and 0.519 m backward on separate command profiles. |

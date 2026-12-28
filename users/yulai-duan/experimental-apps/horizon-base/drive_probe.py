@@ -86,11 +86,11 @@ def tire_forces(sim, heading):
     return yaw_drive, yaw_scrub, slip
 
 
-def trace(lib, step, direction, variant='baseline'):
-    """Run the same schedule as exercise.py turn, mirrored or straight as requested."""
+def trace(lib, step, direction, variant='baseline', *, probe=DriveProbe):
+    """Run a fresh probe(step, variant) on the same mirrored or straight schedule."""
     if direction not in (-1, 0, 1):
         raise ValueError('Expected -1, 0 or 1')
-    sim = DriveProbe(step, variant)
+    sim = probe(step, variant)
     pilot, loop = Operator(1, 1), Loop(lib)
     rows = []
     veto = False

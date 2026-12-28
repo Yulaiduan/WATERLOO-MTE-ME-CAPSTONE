@@ -1,8 +1,14 @@
 # HORIZON base experiment context
 
-Yulai Duan · 2026-12-27 · Experimental workspace based on main at `65873b4`
+Yulai Duan · 2026-12-28 · Experimental workspace based on main at `0ddd6f6`
 
 The goal is to test the base software while the drivetrain, sensing and CAD are being finalized. See [setup and results](../README.md), [parallel work](../tasks.md), the [IMU implementation](../../../../../docs/design/hardware/imu-implementation.md) and [shared contract conventions](../../../../../shared/README.md).
+
+## December 28 · Parallel P0 checks
+
+- [Steering](steering-isolation.md) compares drive gain and lateral resistance using a matched contact model. The earlier pyramidal friction results remain a separate control.
+- [Restart timing](restart-audit.md) compares the interrupted capture with three deliberate resets and three other runs. [Command timing](endpoint-timing.md) tests two recorded sensor clocks, receiver timeouts and partial commands. Keep the data-ready edge distinct from the end of a read.
+- [Moving assembly](assembly-import.md) requires signed joint motion and a link-by-link mass and inertia comparison before changing the simulator. The archived Main leg failed the wheel ancestry check.
 
 ## Third P0 integration
 

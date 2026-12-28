@@ -6983,3 +6983,46 @@ Preserve one removable corner with independent load, shaft and displacement meas
 Keep bounded C LQR and the original support guard while measuring the force reference and absolute loaded height.
 Record the last frame on both buses and check what each drive does between updates and on partial delivery with outputs isolated.
 Repeat calibration after a spring or drive change before interpreting displacement error.
+
+## Entry: 2026-12-28 — Yulai Duan — Steering, sensor restart, endpoint timing and moving CAD
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** HORIZON base experiments in Yulai's offline workspace
+- **Associated Issue/Task:** Isolate the modeled steering shortfall, compare a sensor outage with known restarts, measure command margins on recorded IMU clocks and check a moving corner before replacing the simulator fixture.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Diagnostic programs, tests, public setup notes and the member task list.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/assembly_import.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/assembly-import.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/endpoint-timing.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/restart-audit.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/steering-isolation.md`
+- `users/yulai-duan/experimental-apps/horizon-base/drive_probe.py`
+- `users/yulai-duan/experimental-apps/horizon-base/endpoint_timing.py`
+- `users/yulai-duan/experimental-apps/horizon-base/restart_audit.py`
+- `users/yulai-duan/experimental-apps/horizon-base/steering_isolation.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_assembly_import.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_endpoint_timing.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_restart_audit.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_steering_isolation.py`
+- **API/Interface Changes:** Added an optional keyword-only probe factory to drive_probe.trace. The default is unchanged. Four standalone offline tools accept experimental parameters or local files. No shared interface, C controller, firmware, model asset, calibration or drive setting changed.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** 269 public unit tests and nine simulator checks passed. The optional recording case skipped in discovery passed separately with 30,800 local samples. Checked design.py --check, 342 local Markdown links, 48 steering trials, five private serial captures, two IMU timelines with three encoder poll offsets each and two archived leg exports. Early steering trials needed an island rebuild to preserve the contact ellipse. The restart audit now excludes a final successful correction from timeout counts. Corrected a stale CAD compiler-check variable and repeated the tests. Eight high-gain turns triggered support vetoes. The Main export failed wheel ancestry. The sensor outage trigger and actual drive behavior are unverified. The GitHub integration confirmed the base because command-line Git could not resolve the remote. No hardware, canonical physics or GPU run applies to this isolated member experiment.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Measure loaded wheel response and tire scrub before changing steering gains.
+Check IMU supply and reset timing on recurrence and compare encoder polling at 2000 and 2250 microseconds with actual drive outputs isolated.
+Verify one revision-matched moving corner against independent masses, inertias and at least two signed CAD poses before replacing the current fixture.
