@@ -21,6 +21,12 @@ The shorter dispatch in the interrupted trace occurred **139,001 ticks** after t
 
 This comparison assumes comparable timer rates and startup timing across builds. The offsets describe when a release would fit the data. They are neither measured reset times nor confidence bounds. A different long transfer or foreground stall with the same timeout servicing could also explain the timing. The incident contained no reset line or startup header record.
 
+## Could the same commanded reset fit?
+
+The three assertion-to-release software marker widths were 20,065, 20,061 and 20,060 ticks. For each tagged pulse, subtract the assertion timestamp from its matching release in the 0x75 event records. The shortest observed width plus the shortest release-to-dispatch interval gives 20,060 + 137,548 = 157,608 ticks. That is 18,607 ticks longer than the incident's 139,001 ticks. Allowing assertion at the last data-ready edge, 1,579 ticks before the last read completed, still leaves a 17,028 tick discrepancy.
+
+With comparable startup timing the incident allows at most 1,453 ticks for a pulse beginning after the last read. This disfavors a repeat of the long commanded pulse. The markers are software timestamps. The pin was not measured during the incident. A shorter reset, faster startup, supply disturbance or [software stall](imu-signature.md) remains possible. The three examples impose no universal timing bound.
+
 ## Cross-checks
 
 - The original capture contained 28,284 decisions and 29,789 complete IMU records. Following the final valid correction, 58 additional goals were accepted during the 459 timeouts. No local correction, combined command or applied goal was present during those vetoes. Eight trailing bytes are outside the complete records.

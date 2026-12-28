@@ -4,6 +4,16 @@
 
 ## Current P0 work · December 28, 2026
 
+Yulai Duan with Codex · Based on `3088dda` · Offline F03 experiments and recorded command clocks.
+
+| Priority | Evidence | Next action |
+|---|---|---|
+| [Simulation](context/f03.md) | The first two F03 tabs supersede V126. The tibia carries the wheel. The 3:1 drive and 2:1 knee model gives 45.86 mm lift. The [loaded neutral](context/f03-trials.md) is 5.21 mm low. | Check both dowel pairs and non-bearing subtotal. Reimport released stops. Verify actual installed mass, travel and neutral. Record transient wheel reactions faster than the control loop. |
+| [Steering](context/f03-steering.md) | Simulated yaw reached 2.00% of the turn request. Higher scrub and reduced gain gave similar yaw with a 1.07 N·m difference at the input. | Confirm signed shafts and straight-line conversion. Measure torque, rim speed, slip and lateral load on one clock, then test a mirrored turn. |
+| [Firmware](context/receiver-staging.md) | Timed activation reduced modeled skew to 100 µs. One stall still split the batch. The [incident timeline](context/restart-audit.md) disfavors the previous long commanded pulse. | Capture IMU supply, reset, data-ready and transfer headers together. Test active sequence echoes and actual activation and expiry on isolated receivers. |
+
+## Archived V126 work · December 28, 2026
+
 Yulai Duan with Codex · Based on `612f391` · Offline comparisons with the V4 controller and a separate V126 corner model.
 
 | Priority | Evidence | Next action |

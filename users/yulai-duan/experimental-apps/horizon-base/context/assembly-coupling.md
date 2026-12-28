@@ -1,12 +1,12 @@
 # Does the wheel turn while the hip lifts?
 
-December 28, 2026 · V126 single-leg URDF · Offline MuJoCo check
+December 28, 2026 · Archived V126 comparison · [Current F03 assembly](f03.md)
 
 **V126 restores the moving wheel branch. The observed CAD gear relations predict four times the wheel rotation suggested by pulley geometry.** The tibia now descends from the knee and carries the wheel shaft. The [checker](../cad/assembly_coupling.py) still rejects V125, where the wheel turns on the root. V126 exports five hinges and zero mimic relations. The three signed relations below reproduce Onshape motion for inspection. The drive ratio remains unresolved for hardware.
 
-## Which assembly to use
+## Historical assembly selection
 
-Use the right-hand pair named `Leg Assembly` and `[Static] Leg Assembly`. Leave both F03 replacements out of this baseline. All motion and exported inertias here come from the moving `Leg Assembly` in V126. Both tabs list the same eight groups and report 7.024957 kg. The V126 static tab still reports unresolved mate connectors for `Fastened 2`. Its mass is a useful cross-check, but its pose cannot validate the moving joint chain. Inspect and restore the static mate separately before using its pose as a reference.
+**Superseded by the first two [F03 tabs](f03.md).** This archived comparison used the right-hand pair named `Leg Assembly` and `[Static] Leg Assembly`, now marked obsolete. All motion and exported inertias here come from the moving `Leg Assembly` in V126. Both tabs list the same eight groups and report 7.024957 kg. The V126 static tab still reports unresolved mate connectors for `Fastened 2`. Its mass is a useful cross-check, but its pose cannot validate the moving joint chain. Inspect and restore the static mate separately before using its pose as a reference.
 
 ## What moved in Onshape
 

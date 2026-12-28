@@ -7161,3 +7161,47 @@ Restore the tibia mate, confirm wheel ancestry and independently verify grouped 
 Use the V126 moving leg, resolve the separate static mate warning and check signed shaft rotations, installed mass and loaded height.
 Compare synchronized wheel torque, rim speed, lateral force and slip on a held-out mirrored turn.
 Capture reset and supply signals on one clock and measure acceptance, activation and expiry with an isolated receiver fault.
+
+## Entry: 2026-12-28 — Yulai Duan — F03 moving leg, wheel loads, input steering and timed receivers
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** HORIZON base offline experiments in Yulai's member workspace
+- **Associated Issue/Task:** Replace the obsolete leg pair with the frozen F03 state, check the wheel branch, recalculate inertial and gravity loads, model belt motion and rerun standing, unloading and steering. Check receiver skew and the interrupted IMU timeline.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Four offline experiments, regression tests, supporting notes, historical corrections, current priorities and contribution log.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/f03.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/f03_steering.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/f03_trials.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/assembly-coupling.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/f03-steering.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/f03-trials.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/f03.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/receiver-staging.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/restart-audit.md`
+- `users/yulai-duan/experimental-apps/horizon-base/receiver_staging.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_f03.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_f03_steering.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_f03_trials.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_receiver_staging.py`
+- **API/Interface Changes:** Optional local Python commands read the inspected F03 Dynamic export or timing captures. The contact probe supports two additional integration steps in its own instance. No shared API, firmware image, active controller, V4 defaults, canonical asset or hardware setting changed.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** design.py --check passed. Discovery ran 409 tests with 408 passed and one private replay skipped. That replay passed separately on 30,800 samples. Nine simulator checks and 514 local links passed. All three private exports had 468 visual instances. Ten bearing corrections leave the dynamic total 62 mg above the displayed value. Rechecked both couplings, 240 mounted group poses, eight short shaft tests, standing, height, unloading, 60 steering cases and the moving-belt contact probe at four steps. Compared 241,539 eligible command batches and three tagged reset examples. The reset cause, physical stops and installed loads remain unverified. Direct Git fetch failed DNS resolution. GitHub confirmed the public main tip matched origin/main. No hardware, canonical physics or GPU tests apply to this isolated workspace.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Use F03 Dynamic and Static, check the coincident dowels and bearing subtotal, then repeat with released stops and measured installed mass.
+Compare signed shaft motion, input torque, tire slip and lateral force on matched turns while recording wheel reactions between controller reads.
+Capture supply and reset alongside IMU transfers and measure active command numbers, timing and watchdog expiry on isolated receivers.

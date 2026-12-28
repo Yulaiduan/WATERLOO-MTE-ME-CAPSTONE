@@ -8,7 +8,9 @@ This folder includes the V4 test model, the C core, Python LQR and MPC experimen
 
 ## Latest P0 software
 
-The [V126 coupling check](context/assembly-coupling.md) confirms the tibia and axle now move together. A 10° drive step turns the wheel 13.33° in CAD and 3.33° under the open-belt assumption. Verify the shaft directions before using either ratio for hardware. The [four-corner trials](context/assembly-trials.md) and [rolling tests](context/assembly-steering.md) keep both cases separate and leave the V4 defaults unchanged.
+Use the first two [F03 tabs](context/f03.md) for new work. The dynamic tibia and axle move together. A 120° drive sweep produced 40° of wheel rotation. The [loaded model](context/f03-trials.md) held four-wheel support under 150 N pulses and missed brief unloading at 400 N between controller reads. The [steering comparison](context/f03-steering.md) uses a 3:1 reduction. Stops and installed masses remain open. V126 is archived.
+
+The [reset timing](context/restart-audit.md) disfavors a repeat of the long commanded reset. [Timed receiver activation](context/receiver-staging.md) reduces modeled skew but still permits partial application. These checks leave the V4 controller and hardware unchanged.
 
 Use the [steering error analysis](context/steering-uncertainty.md) with the [measurement sheet](context/steering-bench.md). The [IMU timing comparison](context/imu-signature.md) helps inspect past events. Keep the [capture trigger](context/capture-trigger.md) independent. The [command delay study](context/receiver-budget.md) uses the [receiver emulator](context/receiver-emulator.md) assumptions. Collect independent masses and poses with the [moving corner worksheet](context/assembly-sheet.md).
 

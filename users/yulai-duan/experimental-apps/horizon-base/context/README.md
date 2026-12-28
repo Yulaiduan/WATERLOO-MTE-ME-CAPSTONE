@@ -1,10 +1,16 @@
 # HORIZON base experiment context
 
-Yulai Duan · 2026-12-28 · Experimental workspace based on local commit `612f391`
+Yulai Duan · 2026-12-28 · Experimental workspace based on local commit `3088dda`
 
 The goal is to test the base software while the drivetrain, sensing and CAD are being finalized. See [setup and results](../README.md), [parallel work](../tasks.md), the [IMU implementation](../../../../../docs/design/hardware/imu-implementation.md) and [shared contract conventions](../../../../../shared/README.md).
 
-## December 28 · V126 and follow-up measurements
+## December 28 · F03 and command activation
+
+- [F03 assembly](f03.md) replaces the obsolete V126 pair. Check pending joint stops before using the [simulated travel](f03-trials.md). Bearing corrections and the overlapping dowels need separate review.
+- [Steering with input torque](f03-steering.md) distinguishes weak tracking from tire resistance at similar yaw. Signed speed and torque remain unmeasured.
+- [Reset pulse duration](restart-audit.md) narrows the possible incident timeline. [Timed activation](receiver-staging.md) tests a shared activation time and echoes of the active command.
+
+## December 28 · Archived V126 and follow-up measurements
 
 - [Leg coupling](assembly-coupling.md) confirms the revised wheel parent and compares CAD rotation with an open-belt hypothesis. [Standing and contact](assembly-trials.md) show how the hip mass allowance changes the loaded height.
 - [Rolling trials](assembly-steering.md) separate the rim speed difference from the resulting yaw. [Instrument error](steering-uncertainty.md) tests how much uncertainty the earlier V4 comparison tolerates.
