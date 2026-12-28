@@ -6831,3 +6831,49 @@ Keep unknown support inhibited and verify the installed sensors and motor-off sc
 Use the second P0 replay to repeat the integrated runs and compare the timing screens.
 Review wheel geometry, feedback fields and loss behaviour with the hardware team.
 Preserve the original steering law and support veto until validated measurements justify a change.
+
+
+## Entry: 2026-12-27 — Yulai Duan — HORIZON standing control and assembly tests
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** HORIZON base operation in Yulai's experimental workspace
+- **Associated Issue/Task:** Compare bounded leveling controllers, measure ride-height response and sensor scheduling offline, and plan verification before assemblies become inaccessible.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Local experiments, tests, build sequence and evidence records.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/compare_controls.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/bring-up.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/control-comparison.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/corner-fit.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/hardware-inputs.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/imu-timing.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/release-control.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/ride-height.md`
+- `users/yulai-duan/experimental-apps/horizon-base/corner_fit.py`
+- `users/yulai-duan/experimental-apps/horizon-base/release_control.py`
+- `users/yulai-duan/experimental-apps/horizon-base/ride_height.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_compare_controls.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_corner_fit.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_release_control.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_ride_height.py`
+- **API/Interface Changes:** No shared or embedded interface change. New offline scripts accept synthetic cases, optional decoded IMU data or paired corner measurements. No hardware output.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** 145 public tests and 9 simulator checks passed. One optional fixture test skipped in public mode. Verified the generated gain, 19 integrated traces, six paired LQR and MPC cases, eight height profiles, a synthetic signed corner fit and 192 local documentation paths. Replayed 120,800 local IMU records with mock drives. The triggered variant exposed temporary timer withdrawals and both schedules blocked every request with support unknown. The first height run rejected a NumPy boolean at the C bridge. Explicit boolean conversion fixed the issue. No actuator, timing on target, contact detection or hardware protection has been verified. Canonical physics is inapplicable to the isolated workspace.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Retain bounded C LQR as the reference while collecting actual timing and spring data.
+Test one corner before duplicating it and preserve access to the shaft marks and independent load reference.
+Check publication against actual bus sends and require reviewed physical stop and support behavior before powered integration.

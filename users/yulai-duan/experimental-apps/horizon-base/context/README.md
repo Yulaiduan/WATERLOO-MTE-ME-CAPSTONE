@@ -1,8 +1,12 @@
 # HORIZON base experiment context
 
-Yulai Duan · 2026-12-27 · Experimental workspace based on main at `f1760fb`
+Yulai Duan · 2026-12-27 · Experimental workspace based on main at `7f2a00e`
 
 The goal is to test the base software while the drivetrain, sensing and CAD are being finalized. See [setup and results](../README.md), [parallel work](../tasks.md), the [IMU implementation](../../../../../docs/design/hardware/imu-implementation.md) and [shared contract conventions](../../../../../shared/README.md).
+
+## Standing control and assembly
+
+Run the [matched LQR and MPC comparison](control-comparison.md), [ride-height profiles](ride-height.md) and [sensor release tests](release-control.md) before matching the plant to hardware. The [assembly plan](bring-up.md) lists fixtures, independent references and evidence at each build stage. Use [one measurement sheet per corner](corner-fit.md) to separate hip and drive coupling. Contact detection and physical stop behavior remain open. The firmware, gain table, simulator assumptions and shared interfaces have not changed.
 
 ## Model and boundary
 

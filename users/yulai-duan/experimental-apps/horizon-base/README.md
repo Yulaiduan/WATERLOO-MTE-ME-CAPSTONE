@@ -2,13 +2,15 @@
 
 Yulai Duan · 2026-12-27 · Experimental · Simulation and offline replay only
 
-**Start with the [parallel task list](tasks.md).** A scripted operator sends speed, yaw rate and height at 25 Hz. The same C function runs every 5 ms in host tests and the MuJoCo exercise. It checks sensor freshness and command validity, applies bounded LQR hip corrections and mixes left and right wheel speeds. MuJoCo is its only actuator consumer.
+**Start with the [assembly test plan](context/bring-up.md) and [controls priorities](tasks.md).** Keep the first corner removable for calibration. The software uses scripted speed, yaw rate and height goals at 25 Hz. The same C function runs every 5 ms in host tests and the MuJoCo exercise. It checks sensor freshness and command validity, applies bounded LQR hip corrections and mixes left and right wheel speeds. MuJoCo is its only actuator consumer.
 
 This folder includes the V4 test model, the C core, Python LQR and MPC experiments, a portable replay viewer and optional CAD checks. Physical device drivers, an approved wire protocol, live GPS and powered operation are pending. The [shared interfaces](../../../../shared/README.md) and [firmware](../../../../firmware/README.md) remain separate.
 
 ## Latest P0 software
 
-[Read the four results](tasks.md) or [review the hardware questions](context/hardware-inputs.md). The [full replay](system_replay.py) connects the offline Jetson messages, IMU selection, two simulated drive buses, guarded C scheduler and MuJoCo. It includes the original wheel law and an experimental speed correction. The original law remains the default. Steering and contact detection still need validation.
+The [matched comparison](context/control-comparison.md) supports keeping bounded C LQR as the standing reference. [Ride-height tests](context/ride-height.md) separate spring sag from tracking. [Release timing](context/release-control.md) identifies gaps to check before implementing a driver. Use the [corner sheet](context/corner-fit.md) for signed travel and coupling. No physical hand controller is needed.
+
+[Review the remaining build inputs](context/hardware-inputs.md). The [full replay](system_replay.py) connects the offline Jetson messages, IMU selection, two simulated drive buses, guarded C scheduler and MuJoCo. It includes the original wheel law and an experimental speed correction. The original law remains the default. Steering and contact detection still need validation.
 
 ## Run locally
 
@@ -25,6 +27,9 @@ python -B sim/verify.py --write
 python -B exercise.py
 python -B p0_replay.py
 python -B system_replay.py
+python -B compare_controls.py
+python -B ride_height.py
+python -B release_control.py
 python -B sim/run.py --case pulse --controller all
 ```
 
@@ -40,7 +45,7 @@ python -B sim/run.py --case pulse --controller all
 
 | Test | Observed in this experiment |
 | --- | --- |
-| Public checks | 115 offline tests and 9 simulator checks passed. One optional recording test skips without private data. |
+| Public checks | 145 offline tests and 9 simulator checks passed. One optional recording test skips without private data. |
 | Logged IMU replay | 30,800 local samples. All four lift directions gave opposing corrections. IMU alone yielded zero valid full requests. |
 | Leveling | Peak tilt of 3.23° during the pulse with the bounded C LQR. A +4 mm height command raised the simulated chassis by 3.90 mm. |
 | Straight drive | 1.302 m forward and 0.519 m backward on separate command profiles. |

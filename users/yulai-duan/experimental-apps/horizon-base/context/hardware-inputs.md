@@ -1,21 +1,21 @@
-# HORIZON · Questions for Andy
+# HORIZON · Build inputs for the first control tests
 
-Yulai Duan · 2026-12-27 · P0 design review
+Yulai Duan · 2026-12-27 · [Assembly sequence and test records](bring-up.md)
 
-**Most useful input now** — the current drive configuration export, bus map and CAD revision. A marked-up drawing or table is enough for anything still provisional. The figures below are design candidates. The software does not treat them as installed values.
+**First handoff for Andy and the build team** — reserve one removable hip and wheel pair, one representative corner and the actual controller harness. Retain access until the measurements below are repeatable. Where a design already exists, share the current drawing or configuration export. Mark any unbuilt item as proposed.
 
-| Decision | Please confirm or correct | Why it matters |
+| When needed | What to obtain | How it will be used |
 | --- | --- | --- |
-| Wheel and transmission | Which wheels go on the first prototype, approximately 400 mm or 600 mm outside diameter, or another size? Confirm wheel and hip reductions, belt routing, steering arrangement and current track and wheelbase. | The test model uses 300 mm diameter, a 638 mm track and a 698.5 mm wheelbase. Tire scrub dominates its [turns](wheel-control.md). |
-| Drive setup | Are there still four hip and four wheel drives using moteus X1? Share the configuration export or intended control mode, units, reduction applied in the drive, limits and encoder map by corner. | The mock must distinguish shaft and joint measurements, command signs, sensor zeros and whether the wheel speed loop runs inside the drive. |
-| Timing and communications | Confirm the two CAN-FD buses, device IDs, nominal/data rates, poll rate, requested fields, timestamps, timeout and retry settings. Is the final Jetson link SPI? Which controller receives radio commands? | [Two-bus headroom](bus-timing.md) depends on the actual traffic. The earlier USB bench and the [offline byte exchange](mock-link.md) use separate formats. |
-| Fault response | On loss of Jetson, radio, encoder or IMU, which functions should stop? Should valid local suspension control continue after a lost host goal? Who owns the watchdog, physical stop and restart authorization? | A simulated veto only makes an output invalid. Actual torque, brake, coast and local hold behaviours need explicit decisions. |
-| Sensors and support | Confirm IMU board orientation and report type, spring and preload data, and whether the drives report current or torque with timestamps. Is there a wheel-load reference or contact sensor available? | Relative axle position and [static load estimation](load-probe.md) both missed unloading. The [timing comparison](imu-timing.md) also needs a definition of when freshness is checked. |
+| Before closing the first corner | Revision of the corner and its mounting pattern, clearances, belt path, encoder indexing, preload adjustment, structural load cases, fixture limits and visible datums | Design the mount and restraint. Verify access and gather [signed coupling and travel](corner-fit.md) before making mirrored copies. |
+| Before the electronics test | Drive configuration and harness map for the first hip and wheel, including bus, IDs, encoder location, units, gearing applied inside each drive, firmware and available timestamped feedback | Replace synthetic fields in the [two-bus test](bus-timing.md). Repeat with four suspension and four wheel devices. Verify the installed host link separately from the bench transport. |
+| Before powered work | Approved travel, speed, current, thermal and energy limits, braking and independent shutdown provisions, and the expected physical response and restart rule per fault | Test host loss, controller stall, missing CAN replies, stale IMU, encoder failure, drive trip and emergency stop separately. Distinguish loss of travel demand from loss of safe load support. |
+| Before the load test | Calibrated force, angle and height references, rated load path, independent restraint and instrumentation range | Compare [estimated load](load-probe.md) against a known reference and measure spring response. Unknown support continues to inhibit base operation. |
 
-## Measurements for later
+## Bring forward existing work
 
-1. **Electronics bench** — record acquisition, processing and publication times with concurrent bus traffic. Verify reboot, timeout, late reply and independent watchdog behaviour with motor output disconnected.
-2. **Instrumented leg** — identify installed encoder signs, zero, ratio, current-to-output-torque scale, friction and spring torque throughout compression and rebound. Record a separate wheel load while measuring joint state.
-3. **Drivetrain** — compare commanded and measured wheel speeds, current, yaw rate and lateral slip under known loads and surfaces. Measure loaded rolling radius and identify which tire was installed.
+- The recorded 200 Hz orientation and gyro path and 25 Hz host exchange already support [offline timing tests](release-control.md). Check the installed axes, timing under bus load and physical fault response. The earlier [orientation-only bench](../../../../../docs/design/hardware/imu-implementation.md) is a separate configuration.
+- Two four-drive CAN-FD networks are the design baseline for the mock. An actual bus capture should establish frame lengths, cadence, age, missing replies and timeouts. Do not infer installation from the software.
+- Measure wheel radius under load, effective track, wheelbase and slip on the installed machine. The test model assumes 300 mm diameter, 638 mm track and 698.5 mm wheelbase. Its [turning result](wheel-control.md) does not establish real steering performance.
+- Keep interaction hardware, navigation and learning experiments outside the first standing and leveling tests. Scripted goals cover the present software cases.
 
-These are inputs to future validation. No physical testing or drive configuration is part of this software release.
+This is an experimental request for evidence. Actual hardware limits and permission to run remain with the hardware and lab leads.

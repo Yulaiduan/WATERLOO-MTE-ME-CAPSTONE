@@ -1,10 +1,23 @@
 # HORIZON base operation · parallel tasks
 
-**First milestone** — replay an operator driving straight, turning both ways and stopping in MuJoCo. Compare requested and measured speeds, yaw and tilt on one timeline. Interrupt each input separately and verify that no valid request survives the veto. Keep physical output disconnected.
+**Current milestone** — demonstrate supported standing, reversible height changes, leveling and loss of feedback with scripted requests. Keep physical outputs disconnected. Use the [assembly plan](context/bring-up.md) to preserve access before covers, preload and final installation.
+
+## Core controls and assembly · 2026-12-27
+
+Yulai Duan · Based on `7f2a00e` · [Build inputs](context/hardware-inputs.md)
+
+| Track | Evidence now | Next test |
+| --- | --- | --- |
+| C1 · [Standing control](context/control-comparison.md) | LQR and MPC recovered on the same tick in all six cases. Keep bounded C LQR as the reference. | Identify actuator delay under load and repeat both laws on the calibrated model. |
+| C2 · [Ride height](context/ride-height.md) | Eight profiles separate absolute sag from incremental height. At 90% support the neutral pose shifted by about −9 mm. | Measure preload, wheel load and chassis height independently before tuning. |
+| F3 · [Sensor timing](context/release-control.md) | The read-triggered replay maintained fresh data but exposed output gaps under the current timer. | Observe publication validity and bus send times with outputs inhibited. Verify timeout even when reports stop. |
+| D3 · [First corner](context/corner-fit.md) | Paired measurements distinguish wheel rotation caused by hip motion from drive rotation. Synthetic fit checks passed. | Keep datum marks visible. Test the first corner before duplicating it and verify each mirrored assembly. |
+
+**Order of work** — run the open electronics bench and first-corner fixture in parallel. Combine them only after reviewing calibration, physical stops and load support. Verify installed channels and standing before rolling tests. Steering and transient support remain unresolved.
 
 ## Second P0 results · 2026-12-27
 
-Yulai Duan · Based on `f1760fb` · [Questions for Andy](context/hardware-inputs.md)
+Yulai Duan · Based on `f1760fb` · [Build inputs](context/hardware-inputs.md)
 
 | Track | What the software now does | Open decision |
 | --- | --- | --- |
@@ -28,23 +41,13 @@ Yulai Duan · Offline experiments based on `494d812`. All four workstreams have 
 
 **Combined replay** — Run `python -B p0_replay.py` from the [app folder](README.md) for 15 traces. Run `python -B test_p0.py` to compare the integrated path with direct control and inject 11 faults. Steering and transient support remain unresolved.
 
-## Other parallel work
+## Deferred work
 
-| ID | Task | First change | Evidence to bring back |
-| --- | --- | --- | --- |
-| O1 | **Hand controller to Jetson** | Feed recorded axes and button events to [Stick](operator_input.py). Add a device adapter separately. Map physical neutral and dead zones before generating fresh sample IDs. | Replay neutral start, held enable, release, frozen samples, unplug and reconnect. No motion request on reconnect until a fresh neutral session and new hold. |
-| C1 | **LQR and MPC** | Replay the same sensor frames through both [controllers](sim/controllers.py). Match hip limits, reference, delays, sample rates and disturbance first. Test closed loop from identical initial states. | Compare peak tilt, recovery time, saturation, computation time and solver failures. Keep bounded C LQR as the reference. Report missed deadlines independently of the recovery result. |
-| G1 | **GPS and odometry** | Build an offline reader with fix time, coordinate frame, quality, uncertainty and validity. Replay a known route with simulated wheel and gyro data. | Plot position error and drift with delayed, missing and bad fixes. Mark location unavailable when stale. Manual control and leveling must work with GPS absent. |
-
-## How the work comes together
-
-1. **O1 + F1 + B1** — replay one trace from joystick events to controller decisions through mock transport. Check session, ordering, units and timeout behaviour. Keep the [shared contract](../../../../shared/README.md) unchanged until reviewed.
-2. **D1 + E1** — add measured wheel response and support status to the same trace. Separate a shutdown caused by the contact check from an active controller that cannot achieve the requested turn. Include forward, reverse, left, right, release and all six fault cases.
-3. **C1** — use identical scenarios to decide whether MPC improves on LQR enough to justify its execution cost. **G1** can use the resulting odometry logs independently.
-4. **Hardware review** — confirm drive mode, bus and IDs, gearing, encoder direction and zero, wheel radius, IMU mounting, limits, watchdog and physical stop behaviour. Review the response to invalid commands with the drive owner before any powered test. A simulator fallback is insufficient evidence.
+- O1 · Physical hand controller. Revisit after supervised base operation, fault response and restart behavior have been verified. Existing input tests use synthetic requests.
+- G1 · GPS and odometry. Add route and fix-quality tests after wheel calibration. Leveling must remain independent of GPS.
+- Learning policies remain separate from base operation.
 
 ## Waiting on mechanical input
 
 - [ ] Re-export the leg once the lower link follows the hip. Verify the coupling, wheel axis and axle travel against CAD using [cad/check_cad.py](cad/check_cad.py). Record the revision and coordinate frames.
 - [ ] Check assembly mass, inertia and mount positions before replacing the fixture. Characterize friction, lag and motor response individually, then rerun the same tests.
-- [ ] Keep RL outside the base-operation milestone.

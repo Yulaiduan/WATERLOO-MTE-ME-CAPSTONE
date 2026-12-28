@@ -31,7 +31,7 @@ The shortest pair of consecutive read intervals totalled 9.757 ms. When a select
 
 For the same window, [report-triggered replay](../report_clock.py) sent 120,800 actual Q14/Q10 readings through the selector and direct C input checks at the recorded read times. The 120,799 intervals ranged from 4.817 to 5.173 ms. The first reading waited for a pair, then every reading reached the missing-encoder veto. No request was valid. The exercise omits execution delay, bus contention, drive feedback, and support. A separate 800 µs workload in the timing screen is illustrative.
 
-The next comparison should run the report-triggered controller in logging mode alongside an independent deadline timer. Test stale sensor, missed reports and late drive feedback before considering a scheduling change. The current fixed-rate supervisor stays unchanged. A stopped sensor cannot be responsible for triggering its own timeout.
+The [report-triggered comparison](release-control.md) now exercises an independent timer offline. Repeat it on the bench in logging mode. Test stale sensor, missed reports and late drive feedback before considering a scheduling change. The current fixed-rate supervisor stays unchanged. A stopped sensor cannot be responsible for triggering its own timeout.
 
 ## Repeat without hardware
 
