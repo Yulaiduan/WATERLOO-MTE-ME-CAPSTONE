@@ -7242,3 +7242,45 @@ Capture supply and reset alongside IMU transfers and measure active command numb
 Use V127 Dynamic for motion and Static for the mass comparison.
 Keep the earlier working range because the A06 interval crosses full extension and height alone cannot select the correct knee direction.
 Check the installed assembly for clearance and measure neutral height and wheel reactions before changing preload or controller settings.
+
+## Entry: 2026-12-28 — Yulai Duan — Chassis suspension, steering balance and command delay
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** HORIZON base offline experiments in Yulai's member workspace
+- **Associated Issue/Task:** Map the front-right cable to V127 and test the ride target, separate steering losses and localize the delayed goal during the IMU incident.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Offline geometry, replay, signed torque and timing studies, tests, results notes, member status and log.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/f03_balance.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/suspension.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/suspension_trials.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/f03-balance.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/f03-trials.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/goal-timing.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/suspension.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/v127.md`
+- `users/yulai-duan/experimental-apps/horizon-base/goal_timing.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_f03_balance.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_goal_timing.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_suspension.py`
+- **API/Interface Changes:** New offline commands cad.suspension and cad.suspension_trials read inspected chassis and leg archives. cad.f03_balance accepts a leg archive and goal_timing.py accepts capture folders with an optional minimum tick duration. No controller, production API, canonical assets, firmware, shared CAD or hardware settings changed.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** Verified the chassis and V127 registration, 241 spatial tendon samples, potential-energy derivative and 36 repeated load trials at two steps. Twelve cases reached the folded limit and eight received a support veto. No configuration held the absolute target. Corrected a first diagnostic that continued past the test interval and reran with explicit range exits. Verified 36 steering trials including 21 held out, plus 112,072 accepted goals from eight motor-off recordings. Ran 441 tests with 440 passes and one optional replay skipped, then passed that check separately with 30,800 private samples. Nine simulator checks, design.py --check and 540 local links passed. Git fetch could not resolve the host. The GitHub connector verified origin/main at 3366ee9. The older master export did not download, so its top view only informed orientation. No powered, canonical physics or GPU validation applies here.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Verify the installed bellcrank and cable path because the modeled front-right spring loses leverage at the current ride angle.
+Compare signed shaft torque, speed and measured heading on matched turns before changing gains.
+Record UART reception, foreground acceptance, sensor supply, reset and headers together to localize the IMU incident.

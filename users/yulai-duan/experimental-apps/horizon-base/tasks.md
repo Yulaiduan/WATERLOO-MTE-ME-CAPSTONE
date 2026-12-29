@@ -4,13 +4,13 @@
 
 ## Current P0 work · December 28, 2026
 
-Yulai Duan with Codex · Based on `2c2e2ec` · Offline V127 experiments and recorded command clocks.
+Yulai Duan with Codex · Based on `4d4f454` · Offline chassis, steering and recorded timing checks.
 
 | Priority | Evidence | Next action |
 |---|---|---|
-| [Simulation](context/v127.md) | V127 adds the A06 mate limit. All 114 paired checks agreed. The tibia carries the wheel. The 3:1 drive and 2:1 knee model gives 45.86 mm lift. The [loaded neutral](context/f03-trials.md) is 5.21 mm low. | Check both dowel pairs and non-bearing subtotal. Check installed clearances and the intended working range before the straight-leg position. Verify actual installed mass, travel and neutral. Record transient wheel reactions faster than the control loop. |
-| [Steering](context/f03-steering.md) | Simulated yaw reached 2.00% of the turn request. Higher scrub and reduced gain gave similar yaw with a 1.07 N·m difference at the input. | Confirm signed shafts and straight-line conversion. Measure torque, rim speed, slip and lateral load on one clock, then test a mirrored turn. |
-| [Firmware](context/receiver-staging.md) | Timed activation reduced modeled skew to 100 µs. One stall still split the batch. The [incident timeline](context/restart-audit.md) disfavors the previous long commanded pulse. | Capture IMU supply, reset, data-ready and transfer headers together. Test active sequence echoes and actual activation and expiry on isolated receivers. |
+| [Suspension](context/suspension.md) | The V127 front-right cable loses leverage at 30°. None of 36 sensitivity runs held the height target. | Check assembled pin angle, spring part, seat length, slack, carriage clearance and loaded torque. Confirm rear knee orientation. Keep both dowel pairs and the mass subtotal open. |
+| [Steering](context/f03-balance.md) | Different drive and tire changes produced nearly identical yaw but a 1.07 N·m difference at the input. | Compare signed shaft speed and torque with independent heading, radius and tire slip on the same clock under a mirrored turn. |
+| [Firmware](context/goal-timing.md) | One of 112,072 accepted goals took more than 10 ms during the recorded IMU outage. | Timestamp UART reception and parsing alongside IMU transfer boundaries, supply and reset. Verify active sequence and expiry on isolated receivers. |
 
 ## Archived V126 work · December 28, 2026
 

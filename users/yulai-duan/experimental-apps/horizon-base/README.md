@@ -8,9 +8,9 @@ This folder includes the V4 test model, the C core, Python LQR and MPC experimen
 
 ## Latest P0 software
 
-Use the first two [V127 leg tabs](context/v127.md) for new work. The A06 mate spans −180° to 0°. At −90° the leg straightens and the direction of height change reverses. Keep the existing command range. See the [F03 mass and belt model](context/f03.md). The dynamic tibia and axle move together. A 120° drive sweep produced 40° of wheel rotation. The [loaded model](context/f03-trials.md) held four-wheel support under 150 N pulses and missed brief unloading at 400 N between controller reads. The [steering comparison](context/f03-steering.md) uses a 3:1 reduction. Physical stops and installed masses remain open. V126 is archived.
+The [chassis and V127 cable](context/suspension.md) loses leverage at the 30° ride target. The earlier [cosine-assisted standing result](context/f03-trials.md) is a comparison case. Verify installed routing and loads before selecting any hardware range. See the [leg coupling](context/f03.md) and [A06 travel](context/v127.md) for the versioned motion checks.
 
-The [reset timing](context/restart-audit.md) disfavors a repeat of the long commanded reset. [Timed receiver activation](context/receiver-staging.md) reduces modeled skew but still permits partial application. These checks leave the V4 controller and hardware unchanged.
+The [steering balance](context/f03-balance.md) uses shaft torque to separate similar yaw responses. The [recorded goal timing](context/goal-timing.md) narrows the delay during the IMU incident. The [receiver study](context/receiver-staging.md) covers downstream activation separately. None of these experiments changes the controller or deployed firmware.
 
 Use the [steering error analysis](context/steering-uncertainty.md) with the [measurement sheet](context/steering-bench.md). The [IMU timing comparison](context/imu-signature.md) helps inspect past events. Keep the [capture trigger](context/capture-trigger.md) independent. The [command delay study](context/receiver-budget.md) uses the [receiver emulator](context/receiver-emulator.md) assumptions. Collect independent masses and poses with the [moving corner worksheet](context/assembly-sheet.md).
 
