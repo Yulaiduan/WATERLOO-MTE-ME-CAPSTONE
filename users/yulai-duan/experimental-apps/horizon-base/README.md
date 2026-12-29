@@ -8,7 +8,7 @@ This folder includes the V4 test model, the C core, Python LQR and MPC experimen
 
 ## Latest P0 software
 
-Use the first two [F03 tabs](context/f03.md) for new work. The dynamic tibia and axle move together. A 120° drive sweep produced 40° of wheel rotation. The [loaded model](context/f03-trials.md) held four-wheel support under 150 N pulses and missed brief unloading at 400 N between controller reads. The [steering comparison](context/f03-steering.md) uses a 3:1 reduction. Stops and installed masses remain open. V126 is archived.
+Use the first two [V127 leg tabs](context/v127.md) for new work. The A06 mate spans −180° to 0°. At −90° the leg straightens and the direction of height change reverses. Keep the existing command range. See the [F03 mass and belt model](context/f03.md). The dynamic tibia and axle move together. A 120° drive sweep produced 40° of wheel rotation. The [loaded model](context/f03-trials.md) held four-wheel support under 150 N pulses and missed brief unloading at 400 N between controller reads. The [steering comparison](context/f03-steering.md) uses a 3:1 reduction. Physical stops and installed masses remain open. V126 is archived.
 
 The [reset timing](context/restart-audit.md) disfavors a repeat of the long commanded reset. [Timed receiver activation](context/receiver-staging.md) reduces modeled skew but still permits partial application. These checks leave the V4 controller and hardware unchanged.
 

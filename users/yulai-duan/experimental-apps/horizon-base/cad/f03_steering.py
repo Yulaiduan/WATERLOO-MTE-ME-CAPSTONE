@@ -15,7 +15,7 @@ import numpy as np
 
 from cad.assembly_import import require
 from cad.assembly_steering import Rolling
-from cad.f03_trials import FourCorner, corner_data
+from cad.f03_trials import FourCorner, corner_data, fixture_range
 from combined_control import Trial
 from drive_probe import DT, NAMES, compile_host, summary, trace
 from sim.plant import RADIUS
@@ -164,8 +164,8 @@ def evaluate(sim, rows, direction):
     return result
 
 
-def report(path, mode):
-    data = corner_data(path, mode)
+def report(path, mode, *, mate_range=False):
+    data = corner_data(path, mode, mate_range=mate_range)
     lib, runs = compile_host(), []
     for step in (.0005, .001):
         for case in CASES:
@@ -173,7 +173,8 @@ def report(path, mode):
                 sim = InputDrive(data, step, case)
                 rows = trace(lib, step, direction, 'elliptic', probe=lambda *_: sim)
                 runs.append(evaluate(sim, rows, direction))
-    return dict(sha256=data[2], mode=mode, window_s=[1, 2], mass_kg=float(sim.m.body_mass.sum()),
+    return dict(sha256=data[2], mode=mode, fixture_hip_deg=fixture_range(data),
+                window_s=[1, 2], mass_kg=float(sim.m.body_mass.sum()),
                 input_per_wheel=sim.ratio, input_per_hip=sim.carrier,
                 nominal_input_gain_Nm_s_rad=sim.p['drive_kv_Nm_s_rad']/sim.ratio**2,
                 vetoes=sum(r['window'] is None for r in runs), runs=runs)
@@ -184,9 +185,11 @@ def main():
     parser.add_argument('archive', type=Path)
     parser.add_argument('--mode', choices=('belt', 'cad'), required=True,
                         help='belt uses moving carriers, cad is a shaft-only counterfactual')
+    parser.add_argument('--mate-range', action='store_true',
+                        help='simulate the V127 A06 range, leaving controller limits unchanged')
     args = parser.parse_args()
     try:
-        result = report(args.archive, args.mode)
+        result = report(args.archive, args.mode, mate_range=args.mate_range)
         print(json.dumps(result, indent=2, allow_nan=False))
         return int(result['vetoes'] > 0)
     except (ValueError, KeyError, OSError, BadZipFile, ParseError, RuntimeError, np.linalg.LinAlgError) as exc:

@@ -3,7 +3,8 @@
 Run python -B -m cad.f03_trials LEG.zip --mode belt for moving belts. The
 legacy mode name "cad" selects a shaft-only counterfactual. JSON uses SI
 units with explicit ms, mm and degree exceptions. Contact shapes, hip spacing,
-spring law and travel envelope are V4 assumptions pending installation.
+spring law and default travel envelope are V4 assumptions. --mate-range
+selects the V127 model range without changing the control law.
 No hardware inputs, actuation or changes to the canonical model.
 """
 import argparse
@@ -18,9 +19,9 @@ import numpy as np
 
 from bridge import compile_host
 from cad.assembly_import import require
-from cad.assembly_trials import (D, H, E, K, W, FourCorner as BaseCorner,
+from cad.assembly_trials import (D, H, E, K, W, BoundedCorner, FourCorner as BaseCorner,
                                  fit_assist, unloading)
-from cad.f03 import folded
+from cad.f03 import folded, reduction
 from combined_control import BEGIN, DT, NAMES, RENEW, Trial, run
 from standing_trials import Profile
 
@@ -35,11 +36,19 @@ COEFFICIENTS = {
 }
 
 
-def corner_data(path, mode):
+def corner_data(path, mode, *, mate_range=False):
     require(mode in COEFFICIENTS, 'unknown coupling')
+    if mate_range:
+        parts, digest, _, _, mate = reduction(path)
+        require(mate is not None, 'the V127 Dynamic export is required for --mate-range')
+        return BoundedCorner(parts, np.array(COEFFICIENTS[mode]), digest, tuple(mate['fixture_deg']))
     parts, digest = folded(path)
     require(set(parts) == {'fixed', D, H, E, K, W}, 'wrong F03 transfer groups')
     return parts, np.array(COEFFICIENTS[mode]), digest
+
+
+def fixture_range(data):
+    return data.hip_range_deg if isinstance(data, BoundedCorner) else (120., 180.)
 
 
 class FourCorner(BaseCorner):
@@ -48,8 +57,8 @@ class FourCorner(BaseCorner):
     def reset(self, seed=None):
         ids = self.m.dof_jntid[self.h]
         require(self.m.jnt_limited[ids].all() and
-                np.allclose(np.rad2deg(self.m.jnt_range[ids]), [120., 180.]),
-                'unexpected provisional hip range')
+                np.allclose(np.rad2deg(self.m.jnt_range[ids]), fixture_range(self.data)),
+                'unexpected simulation hip range')
         self.kq = self.m.jnt_qposadr[self.m.dof_jntid[self.k]]
         self.low = np.array([np.inf, np.inf])
         self.high = -self.low
@@ -118,8 +127,8 @@ def contact_plant(data, force, step):
     return sim
 
 
-def probe(path, mode, refine=False):
-    data, lib = corner_data(path, mode), compile_host()
+def probe(path, mode, refine=False, *, mate_range=False):
+    data, lib = corner_data(path, mode, mate_range=mate_range), compile_host()
     runs = []
     steps = (.001, .0005, .00025, .000125) if refine else (.001, .0005)
     for force in (150., 400.):
@@ -137,7 +146,7 @@ def probe(path, mode, refine=False):
             runs.append(dict(force_N=force, step_ms=step*1000, controller=stats['veto'],
                              min_N=float(loads.min()), min_tick_N=min(ref),
                              events=events(loads, sim.substeps)))
-    return dict(mode=mode, sha256=data[2], runs=runs)
+    return dict(mode=mode, sha256=data[2], fixture_hip_deg=fixture_range(data), runs=runs)
 
 
 def standing(lib, data, step, force, *, keep_hip=True, assist=0.):
@@ -152,8 +161,8 @@ def standing(lib, data, step, force, *, keep_hip=True, assist=0.):
     return stats, rows
 
 
-def report(path, mode):
-    data = corner_data(path, mode)
+def report(path, mode, *, mate_range=False):
+    data = corner_data(path, mode, mate_range=mate_range)
     lib = compile_host()
     heights, contacts = [], []
     for step in (.001, .0005):
@@ -177,7 +186,8 @@ def report(path, mode):
                                  for s in (.001, .0005)]
     keys = dict(fixed='fixed', input=D, upper=H, shaft=E, lower=K, output=W)
     groups = {name: data[0][k][0] for name, k in keys.items()}
-    return dict(mode=mode, sha256=data[2], provisional_folded_hip_deg=[0., 60.],
+    return dict(mode=mode, sha256=data[2], fixture_hip_deg=fixture_range(data),
+                provisional_folded_hip_deg=[180.-v for v in reversed(fixture_range(data))],
                 status='offline sensitivity only, physical limits pending',
                 groups_kg=groups, shaft_coefficients=data[1].tolist(),
                 height=heights, unloading=contacts, sensitivity=sensitivity)
@@ -191,12 +201,14 @@ def main():
                         help='inspect wheel loads between controller reads in the two pulse trials')
     parser.add_argument('--refine', action='store_true',
                         help='run contact probe with 0.25 and 0.125 ms steps as well')
+    parser.add_argument('--mate-range', action='store_true',
+                        help='simulate the V127 A06 range, leaving controller limits unchanged')
     args = parser.parse_args()
     try:
         if args.substeps or args.refine:
-            result = probe(args.archive, args.mode, args.refine)
+            result = probe(args.archive, args.mode, args.refine, mate_range=args.mate_range)
         else:
-            result = report(args.archive, args.mode)
+            result = report(args.archive, args.mode, mate_range=args.mate_range)
         print(json.dumps(result, indent=2, allow_nan=False))
     except (ValueError, KeyError, OSError, BadZipFile, ParseError, RuntimeError,
             np.linalg.LinAlgError) as exc:

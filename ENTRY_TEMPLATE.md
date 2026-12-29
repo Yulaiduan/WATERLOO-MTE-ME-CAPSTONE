@@ -7205,3 +7205,40 @@ Capture reset and supply signals on one clock and measure acceptance, activation
 Use F03 Dynamic and Static, check the coincident dowels and bearing subtotal, then repeat with released stops and measured installed mass.
 Compare signed shaft motion, input torque, tire slip and lateral force on matched turns while recording wheel reactions between controller reads.
 Capture supply and reset alongside IMU transfers and measure active command numbers, timing and watchdog expiry on isolated receivers.
+
+## Entry: 2026-12-28 — Yulai Duan — V127 hip mate and range comparison
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** HORIZON base offline leg and four-corner simulation in Yulai's member workspace
+- **Associated Issue/Task:** Recheck the first two leg assembly tabs, inspect the new A06 rotation limit, compare the version with Main and retest the leg, supported stance, wheel unloading and turning.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Versioned importer, optional simulation bounds, tests, experiment notes, task status and contribution log.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/assembly_trials.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/f03.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/f03_steering.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/f03_trials.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/f03.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/v127.md`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_f03.py`
+- **API/Interface Changes:** The F03 single-leg diagnostic now identifies both inspected Dynamic revisions and applies the A06 limit to V127. The new --mate-range flag selects an alternate offline plant interval for V127 stance, contact and steering. The controller, its existing range, shared assets, firmware and physical settings are unchanged.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** Matched both V127 exports to the current Main payloads and compared all 468 visual instances with the earlier snapshot. Confirmed −25°, −30°, −90° and −120° in a read-only A06 preview. Compared 114 paired trials, 16 endpoint checks and four moving-belt integration steps. The 62 mg Dynamic residual and coincident dowels remain. All 522 local links and design.py --check passed. Discovery ran 412 tests with 411 passes and one skipped private replay that passed separately on 30,800 samples. Nine simulator checks passed. Git fetch could not resolve the host. GitHub verified origin/main at the current public tip. Physical stops, installed loads and clearance remain unverified. No canonical physics, hardware or GPU tests apply to this workspace.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Use V127 Dynamic for motion and Static for the mass comparison.
+Keep the earlier working range because the A06 interval crosses full extension and height alone cannot select the correct knee direction.
+Check the installed assembly for clearance and measure neutral height and wheel reactions before changing preload or controller settings.

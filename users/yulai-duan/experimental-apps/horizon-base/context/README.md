@@ -1,8 +1,12 @@
 # HORIZON base experiment context
 
-Yulai Duan · 2026-12-28 · Experimental workspace based on local commit `3088dda`
+Yulai Duan · 2026-12-28 · Experimental workspace based on local commit `2c2e2ec`
 
 The goal is to test the base software while the drivetrain, sensing and CAD are being finalized. See [setup and results](../README.md), [parallel work](../tasks.md), the [IMU implementation](../../../../../docs/design/hardware/imu-implementation.md) and [shared contract conventions](../../../../../shared/README.md).
+
+## December 28 · V127 hip mate
+
+[The V127 comparison](v127.md) confirms the first two tabs and maps the limited A06 bearing carrier to the folded hip. The wider simulated interval left 114 matched trials unchanged. The existing operational bounds remain in place.
 
 ## December 28 · F03 and command activation
 

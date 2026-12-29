@@ -8,6 +8,7 @@ access, loaded calibration or replacement of the reference fixture.
 import argparse
 import json
 from pathlib import Path
+from typing import NamedTuple
 from xml.etree import ElementTree as ET
 
 import mujoco as mj
@@ -28,6 +29,14 @@ RATIOS = {
     'belt': [{E: 1., D: -.5, H: .5}, (K, H, 2.), {W: 1., E: -2/3, K: -2/3}],
 }
 HIP_GROUP = 3.56  # kg per V4 joint, already present in its chassis inertia
+
+
+class BoundedCorner(NamedTuple):
+    """Opt-in CAD range for the simulation plant only, in fixture coordinates."""
+    parts: dict
+    coefficients: np.ndarray
+    sha256: str
+    hip_range_deg: tuple
 
 
 def vector(x):
@@ -80,7 +89,18 @@ def corner_data(path, mode):
 
 def mount(tree, data, keep_hip):
     """Place folded link inertials at the V4 hip datum, mirroring X on the left."""
-    parts, coeff, _ = data
+    if isinstance(data, BoundedCorner):
+        require(tree.find('compiler').get('angle') == 'radian', 'expected radians')
+        bounds = np.deg2rad(data.hip_range_deg)
+        require(bounds.shape == (2,) and 0 <= bounds[0] < bounds[1] <= np.pi,
+                'invalid fixture range')
+        for name in NAMES:
+            j = tree.find(f"worldbody//joint[@name='{name}_hip']")
+            require(np.allclose(np.fromstring(j.attrib['range'], sep=' '),
+                                np.deg2rad([120., 180.])), 'unexpected V4 hip range')
+            j.set('range', vector(bounds))
+            j.set('limited', 'true')
+    parts, coeff, _ = data[:3]
     body = tree.find('worldbody/body')
     size = 2*np.fromstring(body.find("geom[@name='frame']").get('size'), sep=' ')
     base = float(body.find('inertial').get('mass')) - 4*HIP_GROUP

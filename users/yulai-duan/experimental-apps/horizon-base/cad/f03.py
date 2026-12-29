@@ -2,7 +2,8 @@
 
 Convert the trusted folded export to six provisional rigid groups. Output
 uses SI unless labeled. Onshape bearing properties replace the export's
-unit-density placeholders. No physical stops, belt compliance or actuation.
+unit-density placeholders. V127 includes the A06 CAD mate interval. No
+physical stops, belt compliance or actuation have been validated.
 """
 import argparse
 import hashlib
@@ -22,6 +23,7 @@ from cad.assembly_coupling import diagnose
 # The correction is specific to this export. Recheck new material assignments,
 # loop cuts and mate limits before applying it to a subsequent revision.
 DYNAMIC_XML = '68e206fd65c246cb7ac75d36344e2f6a6e51d0a1b541bb97959cfbec79d171cf'
+V127_XML = '6379c439ef2226bc2c2d60ff2f4445a546b19e0aa94cd31227cdab8c44ae66ef'
 CAD_KG = 6.990115
 GROUPS = {
     'fixed': ('root', 'chassis_mounting_plate'),
@@ -131,27 +133,65 @@ def groups(tree, correct=True):
     return {key: combine(rows) for key, rows in by_group.items()}
 
 
-def source(path):
+def hip_mate(tree):
+    """Recover the V127 A06 limit from its carrier, not the free upper hinge."""
+    carrier = tree.find("joint[@name='revolute_1_2']")
+    require(carrier is not None and carrier.get('type') == 'revolute'
+            and carrier.find('parent').get('link') == 'root'
+            and carrier.find('child').get('link') == '_6905_2rs__25x42x9mm',
+            'expected the bounded V127 A06 carrier')
+    origin = carrier.find('origin').attrib
+    xyz0 = xyz(origin, 'xyz')
+    rpy = xyz(origin, 'rpy')
+    require(np.linalg.norm(xyz0 - [0., -.06343, 0.]) < 5e-6
+            and np.linalg.norm(rpy - [-np.pi/2, 0., 0.]) < 1e-5
+            and np.linalg.norm(xyz(carrier.find('axis').attrib, 'xyz') - [0., 0., 1.]) < 1e-6,
+            'unexpected A06 pivot or axis')
+    limit = carrier.find('limit')
+    require(limit is not None, 'missing A06 bounds')
+    bounds = [float(limit.attrib[k]) for k in ('lower', 'upper')]
+    # The exporter writes -3.14159. The V127 mate dialog gives exactly -180°.
+    require(np.allclose(bounds, [-np.pi, 0.], rtol=0., atol=3e-6), 'unreviewed A06 limits')
+    return dict(joint=carrier.get('name'), exported_rad=bounds, mate_deg=[-180., 0.],
+                folded_deg=[0., 180.], fixture_deg=[0., 180.])
+
+
+def read_source(path):
     with ZipFile(path) as archive:
         name, = [n for n in archive.namelist() if n.endswith('.urdf')]
         data = archive.read(name)
-    require(hashlib.sha256(data).hexdigest() == DYNAMIC_XML,
+    fingerprint = hashlib.sha256(data).hexdigest()
+    require(fingerprint in (DYNAMIC_XML, V127_XML),
             'requires the inspected F03 Dynamic URDF. Review new exports before correction')
-    return ET.fromstring(data)
+    tree = ET.fromstring(data)
+    mate = hip_mate(tree) if fingerprint == V127_XML else None
+    return tree, fingerprint, mate
 
 
-def folded(path):
-    """Return groups in the right-side simulation frame and input archive digest."""
+def source(path):
+    """Read the URDF tree of either inspected Dynamic archive."""
+    return read_source(path)[0]
+
+
+def reduction(path):
+    """Bind the rigid groups and mate metadata to the same inspected input."""
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    parts = groups(source(path))
+    tree, fingerprint, mate = read_source(path)
+    parts = groups(tree)
     require(hashlib.sha256(path.read_bytes()).hexdigest() == digest, 'archive changed')
     mass, com, inertia = combine(parts.values())
     require(abs(mass-CAD_KG) < .0001, 'unexpected F03 mass residual')
     require(np.linalg.norm(com*1000-[-111.750, -47.257, .331]) < .01, 'unexpected centroid')
-    return {k: (m, R@c + SHIFT, R@I@R.T) for k, (m, c, I) in parts.items()}, digest
+    mapped = {k: (m, R@c + SHIFT, R@I@R.T) for k, (m, c, I) in parts.items()}
+    return mapped, digest, tree, fingerprint, mate
 
 
-def normalized(parts):
+def folded(path):
+    """Return groups in the right-side simulation frame and input archive digest."""
+    return reduction(path)[:2]
+
+
+def normalized(parts, mate=None):
     """A hinge tree in the same folded frame used by the four-corner model."""
     require(set(parts) == set(GROUPS), 'incomplete F03 groups')
     tree = ET.Element('robot', name='F03_reduction')
@@ -172,6 +212,10 @@ def normalized(parts):
         if j == 'fixed':
             continue
         joint = ET.SubElement(tree, 'joint', name=j, type='continuous')
+        if j == H and mate is not None:
+            joint.set('type', 'revolute')
+            low, high = np.deg2rad(mate['folded_deg'])
+            ET.SubElement(joint, 'limit', lower=str(low), upper=str(high))
         ET.SubElement(joint, 'parent', link='body_'+parents[j])
         ET.SubElement(joint, 'child', link='body_'+j)
         ET.SubElement(joint, 'origin', xyz=vector(pivot[j]-pivot[parents[j]]), rpy='0 0 0')
@@ -179,14 +223,14 @@ def normalized(parts):
     return ET.tostring(tree)
 
 
-def sweeps(parts):
+def sweeps(parts, mate=None):
     """Evaluate carrier motion and a shaft-only counterexample on identical bodies."""
     modes = {'belt': RATIOS['belt'], 'cad': [(E, D, -.5), (K, H, 2.), (W, E, -2/3)]}
     tests = {}
     with TemporaryDirectory() as folder:
         path = Path(folder)/'reduction.zip'
         with ZipFile(path, 'w') as archive:
-            archive.writestr('corner.urdf', normalized(parts))
+            archive.writestr('corner.urdf', normalized(parts, mate))
         for name, relations in modes.items():
             result = diagnose(path, hip=H, knee=K, wheel=W, drive=D,
                               expected_axes=AXES, relations=relations)
@@ -201,15 +245,15 @@ def describe(group):
 
 
 def report(path):
-    parts, digest = folded(path)
-    raw = combine(groups(source(path), correct=False).values())
+    parts, digest, tree, fingerprint, mate = reduction(path)
+    raw = combine(groups(tree, correct=False).values())
     corrected = combine([(m, R.T@(c-SHIFT), R.T@I@R) for m, c, I in parts.values()])
     moving = combine([parts[j] for j in (H, E, K, W)])
     cad_com = np.array([-111.750, -47.257, .331])
     cad_I = 1e-9*np.array([[3.241e7, -1.510e7, -354419.147],
                            [-1.510e7, 1.507e8, -468296.472],
                            [-354419.147, -468296.472, 1.604e8]])
-    return dict(sha256=digest, urdf_sha256=DYNAMIC_XML,
+    return dict(sha256=digest, urdf_sha256=fingerprint, hip_mate=mate,
                 scope='F03 folded reduction, fixed mounting, no spring, tire or hard stops',
                 modes={'belt': 'moving carriers', 'cad': 'shaft-only counterexample'},
                 source_raw=describe(raw), source_corrected=describe(corrected),
@@ -217,7 +261,7 @@ def report(path):
                 com_error_mm=float(np.linalg.norm(1000*corrected[1]-cad_com)),
                 max_tensor_error_kg_m2=float(np.max(abs(corrected[2]-cad_I))),
                 folded_groups={k: describe(v) for k, v in parts.items()},
-                hip_carried=describe(moving), **sweeps(parts))
+                hip_carried=describe(moving), **sweeps(parts, mate))
 
 
 def main():

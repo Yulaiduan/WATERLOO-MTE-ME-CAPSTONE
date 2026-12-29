@@ -4,15 +4,18 @@ passing test does not qualify a physical assembly, motor or joint limit.
 """
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
 import unittest
 from zipfile import ZipFile
 
+import mujoco as mj
 import numpy as np
 
 from cad.assembly_trials import D, H, E, K, W
-from cad.f03 import (BEARINGS, LOCATIONS, bearing_delta, combine, normalized,
+from cad.f03 import (BEARINGS, LOCATIONS, bearing_delta, combine, hip_mate, normalized,
                      source, sweeps)
-from cad.f03_trials import COEFFICIENTS
+from cad.f03_trials import COEFFICIENTS, contact_plant, corner_data
 
 
 def fixture():
@@ -58,6 +61,62 @@ class TestF03(unittest.TestCase):
             combine([(1., np.array([0., np.nan, 0.]), np.eye(3))])
         with self.assertRaises(ValueError):
             combine([(1., np.zeros(3), np.diag([1., 1., 3.]))])
+
+    def test_v127_carrier_and_compiled_range(self):
+        tree = ET.fromstring("""
+          <robot name="small">
+            <joint name="revolute_1_2" type="revolute">
+              <parent link="root"/><child link="_6905_2rs__25x42x9mm"/>
+              <origin xyz="0 -0.06343 0" rpy="-1.5708 0 0"/>
+              <axis xyz="0 0 1"/>
+              <limit lower="-3.14159" upper="8.88178e-16"/>
+            </joint>
+          </robot>""")
+        mate = hip_mate(tree)
+        self.assertEqual(mate['mate_deg'], [-180., 0.])
+        model = mj.MjModel.from_xml_string(normalized(fixture(), mate).decode())
+        j = model.joint(H).id
+        self.assertTrue(model.jnt_limited[j])
+        np.testing.assert_allclose(model.jnt_range[j], [0., np.pi])
+        self.assertFalse(model.jnt_limited[model.joint(K).id])
+        self.assertEqual(model.nu, 0)
+        for node, key, value in [('limit', 'lower', '-1.57'), ('axis', 'xyz', '0 0 -1'),
+                                 ('child', 'link', 'wheel_shaft')]:
+            elem = tree.find(f'joint/{node}')
+            orig = elem.get(key)
+            elem.set(key, value)
+            with self.assertRaises(ValueError):
+                hip_mate(tree)
+            elem.set(key, orig)
+
+    def test_v127_mate_is_opt_in(self):
+        with patch('cad.f03_trials.reduction', return_value=(fixture(), 'test', None, '', None)):
+            with self.assertRaisesRegex(ValueError, 'V127 Dynamic'):
+                corner_data(None, 'belt', mate_range=True)
+        meta = dict(fixture_deg=[0., 180.])
+        with patch('cad.f03_trials.reduction', return_value=(fixture(), 'test', None, '', meta)):
+            data = corner_data(None, 'belt', mate_range=True)
+        with patch('cad.f03_trials.folded', return_value=(fixture(), 'test')):
+            guard = corner_data(None, 'belt')
+        for groups, start in ((data, 0.), (guard, 120.)):
+            sim = contact_plant(groups, 150., .0005)
+            joints = sim.m.dof_jntid[sim.h]
+            self.assertTrue(sim.m.jnt_limited[joints].all())
+            np.testing.assert_allclose(np.rad2deg(sim.m.jnt_range[joints]),
+                                       np.tile([start, 180.], (4, 1)))
+
+    def test_v127_height_reversal(self):
+        model = mj.MjModel.from_xml_string(normalized(fixture(), dict(folded_deg=[0., 180.])).decode())
+        d = mj.MjData(model)
+        positions = []
+        for h in (25., 30., 60., 90., 120.):
+            d.joint(H).qpos[0] = np.deg2rad(h)
+            d.joint(K).qpos[0] = np.deg2rad(2*h)
+            mj.mj_forward(model, d)
+            positions.append(d.xanchor[model.joint(W).id].copy())
+        self.assertAlmostEqual(1000*(positions[0][2]-positions[1][2]), 45.85641809246)
+        np.testing.assert_allclose(positions[2], positions[4], atol=1e-12)
+        self.assertAlmostEqual(positions[3][2], -.5926)
 
     def test_analytic_lift_and_transfer(self):
         h = np.deg2rad(27.5)
