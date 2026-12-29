@@ -7284,3 +7284,53 @@ Check the installed assembly for clearance and measure neutral height and wheel 
 Verify the installed bellcrank and cable path because the modeled front-right spring loses leverage at the current ride angle.
 Compare signed shaft torque, speed and measured heading on matched turns before changing gains.
 Record UART reception, foreground acceptance, sensor supply, reset and headers together to localize the IMU incident.
+
+## Entry: 2026-12-29 — Yulai Duan — Crank phase, support timing, mirrored steering and receive timestamps
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** HORIZON base offline experiments in Yulai's member workspace
+- **Associated Issue/Task:** Apply the intended crank phase and tackle ratio, screen alternate cable paths, detect brief unloading, separate steering losses and prepare to distinguish command queue delays from IMU read and validation time.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** Indexed cable and preload model, trial history option, steering and timing tools, tests, results, setup and handoff.
+- `ENTRY_TEMPLATE.md`
+- `users/yulai-duan/experimental-apps/horizon-base/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/cable_options.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/f03_trials.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/installed_suspension.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/suspension.py`
+- `users/yulai-duan/experimental-apps/horizon-base/cad/suspension_trials.py`
+- `users/yulai-duan/experimental-apps/horizon-base/combined_control.py`
+- `users/yulai-duan/experimental-apps/horizon-base/context/README.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/cable-options.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/f03-trials.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/goal-trace.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/installed-suspension.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/steering-mirror.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/suspension.md`
+- `users/yulai-duan/experimental-apps/horizon-base/context/v127.md`
+- `users/yulai-duan/experimental-apps/horizon-base/goal_trace.h`
+- `users/yulai-duan/experimental-apps/horizon-base/goal_trace.py`
+- `users/yulai-duan/experimental-apps/horizon-base/steering_mirror.py`
+- `users/yulai-duan/experimental-apps/horizon-base/tasks.md`
+- `users/yulai-duan/experimental-apps/horizon-base/test_cable_options.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_goal_trace.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_installed_suspension.py`
+- `users/yulai-duan/experimental-apps/horizon-base/test_steering_mirror.py`
+- **API/Interface Changes:** Offline cad.installed_suspension and cad.cable_options report sensitivity cases. The combined simulation accepts an optional interval_supported callback which can only withdraw support. The default is unchanged. steering_mirror.py accepts paired CSV or V127 examples. goal_trace.h and goal_trace.py define a private diagnostic buffer and host reader. No changes to live firmware, shared contracts, canonical models, CAD or deployed gains.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** V127 and the coarse chassis provided the local inputs. A separate later mass reduction was unavailable to this checkout. Checked 241 tendon poses, 24 contact trials on four grids, eight preload trials and ten simulated steering pairs at two command levels. A simple first-idler rotation lost wrap with the downstream pulley fixed. Every point check missed the first rear-right zero at 400 N. The optional history check caught it at 1345 ms. Verified the frozen buffer on host and compiled unlinked Cortex-M33 wrappers. Ran all 471 app tests in an isolated copy with the private 30,800-sample replay, nine simulator checks, design.py --check, 36 repository tests and 578 local links. The working-tree check flagged a Windows launcher because checkout converts LF to CRLF. Its staged blob matches the base. Validation uses the exact staged snapshot and leaves the launcher untouched. No powered test, canonical physics or GPU validation applies.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Verify the installed crank, idlers, rear orientation and spring compression before using the predicted gravity balance or folded range.
+Capture paired shaft, heading, slip and load data on the same clock at two turn rates.
+Measure the timestamp overhead in an isolated diagnostic build and correlate receive timing with IMU transfers, reset and supply traces.

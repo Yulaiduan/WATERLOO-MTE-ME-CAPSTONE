@@ -2,7 +2,7 @@
 
 December 28, 2026 · Offline MuJoCo comparison with the bounded C controller
 
-**Update.** The [chassis cable study](suspension.md) replaces the assumed cosine assistance for a separate sensitivity test. It found a loss of leverage at the ride angle. The results below retain the earlier assistance model.
+**Update.** The [as-exported crank](suspension.md) lost leverage at ride. The [corrected phase](installed-suspension.md) restores it in simulation. The results below retain the earlier assistance model.
 
 **The moving-belt model starts 5.21 mm low and tracks the requested ±4 mm travel closely.** During a 400 N pulse, the rear right wheel first reached zero simulated reaction between 1.33175 and 1.332 s across four moving-belt step sizes. The 200 Hz controller missed that sample in every case. Use independent, faster contact measurements when checking the physical corner.
 

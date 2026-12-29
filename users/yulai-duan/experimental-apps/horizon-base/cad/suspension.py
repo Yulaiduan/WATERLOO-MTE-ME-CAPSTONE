@@ -66,7 +66,7 @@ class Route:
     def turnover(self):
         """First radial tangent from the pin to the observed side of the idler."""
         return (math.atan2(self.pin_z, self.pin_y) - math.atan2(self.pulley_z, self.pulley_y)
-                - math.asin(self.radius / math.hypot(self.pulley_y, self.pulley_z)))
+                - math.asin(self.radius / math.hypot(self.pulley_y, self.pulley_z))) % math.tau
 
     def cable(self, h):
         """Free span plus first wrap and dL/dH (mm/rad), H in radians."""

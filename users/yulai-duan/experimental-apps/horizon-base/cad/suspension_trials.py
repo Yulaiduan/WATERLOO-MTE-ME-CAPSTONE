@@ -15,7 +15,7 @@ import numpy as np
 
 from bridge import compile_host
 from cad.assembly_import import require
-from cad.f03_trials import ContactProbe, FourCorner, Profile, Trial, corner_data, events
+from cad.f03_trials import ContactProbe, FourCorner, Profile, Trial, corner_data, events, refine_contact
 from cad.suspension import SPRINGS, measure, screen, zero
 from combined_control import BEGIN, HOLD, RENEW, run
 from sim.plant import LINK, RADIUS, NAMES, RIDE, LIMITS
@@ -204,14 +204,16 @@ class CablePlant(ContactProbe):
         return np.array(torques)
 
 
-def experiment(lib, data, route, spring, compression, force, step):
-    trial = Trial(force_N=force, physics_s=step)
+def experiment(lib, data, route, spring, compression, force, step, *, interval=False):
+    trial = Trial(force_N=force, physics_s=max(step, .0005))
     profile = Profile(force_N=force, delay_ms=2 if force else 0)
     sim = CablePlant(data, trial, profile, route, spring, compression)
+    refine_contact(sim, step)
     setup = dict(sku=spring.sku, setting_at_30_mm=compression, takeup_mm=sim.takeup,
                  step_ms=step*1000, requested_pulse_N=force)
     try:
-        stats, rows = run(lib, trial, 'lqr', plant=sim)
+        stats, rows = run(lib, trial, 'lqr', plant=sim,
+                          interval_supported=sim.interval_supported if interval else None)
     except EndOfTravel:
         # End at the first sampled crossing. No extrapolation or stop stiffness.
         return dict(**setup, status='range exit', time_s=sim.d.time,

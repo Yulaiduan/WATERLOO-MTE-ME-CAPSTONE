@@ -1,8 +1,14 @@
 # HORIZON base experiment context
 
-Yulai Duan · 2026-12-28 · Experimental workspace based on local commit `2c2e2ec`
+Yulai Duan · 2026-12-29 · Experimental workspace based on local commit `67eaaf8`
 
 The goal is to test the base software while the drivetrain, sensing and CAD are being finalized. See [setup and results](../README.md), [parallel work](../tasks.md), the [IMU implementation](../../../../../docs/design/hardware/imu-implementation.md) and [shared contract conventions](../../../../../shared/README.md).
+
+## December 29 · Crank phase, mirrored turns and receive timing
+
+- [Intended suspension](installed-suspension.md) compares standing height, spring preload and two ways to catch brief unloading. [Cable options](cable-options.md) checks the fixed second idler.
+- [Mirrored steering](steering-mirror.md) tests two command levels, signed offsets and independent slip channels.
+- [Goal trace](goal-trace.md) records receive and validation times separately in a host-tested C buffer. The physical reset cause is unresolved.
 
 ## December 28 · Chassis and recorded delays
 

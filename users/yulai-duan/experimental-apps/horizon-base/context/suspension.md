@@ -1,4 +1,6 @@
-# What supports the hip at the 30° ride target?
+# As-exported crank at the 30° ride target
+
+**December 29 update.** The [intended crank](installed-suspension.md) is offset 60° from the export and provides 80.23 N·m at ride. The results below describe the earlier, uncorrected CAD pairing only.
 
 December 28, 2026 · Front-right chassis and V127 Dynamic · Offline MuJoCo
 

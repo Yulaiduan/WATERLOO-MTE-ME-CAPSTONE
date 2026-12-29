@@ -1,6 +1,6 @@
 # HORIZON base control
 
-Yulai Duan · 2026-12-28 · Experimental · Simulation and offline replay only
+Yulai Duan · 2026-12-29 · Experimental · Simulation and offline replay only
 
 **Start with the [assembly test plan](context/bring-up.md) and [controls priorities](tasks.md).** Keep the first corner removable for calibration. The software uses scripted speed, yaw rate and height goals at 25 Hz. The same C function runs every 5 ms in host tests and the MuJoCo exercise. It checks sensor freshness and command validity, applies bounded LQR hip corrections and mixes left and right wheel speeds. MuJoCo is its only actuator consumer.
 
@@ -8,9 +8,9 @@ This folder includes the V4 test model, the C core, Python LQR and MPC experimen
 
 ## Latest P0 software
 
-The [chassis and V127 cable](context/suspension.md) loses leverage at the 30° ride target. The earlier [cosine-assisted standing result](context/f03-trials.md) is a comparison case. Verify installed routing and loads before selecting any hardware range. See the [leg coupling](context/f03.md) and [A06 travel](context/v127.md) for the versioned motion checks.
+The [indexed suspension](context/installed-suspension.md) supplies 80.23 N·m against 82.25 N·m mean demand on V127. The 60° crank correction explains the [earlier loss of leverage](context/suspension.md). Check the actual assembly before changing mounts or preload. Compare [two other cable routes](context/cable-options.md), [leg coupling](context/f03.md) and [A06 travel](context/v127.md).
 
-The [steering balance](context/f03-balance.md) uses shaft torque to separate similar yaw responses. The [recorded goal timing](context/goal-timing.md) narrows the delay during the IMU incident. The [receiver study](context/receiver-staging.md) covers downstream activation separately. None of these experiments changes the controller or deployed firmware.
+The [paired steering check](context/steering-mirror.md) separates shaft response from tire resistance at two turn rates. The [timing hooks](context/goal-trace.md) distinguish queue delay from parsing in host tests. The [recorded IMU incident](context/goal-timing.md) lacks the needed timestamps. The [receiver study](context/receiver-staging.md) covers downstream activation separately. The contact history check is opt-in for offline trials. No controller gains or deployed firmware changed.
 
 Use the [steering error analysis](context/steering-uncertainty.md) with the [measurement sheet](context/steering-bench.md). The [IMU timing comparison](context/imu-signature.md) helps inspect past events. Keep the [capture trigger](context/capture-trigger.md) independent. The [command delay study](context/receiver-budget.md) uses the [receiver emulator](context/receiver-emulator.md) assumptions. Collect independent masses and poses with the [moving corner worksheet](context/assembly-sheet.md).
 

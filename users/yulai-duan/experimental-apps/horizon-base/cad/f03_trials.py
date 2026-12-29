@@ -96,6 +96,19 @@ class ContactProbe(FourCorner):
             self.samples_N.append(loads)
         return True
 
+    def interval_supported(self):
+        """Require all four loads >1 N strictly between the last two reads.
+
+        The controller checks the current endpoint directly. Substep zero
+        belongs to the previous read and must not be counted a second time.
+        """
+        if self.tick <= BEGIN + RENEW:
+            return True
+        require(len(self.samples_N) == (self.tick-BEGIN-RENEW)*self.substeps,
+                'missing contact history')
+        interior = self.samples_N[-self.substeps:][1:]
+        return all(all(load > 1. for load in row) for row in interior)
+
     def step(self, command, *, admit_substep=None):
         require(admit_substep is None, 'expected unmodified controller timing')
         return super().step(command, admit_substep=self.observe)
@@ -117,12 +130,20 @@ def contact_plant(data, force, step):
     require(step in (.001, .0005, .00025, .000125), 'unsupported contact step')
     trial = Trial(force_N=force, physics_s=max(step, .0005))
     sim = ContactProbe(data, trial, Profile(force_N=force, delay_ms=2))
-    if step < .0005:
+    return refine_contact(sim, step)
+
+
+def refine_contact(sim, step):
+    """Preserve the wall-clock delay and slew rate on a finer physics grid."""
+    require(step in (.001, .0005, .00025, .000125) and sim.dt == max(step, .0005),
+            'unsupported contact step')
+    if step < sim.dt:
         require(sim.lag == 1. and sim.dt == sim.m.opt.timestep, 'unexpected lag or timestep')
+        delay = sim.dt*sim.delay_steps
         sim.slew *= step/sim.dt
         sim.dt = sim.m.opt.timestep = step
         sim.substeps = round(DT/step)
-        sim.delay_steps = round(.002/step)
+        sim.delay_steps = round(delay/step)
         sim.reset()
     return sim
 

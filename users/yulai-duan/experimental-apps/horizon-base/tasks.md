@@ -2,7 +2,17 @@
 
 **Current milestone** — demonstrate supported standing, reversible height changes, leveling and loss of feedback with scripted requests. Keep physical outputs disconnected. Use the [assembly plan](context/bring-up.md) to preserve access before covers, preload and final installation.
 
-## Current P0 work · December 28, 2026
+## Current P0 work · December 29, 2026
+
+Yulai Duan with Codex · Based on `67eaaf8` · Offline checks only
+
+| Priority | Evidence | Next action |
+|---|---|---|
+| [Suspension](context/installed-suspension.md) | The intended crank phase covers 97.54% of mean ride torque on V127. A 5 ms point sample missed the first zero load under 400 N. | Confirm pin indexing, first idler, rear knees and actual preload. Verify the two [fallback paths](context/cable-options.md) only if clocking is constrained. Measure contact bandwidth and installed height. |
+| [Steering](context/steering-mirror.md) | Signed shaft response separated drive and tire changes at two simulated turn rates despite nearly identical yaw. | Record paired turns with independent slip, heading, loads, radii and shaft channels. Check both raw directions and repeatability before fitting gains. |
+| [Firmware](context/goal-trace.md) | Host hooks distinguish queue wait, read overlap and validation time. The archived capture lacks the receive and reset evidence. | Integrate on an isolated diagnostic build, measure timing overhead and correlate RX, IMU, supplies and reset. Verify receiver activation and expiry separately. |
+
+## Archived P0 work · December 28, 2026
 
 Yulai Duan with Codex · Based on `4d4f454` · Offline chassis, steering and recorded timing checks.
 

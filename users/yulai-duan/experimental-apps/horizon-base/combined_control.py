@@ -139,7 +139,7 @@ def combined_score(rows):
 LAWS = {'lqr': None, 'single_clip': SingleClip, 'mpc': HeightMPC}
 
 
-def run(lib, trial, law, *, plant=None, mpc_factory=HeightMPC):
+def run(lib, trial, law, *, plant=None, mpc_factory=HeightMPC, interval_supported=None):
     """Allow matched offline trials to supply a plant and MPC without changing LQR."""
     if law not in LAWS:
         raise ValueError('Unknown control law')
@@ -154,8 +154,13 @@ def run(lib, trial, law, *, plant=None, mpc_factory=HeightMPC):
     for i in range(TOTAL):
         obs = plant.obs
         loads, extra = plant.contacts()
+        # Optional offline history can only withdraw support. Keep the raw
+        # instantaneous measurements in the log even if the gate trips.
+        supported = bool(min(loads) > 1 and not extra)
+        if interval_supported is not None:
+            supported = supported and interval_supported()
         frame = sample(i, up=obs.up, gyro=obs.gyro, q=obs.q, dq=obs.dq,
-                       wheels=obs.wheel, supported=bool(min(loads) > 1 and not extra),
+                       wheels=obs.wheel, supported=supported,
                        valid=obs.valid, stamp=round(obs.stamp*1e6))
         goal = None
         target = setpoint(i, ramp=False)
