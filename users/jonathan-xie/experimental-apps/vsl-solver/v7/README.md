@@ -289,3 +289,95 @@ cable p0=physical p0/2, with the fitted geometry. The70kg alternative remains
 in Spring Lab; changing payload alone does not swap a real spring automatically.
 All31 previous spring solutions, including S0110, are retained unchanged.
 The new records are grouped under11/28 POR. See the dated spring research record.
+
+
+## Shaft pretension and six-body FBDs — 2026-12-16
+
+Tab0/Tcd0/Tef0 now mean zero-transmitted-torque resultant shaft pull (N),
+not slack-span tension. For center distance D, h=sqrt(1-((r1-r2)/D)^2),
+the baseline span tension is T0=shaftPretension/(2h). Under signed deltaT,
+TU=T0+deltaT/2 and TL=T0-deltaT/2. This symmetric redistribution assumes equal
+span axial stiffness and fixed center distance. At equal radii, 3000 N means
+1500 N in each span at zero torque. With unequal radii the small h correction
+makes the actual unloaded resultant equal the entered shaft force.
+If a span would go negative, it is set to zero and the tight span carries
+|deltaT|. The status explicitly flags exhausted pretension; this fallback is
+an equilibrium demand, not a prediction of slack-belt dynamics or tooth engagement.
+Existing saved numeric pretensions (including DP23) are interpreted directly
+in this new requested convention. Workbooks are not rewritten.
+
+Link 1 isolates fixed pulley a, its mounting force and holding couple. Its
+massless FBD excludes chassis weight; the existing whole-frame support includes
+chassis and all mount reactions. Six FBDs appear in order 1 through 6. Each
+force readout below a diagram shows current magnitude/direction, peak magnitude,
+direction at that peak, and the theta2 where it occurs. Peak directions are
+not independent direction extrema. Links 1–5 use local u/v; wheel 6 uses global
+y/z, all directions CCW from the positive horizontal axis. Couples also show
+current and peak absolute magnitude with CW/CCW sign at the peak.
+
+FBD peaks sweep the working [theta2e,theta2c] at current alpha, beta and loads,
+or the current fall trajectory when Fall mode is selected. 360 intervals plus
+local refinements (including endpoint-adjacent intervals) estimate peaks;
+invalid poses are counted and omitted, without a global-optimality certificate.
+Cached results refresh when model, loads or fall settings change, but not just
+when current theta2 changes. Global T_ab headlines use the new span allocation.
+
+Run `node verify-belt-preloads.cjs` for independent span/shaft checks, six-body
+and virtual-work equilibrium and a dense comparison of vector peak readouts.
+Optional arguments select an app directory and saved snapshot JSON for read-only
+DP-specific checks. These numerical checks do not establish hardware belt ratings.
+
+
+## Optional ideal-calculator sync — 2026-12-16
+
+The sidebar Ideal spring calculator has a default-off “Sync with Spring Lab 2”
+checkbox. When on, the complex case drives the main V7 spring model: physical
+k/4 becomes rope-equivalent k, physical p0/2 becomes rope p0, and r_h, S_v,
+r_s, S_u, cable routing and nu=0 are transferred. This preserves the 2:1 tackle's
+force, travel and energy equivalence. All seven sidebar spring parameters and
+the fitter are locked while synced; turn sync off to edit the retained values.
+Checking sync enables spring assistance; its Enable checkbox can still disable
+assistance independently. Changes to complex geometry, rate, preload or mass-
+dependent preload fitting refresh the synced model even when the lab is folded.
+Invalid source geometry retains the last valid sidebar values with a visible
+status. Sync state is included in DP snapshots and JSON; older DPs default off.
+The original Spring Lab remains separate. No saved workbook is rewritten.
+
+
+## Joint load decomposition — 2026-12-16
+
+FBD joint reactions now use R_ij for the total radial vector (force from i on j).
+Nested F_ij is the transmitted component excluding all prescribed zero-torque
+belt pretensions. T_ab,0/T_cd,0/T_ef,0 arrows are their vector contributions at
+that interface. Solid R equals the vector sum of dashed F and preload components;
+never add the resultant and its components twice. Equilibrium continues to sum
+only the original physical resultant once. Actual belt span forces remain at
+their pulley tangencies. Preloads passed through interfaces can cancel at an
+adjacent interface; magnitudes cannot be added as scalars.
+
+The tibia's C reaction is R_63 = F_63 + T_ef,0-vector. F_63 includes contact,
+wheel gravity/inertia, and EF pull caused by transmitted drive torque. F_g denotes
+actual ground contact, not that net wheel-to-tibia reaction. The wheel FBD reports
+F_g as a reference resultant of F_n and F_t, which are still the forces used in
+its balance. R_23/R_32, R_25/R_52 and R_36/R_63 are action/reaction pairs.
+The legacy numeric F12/F32/F25/F14/Fw fields remain total-vector compatibility
+aliases; new jointLoads and R12/R32/etc are the explicit interface. Internal
+force plots now label these total radial loads R. Joint resultants support
+first-order radial bearing screening, not allocation among spaced bearings,
+shaft bending, axial loads or 3D packaging.
+
+Fixed Link 1 is pulley a alone. tau_mount,1=ra*deltaTab/1000 and the fall
+section defines tauAB=-rb*deltaTab/1000, so tau_mount,1=-q_ab*tauAB. The
+magnitudes are 2:1 only for q_ab=2 and the same pose/load. Springs act at separate
+mounts; total chassis mounting couple remains Mground. Compare peaks against
+peaks, not current values or the separate at-max-power row. The Link 1 annotation
+states this distinction. Fall-mode reconstruction now uses the same 800-sample
+trajectory resolution as the Fall Recovery current study, with stage dimensions
+and all pretensions in its cache key. The worker can seed that exact trajectory.
+
+`node verify-joints.cjs APP SNAPSHOT [DEPENDENCIES]` checks additive components,
+six-body equilibrium and pointwise 1m fall belt/mount parity without workbook writes.
+For saved DP23: peak AB torque at b=162.033678106 Nm, peak mount=324.067356213 Nm;
+maximum pointwise tension-difference mismatch <3e-12 N. Current/peak readouts
+include each additive component and each resultant. Numerical analytical model
+checks do not establish physical bearing ratings or ground-contact fidelity.

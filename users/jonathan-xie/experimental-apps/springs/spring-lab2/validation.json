@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11",
+  "scope": "Isolated experimental Spring Lab 2; analytical and UI checks",
+  "numericalChecks": 6018,
+  "existingCatalogueChecks": 12806,
+  "existingPORFiniteDifferencePoses": 1602,
+  "dpInMemoryRoundtrip": "passed through real row Save/Load",
+  "dpExcelRoundtrip": "passed on disposable copy through V7 writer/reader",
+  "originalWorkbooks": "unchanged; see preservation.json",
+  "browserChecks": [
+    "right and left routing",
+    "fixed and fitted preload",
+    "three Pull buttons",
+    "rate conversion",
+    "master angle synchronization",
+    "legacy DP defaults",
+    "paired axes",
+    "circle gap",
+    "desktop visual inspection",
+    "390px panel containment"
+  ],
+  "browserWarningsOrErrors": [],
+  "startup": "verified hidden restart, asset HTTP 200 and existing-listener reuse",
+  "hardwareValidated": false,
+  "canonicalPhysics": "not applicable to isolated experimental app",
+  "publication": "local only",
+  "followupControls": {
+    "lockedOffset": "Su = \u00b1rs, sign follows routing",
+    "residualHeadlines": "signed minimum/maximum over normal range",
+    "preload": "manual Spring p0 input, reset to selected ideal or fitted calculator",
+    "dpManualRoundtrip": "passed through live DP row Save/Load and disposable Excel copy",
+    "invalidManualInput": "rejected; Reset recovers",
+    "browserWarningsOrErrors": []
+  }
+}

@@ -157,3 +157,11 @@ body.library-pinned>.layout{grid-template-columns:240px minmax(0,1fr);}
 #fixed-frequency{border:1px solid #d5e2e9;border-radius:9px;padding:10px;margin:10px 0;}
 #fixed-frequency summary{cursor:pointer;font-weight:650;}
 #fixed-frequency.stale .frequency-grid{opacity:.5;}
+
+/* Six FBDs, with current/peak force vectors directly below each diagram. */
+.fbd-content{grid-template-columns:minmax(0,1fr)}
+.fbd-readout{border-left:0;border-top:1px solid var(--line);max-height:none;overflow-x:auto}
+.fbd-readout table{min-width:390px;font-size:11px}
+.fbd-readout td,.fbd-readout th{padding:5px 6px;white-space:nowrap}
+.fbd-grid.fbd-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.fbd-grid.fbd-bottom{grid-template-columns:1fr}}

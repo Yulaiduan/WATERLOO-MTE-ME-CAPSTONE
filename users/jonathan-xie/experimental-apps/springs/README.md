@@ -149,3 +149,11 @@ rh40–42 mm, rs25.4 mm, inversion-50 deg. All20 free lengths are<210 mm.
 Appended S0101–S0105 mixed and S0106–S0110 single supplier. Ideal2:1 spring
 travel reduction, rh60–70 mm, rs20 mm, true circle edge gap>=15 mm.
 [Force/travel model, ranked results and verification](research/2026-11-22-dp18-tackle/README.md).
+
+## Spring Lab 2 — 2026-12-11
+
+The [fixed-rate 2:1 calculator](spring-lab2/README.md) is integrated into V7 below
+the master controls. It predicts ideal chassis mass from FOX standard steel k,
+r_h and s, then compares finite pulley/left-right routing against sidebar masses.
+Spring/rope travel, force, true circle clearance and motor residuals are displayed;
+both calculator settings save/load with DP snapshots. Existing workbooks are unchanged.

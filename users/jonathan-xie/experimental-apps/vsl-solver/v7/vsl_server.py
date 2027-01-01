@@ -303,6 +303,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if self.headers.get('X-VSL-Client')!='config-library' or origin and origin not in allowed:raise LibraryError('This local operation must originate in the VSL calculator.',403)
     def do_GET(self):
         url=urllib.parse.urlparse(self.path)
+        # Expose only the three reviewed panel assets from the sibling springs folder.
+        assets={f'/springs/spring-lab2/{name}':ROOT.parent/'springs'/'spring-lab2'/name for name in ('model.js','ui.js','style.css')}
+        if url.path in assets:
+            path=assets[url.path]
+            if not path.is_file():return self.send_error(404)
+            raw=path.read_bytes();self.send_response(200);self.send_header('Content-Type','text/css; charset=utf-8' if path.suffix=='.css' else 'text/javascript; charset=utf-8');self.send_header('Cache-Control','no-cache');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw);return
         if url.path=='/api/health':return self.reply({'app':'vsl-solver-v7','root':str(ROOT)})
         if url.path=='/api/bootstrap':
             try:self.trusted();return self.reply({'defaultPath':str(DEFAULT_BOOK)})
