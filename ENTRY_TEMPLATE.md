@@ -7334,3 +7334,29 @@ Record UART reception, foreground acceptance, sensor supply, reset and headers t
 Verify the installed crank, idlers, rear orientation and spring compression before using the predicted gravity balance or folded range.
 Capture paired shaft, heading, slip and load data on the same clock at two turn rates.
 Measure the timestamp overhead in an isolated diagnostic build and correlate receive timing with IMU transfers, reset and supply traces.
+
+## Entry: 2027-01-01 — Jonathan Xie — VSL V7 FEA comparison
+
+## 1. Scope & Objective
+
+- **Target Subsystem:** VSL V7 member experiment
+- **Associated Issue/Task:** Share four DP25 structural comparison poses at 540 N per wheel.
+
+## 2. Structural Modifications
+
+- **Files Modified/Added:** `users/jonathan-xie/experimental-apps/vsl-solver/v7/DP25-FEA-handoff.md`, `ENTRY_TEMPLATE.md`
+- **API/Interface Changes:** None. Documentation only.
+
+## 3. Local Validation Checklist
+
+- **Validation Scope:** workspace
+- **Research/Policy Validation:** Recomputed four static free bodies in V7 and checked 540 N contact and force and moment residuals below 1e-6 N and N·m at each pose. Canonical robot physics is not applicable.
+- [ ] Executed `python simulation/run.py --headless-check` cleanly.
+- [ ] Executed `python simulation/experiments/verify_backend.py` with zero drift.
+- [ ] Physics limits (mass, joint constraints) verified against canonical `/assets/`.
+
+## 4. Compute Saving Handoff State
+
+Compare the four poses at a common wheel load.
+Keep the dynamic fall reference separate from static reactions.
+Verify belt preload and impact forces before hardware validation.
